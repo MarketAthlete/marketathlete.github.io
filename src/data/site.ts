@@ -75,7 +75,7 @@ export const site = {
 
   footer: {
     remembers:
-      "This device remembers two choices, the scheme and the heat, and nothing else. No cookies, no trackers, no forms.",
+      "The house asks this device to remember two choices, the scheme and the heat, and nothing else. No cookies, no trackers, no forms.",
     source: { label: "How this house is built", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
     changelog: { label: "What changed, and when", href: "https://marketathlete.github.io/changelog-astro-public/" },
     rights: "Erkan's words, pictures and mark are Erkan's.",
