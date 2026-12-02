@@ -1,8 +1,8 @@
 {
-  "name": "about-me-site",
+  "name": "marketathlete-house",
   "version": "0.1.0",
   "private": true,
-  "description": "A small about-me site, served by GitHub Pages. Every word lives in src/data.",
+  "description": "Erkan's house on the web, served by GitHub Pages. Every word lives in src/data.",
   "engines": {
     "node": ">=20.9"
   },
@@ -10,7 +10,9 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint",
-    "check-links": "python3 -I scripts/check-links.py"
+    "check-links": "python3 -I scripts/check-links.py",
+    "check-contrast": "python3 -I scripts/check-contrast.py",
+    "serve:out": "node scripts/serve-out.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.18.0",

@@ -1,50 +1,65 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Newsreader } from "next/font/google";
-import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
+import { Archivo, Shantell_Sans } from "next/font/google";
+import Bar from "@/components/Bar";
+import Footer from "@/components/Footer";
+import Heat from "@/components/Heat";
 import { site } from "@/data/site";
 import "./globals.css";
 
-/* Both typefaces are downloaded once, when the site is built, and then served
-   from this site itself. A visitor's browser never asks another server for them. */
-const display = Newsreader({
-  variable: "--font-display-face",
+/* Both typefaces are downloaded once, when the house is built, and then served
+   from this site itself. A visitor's browser never asks another server for them.
+   Archivo is one family with a width to it: wide for the voice, narrow for facts.
+   Shantell Sans is a marker hand, used only for what would be written on a board. */
+const voice = Archivo({
+  variable: "--font-voice-face",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
+  axes: ["wdth"],
   display: "swap",
 });
 
-const text = Hanken_Grotesk({
-  variable: "--font-text-face",
+const hand = Shantell_Sans({
+  variable: "--font-hand-face",
   subsets: ["latin"],
+  axes: ["INFM"],
   display: "swap",
 });
 
-/* The tab icon is the bookmark, drawn from the same colours as the page and
-   written into the page itself, so it is not a file to fetch. */
+/* The tab icon: a door standing open, with the pilot light on. Drawn here, so it is not a file to fetch. */
 const mark =
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">` +
-  `<rect width="32" height="32" rx="6" fill="${site.tone.tint}"/>` +
-  `<path d="M11 0h10v25l-5-4-5 4z" fill="${site.tone.primary}"/></svg>`;
+  `<rect width="32" height="32" rx="5" fill="#15120f"/>` +
+  `<path d="M8 26V7h17" fill="none" stroke="#efe9df" stroke-width="2.6" stroke-linecap="round"/>` +
+  `<path d="M8 26A19 19 0 0 0 25 7" fill="none" stroke="${site.tone.onDark}" stroke-width="2" stroke-dasharray="2.5 3.5"/>` +
+  `<circle cx="22.5" cy="24" r="2.8" fill="#3bc0df"/></svg>`;
 
 export const metadata: Metadata = {
-  title: site.ready ? { default: site.name, template: `%s | ${site.name}` } : site.organisation,
-  description: site.ready ? site.tagline || site.name : site.holding.title,
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name}: the house of ${site.person}`, template: `%s | ${site.name}` },
+  description: site.description,
+  alternates: { canonical: "/" },
   /* Search engines: the switch is `indexable` in src/data/site.ts. */
-  robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
+  robots: site.indexable && site.ready ? { index: true, follow: true } : { index: false, follow: false },
   icons: { icon: [{ url: `data:image/svg+xml,${encodeURIComponent(mark)}`, type: "image/svg+xml" }] },
+  openGraph: {
+    type: "profile",
+    siteName: site.name,
+    title: `${site.name}: the house of ${site.person}`,
+    description: site.description,
+    url: "/",
+    images: [{ url: "/assets/share/house.png", width: 1200, height: 630, alt: "The plan of a house, drawn in chalk on iron." }],
+  },
+  twitter: { card: "summary_large_image" },
   referrer: "no-referrer",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "light dark",
+  themeColor: "#15120f",
 };
 
-/* The colour family, handed to the stylesheet as six values. */
+/* The six tone values, handed to the stylesheet. */
 const tone = {
   "--tone-primary": site.tone.primary,
   "--tone-deep": site.tone.deep,
@@ -54,26 +69,56 @@ const tone = {
   "--tone-on-dark-soft": site.tone.onDarkSoft,
 } as CSSProperties;
 
+/* Runs before the first paint, so the page arrives in the scheme and at the heat
+   this device last chose, with no flash. It reads two words and nothing else. */
+const arrive =
+  `(function(){try{var d=document.documentElement,s=localStorage.getItem("marketathlete-scheme"),` +
+  `h=localStorage.getItem("marketathlete-heat");if(s==="asia"||s==="newyork")d.dataset.scheme=s;` +
+  `if(h==="low"||h==="medium"||h==="high")d.dataset.heat=h}catch(e){}})();`;
+
+/* What a search engine is told about whose house this is. Only what Erkan publishes. */
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.person,
+  alternateName: site.name,
+  description: site.description,
+  url: site.url,
+  sameAs: [
+    "https://www.youtube.com/@marketathlete",
+    "https://x.com/market_athlete",
+    "https://www.instagram.com/market.athlete/",
+  ],
+};
+
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang={site.language} className={`${display.variable} ${text.variable} antialiased`} style={tone}>
-      <body className="relative flex min-h-svh flex-col bg-ground text-ink">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-4 focus:z-10 focus:bg-ground focus:px-3 focus:py-2"
-        >
-          {site.ui.skip}
-        </a>
-        <div className="ribbon-rail" aria-hidden="true">
-          <div className="frame">
-            <span className="ribbon" />
-          </div>
-        </div>
-        <SiteHeader />
-        <main id="main" className="flex flex-1 flex-col">
-          {children}
-        </main>
-        <SiteFooter />
+    <html
+      lang={site.language}
+      className={`${voice.variable} ${hand.variable} antialiased`}
+      style={tone}
+      data-scheme="asia"
+      data-heat="medium"
+      suppressHydrationWarning
+    >
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: arrive }} />
+        {site.ready ? (
+          <>
+            <a href="#main" className="skip">
+              {site.ui.skip}
+            </a>
+            <Bar />
+            <main id="main">{children}</main>
+            <Footer />
+            <Heat ember={site.tone.onDark} chalk="#efe9df" />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+          </>
+        ) : (
+          <main id="main" className="frame holding">
+            <p>{site.ui.holding}</p>
+          </main>
+        )}
       </body>
     </html>
   );
