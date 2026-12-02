@@ -442,7 +442,7 @@ a.plan-room:focus-visible .plan-light {
 
 .plan-hand {
   font-family: var(--hand);
-  font-size: 30px;
+  font-size: 28px;
   fill: var(--ink);
 }
 

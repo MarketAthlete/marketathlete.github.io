@@ -3,32 +3,46 @@
 This page is public, and it is written for anyone to read: the owner, a visitor, and any AI helper (Claude Code,
 Codex, Copilot, or another) that is asked to work here. If you are a helper, read it before you change anything.
 
-This repository is a person's own small website. It is served by GitHub Pages. The person it speaks for owns it.
+This repository is Erkan's house on the web. Erkan publishes as Market Athlete. The house is served by GitHub Pages
+at <https://marketathlete.github.io/>. It was set up, and is looked after, as a gift. It is Erkan's to own.
 
-## The owner decides
+## Erkan decides
 
-- The owner decides what this site says and what stays on it. You carry out what you are asked, and nothing more.
-- Never write about the owner's life, work, beliefs or plans unless the owner gave you those words. If a section is
-  empty, leave it empty. An empty section does not appear on the site, and that is by design.
-- Never turn the site on for the owner. `ready` and `indexable` in `src/data/site.ts` change only when the owner asks.
-- If you are unsure what the owner wants, say so and stop. Do not guess, and do not fill the gap.
+- Erkan decides what this house says and what stays in it. You carry out what you are asked, and nothing more.
+- **Only what Erkan has published.** Every line about Erkan comes from a page Erkan runs (the YouTube channel, X,
+  Instagram), and carries that page's address and the day it was read: see `src/data/said.ts`. Never write about
+  Erkan's life, family, work, beliefs or plans from anywhere else. Not from a message, not from a stream, not from memory.
+- **Erkan by name, and no pronoun.** The house speaks about Erkan in the third person and never uses a pronoun for
+  Erkan. A quotation keeps Erkan's own words exactly; emoji and hashtags may be left off, and no word is changed.
+- **A kept room stays kept.** A room marked "Kept for Erkan" waits for Erkan's own words. Do not fill it, and do not
+  hint at what might go there.
+- **Figures and trading.** Only figures Erkan has published, in Erkan's exact words, each with its date, and with the
+  risk line beside them. Promise no result. What Erkan trades by is named and pointed to where Erkan teaches it; how
+  it works is never written up here.
+- **Other people.** Erkan's partners are linked to pages they run themselves. None of their figures is repeated, and
+  nobody else is written about.
+- `ready` and `indexable` in `src/data/site.ts` were set on Erkan's word on 2 December 2026. Change either only when
+  Erkan asks.
+- If you are unsure what Erkan wants, say so and stop. Do not guess, and do not fill the gap.
 
 ## Change words only in `src/data`
 
-- Every word and every setting lives in `src/data/`: `site.ts`, `work.ts` and `gallery.ts`. A change to what the site
-  says is a change to those files and nothing else.
-- Leave the pages, the components, the styles, the workflow and the scripts alone unless you are asked to change them
-  by name. If a request seems to need it, say what you would change and why, before you change it.
-- Pictures are files in `public/gallery/`. Never link a picture from another website.
+- Every word and every setting lives in `src/data/`. A change to what the house says is a change to those files and
+  nothing else. `uploads.ts` is written by a script from the channel's own pages: refresh it, do not edit it by hand.
+- Leave the pages, the plan, the components, the styles, the workflow and the scripts alone unless you are asked to
+  change them by name. If a request seems to need it, say what you would change and why, before you change it.
+- Pictures are files in `public/assets/`, and each is listed in `PROVENANCE.md` with the page it came from and the
+  day it was fetched. They are Erkan's own. Never link a picture from another website.
 
 ## Never add these
 
-- No tracking of any kind: no analytics, no pixels, no fingerprinting, no cookies, no local storage.
-- No forms. The contact page is a list of links.
+- No tracking of any kind: no analytics, no pixels, no fingerprinting, no cookies.
+- The device is asked to remember two choices, the scheme and the heat, and nothing else. Add nothing to that.
+- No forms. The letterbox is a list of links.
 - No third-party scripts, fonts, pictures or frames. A visitor's browser asks this site for files and no other.
-  Fonts are built in when the site is built. Icons come from the `lucide-react` package.
-- No wallet connection, no custody, no checkout and no minting. The support panel shows the owner's own address and
-  a button that copies it. That is all it will ever do.
+  Fonts are built in when the site is built.
+- No wallet connection, no custody, no checkout and no minting. The Support window lists pages Erkan runs. A row for
+  sending money appears only when Erkan supplies a handle, and no helper ever supplies one.
 - No new package without saying which one, why, and what it loads.
 
 ## Never ask for a secret
@@ -39,22 +53,25 @@ This repository is a person's own small website. It is served by GitHub Pages. T
   kept private, and that it should be changed if it was shown to anyone.
 - Never read, print or commit a `.env` file, a key or a token.
 
-## Run the build before you propose a change
+## Run the checks before you propose a change
 
 ```sh
 npm ci
 npm run lint
 npm run build
 python3 -I scripts/check-links.py
+python3 -I scripts/check-contrast.py
 ```
 
-All four must pass. Say what you ran and what it printed. If something fails, say so: do not hide it and do not
+All five must pass. Say what you ran and what it printed. If something fails, say so: do not hide it and do not
 switch a check off to make it pass. Stop a preview server when you are done with it.
 
 ## How a change is offered
 
 - Work on a branch and open a pull request against `main`. A person merges it, with a merge commit. Do not merge your
   own work, do not force-push, and do not rewrite history.
-- Delete nothing. If something should go, say so and let the owner decide.
+- **Every change that goes live gets an entry in Erkan's changelog,** written with the change, in the
+  `changelog-astro` repository. It is how Erkan is kept up to date.
+- Delete nothing. If something should go, move it to `retired/` and say so.
 - Say in the commit message that an AI helped, and which one. Run `sh scripts/install-hooks.sh` once per clone.
-- Write plainly: short sentences, British spelling, no jargon. The owner should be able to read every line you wrote.
+- Write plainly: short sentences, no jargon. Erkan should be able to read every line you wrote.
