@@ -13,7 +13,7 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
   Instagram), and carries that page's address and the day it was read: see `src/data/said.ts`. Never write about
   Erkan's life, family, work, beliefs or plans from anywhere else. Not from a message, not from a stream, not from memory.
   One line rests on Erkan's public streams themselves and not on a written page: that Erkan hosts the Asia session
-  with TraderMade, the seat the table calls "The SushiBox". The friend who looks after the house has watched it. Add
+  with TraderMade, the seat the table calls "The Sushi Box", after a name heard on that session's streams. The friend who looks after the house has watched it. Add
   no other line of that kind.
 - **Erkan by name, and no pronoun.** The house speaks about Erkan in the third person and never uses a pronoun for
   Erkan. A quotation keeps Erkan's own words exactly; emoji and hashtags may be left off, and no word is changed.

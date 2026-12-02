@@ -24,11 +24,11 @@ export const table = {
       link: { label: "Market Athlete, live streams", href: "https://www.youtube.com/@marketathlete/streams" },
     },
     {
-      name: "The SushiBox",
+      name: "The Sushi Box",
       text: "The Asia session with TraderMade, TMade Alex's community. Erkan hosts it.",
       link: { label: "The live streams, on TMade Alex's channel", href: "https://www.youtube.com/@TMadeAlex/streams" },
       also: { label: "TMade Alex's own site", href: "https://tmadealex.github.io/" },
-      note: "Erkan's bio on X reads \"Streamer @ TraderMade\".",
+      note: "Erkan's bio on X reads \"Streamer @ TraderMade\". \"Sushi Box\" is a name heard on that session's streams.",
     },
     {
       name: "In the Lab",
