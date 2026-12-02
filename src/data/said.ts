@@ -1,7 +1,8 @@
 /*
  * Erkan's own lines. Each was typed by Erkan on one of Erkan's own pages, and
  * each carries the page it is on and the day it was published. All of them were
- * read on the day in `readOn`. Emoji and hashtags are left off; no word is changed.
+ * read on the day in `readOn`. Emoji and hashtags are left off (a title keeps its own); no word and no full stop is
+ * changed or added. A line may be a part of a longer one, cut at its own words.
  *
  * To add a line: copy one, change the words, the place, the address and the date.
  * Only add what Erkan has published. Nothing from a message or a stream.
@@ -152,7 +153,7 @@ export const said = {
     when: "2026-07-08",
   },
   nyOpen: {
-    text: "catching dubs with @abimanzoni and @E8Markets on some shorts using the VWAPS and FVG's as our guide here during NY open.",
+    text: "using the VWAPS and FVG's as our guide here during NY open.",
     where: "X",
     href: x("2076710910128009545"),
     when: "2026-07-13",
@@ -170,13 +171,13 @@ export const said = {
     when: "2026-09-26",
   },
   topstepTitle: {
-    text: "$3,500 Topstep Payout. My Biggest Withdrawal Yet",
+    text: "$3,500 Topstep Payout 💰 My Biggest Withdrawal Yet",
     where: "YouTube, the title of a video",
     href: watch("Mc7kZfpV-S0"),
     when: "2026-08-03",
   },
   xBio: {
-    text: "Trading Coach for the Liquidity Lab. Streamer @ TraderMade",
+    text: "Streamer @ TraderMade",
     where: "X, the bio",
     href: "https://x.com/market_athlete",
   },

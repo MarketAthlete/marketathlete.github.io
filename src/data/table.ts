@@ -28,7 +28,7 @@ export const table = {
 
   cookedTitle: "In the kitchen's own word",
   cooked: said.cooked,
-  cookedNote: "A good day, in Erkan's word, is one that got cooked.",
+  cookedNote: "The word is Erkan's own, from the day itself.",
 
   kept: "One more chair, and whatever Erkan wants to set on this table.",
 };

@@ -4,7 +4,7 @@ import { said } from "./said";
 export const training = {
   lede: said.likeFitness,
   intro: [
-    "Market Athlete is two things held together: markets and fitness. The channel says so in its first sentence, and again in how it ends.",
+    "Market Athlete is two things held together: markets and fitness. The channel says so in its first sentence.",
   ],
   second: said.mindBodyPortfolio,
 
