@@ -4,6 +4,7 @@ import { Archivo, Shantell_Sans } from "next/font/google";
 import Bar from "@/components/Bar";
 import Footer from "@/components/Footer";
 import Heat from "@/components/Heat";
+import Sill from "@/components/Sill";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -70,11 +71,14 @@ const tone = {
 } as CSSProperties;
 
 /* Runs before the first paint, so the page arrives in the scheme and at the heat
-   this device last chose, with no flash. It reads two words and nothing else. */
+   this device last chose, with no flash. It reads two words and nothing else.
+   If either word is there, this visitor has been in before: the page is marked
+   "arrived", and the board by the door stays shut. ?welcome=again opens it. */
 const arrive =
-  `(function(){try{var d=document.documentElement,s=localStorage.getItem("marketathlete-scheme"),` +
+  `(function(){var d=document.documentElement;try{var s=localStorage.getItem("marketathlete-scheme"),` +
   `h=localStorage.getItem("marketathlete-heat");if(s==="asia"||s==="newyork")d.dataset.scheme=s;` +
-  `if(h==="low"||h==="medium"||h==="high")d.dataset.heat=h}catch(e){}})();`;
+  `if(h==="low"||h==="medium"||h==="high")d.dataset.heat=h;` +
+  `if((s||h)&&!/[?&]welcome=again/.test(location.search))d.dataset.arrived=""}catch(e){d.dataset.arrived=""}})();`;
 
 /* What a search engine is told about whose house this is. Only what Erkan publishes. */
 const person = {
@@ -111,6 +115,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             <Bar />
             <main id="main">{children}</main>
             <Footer />
+            <Sill />
             <Heat ember={site.tone.onDark} chalk="#efe9df" />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
           </>

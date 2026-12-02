@@ -1,6 +1,15 @@
 /* The table: the host's room. */
 import { said } from "./said";
 
+export interface Seat {
+  name: string;
+  text: string;
+  link: { label: string; href: string };
+  /** A second door from the same seat. */
+  also?: { label: string; href: string };
+  note?: string;
+}
+
 export const table = {
   lede: "Every house has a table. This one is where Erkan hosts.",
   intro: [
@@ -8,16 +17,18 @@ export const table = {
   ],
 
   seatsTitle: "Pull up a chair",
-  seats: [
+  seats: <Seat[]>[
     {
       name: "At the desk, live",
       text: "The New York session on Erkan's own channel.",
       link: { label: "Market Athlete, live streams", href: "https://www.youtube.com/@marketathlete/streams" },
     },
     {
-      name: "With TraderMade",
-      text: "Erkan's bio on X reads \"Streamer @ TraderMade\". TraderMade is TMade Alex's community.",
-      link: { label: "TMade Alex on YouTube", href: "https://www.youtube.com/@TMadeAlex" },
+      name: "The SushiBox",
+      text: "The Asia session with TraderMade, TMade Alex's community. Erkan hosts it.",
+      link: { label: "The live streams, on TMade Alex's channel", href: "https://www.youtube.com/@TMadeAlex/streams" },
+      also: { label: "TMade Alex's own site", href: "https://tmadealex.github.io/" },
+      note: "Erkan's bio on X reads \"Streamer @ TraderMade\".",
     },
     {
       name: "In the Lab",

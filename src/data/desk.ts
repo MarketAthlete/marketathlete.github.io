@@ -5,6 +5,7 @@ export const desk = {
   lede: said.notJustTrading,
   intro: [
     "Erkan trades futures on the New York session and streams it live. The channel began in 2022 with forex, and 62 of its streams are there to watch.",
+    "Erkan also hosts the Asia session with TraderMade, on TMade Alex's channel.",
   ],
 
   clock: {
@@ -33,9 +34,10 @@ export const desk = {
         link: { label: "Market Athlete on YouTube", href: "https://www.youtube.com/@marketathlete/streams" },
       },
       {
-        name: "TraderMade",
-        text: "Erkan's bio on X reads \"Streamer @ TraderMade\". TraderMade is TMade Alex's community.",
-        link: { label: "TMade Alex on YouTube", href: "https://www.youtube.com/@TMadeAlex" },
+        name: "TraderMade, the Asia session",
+        text: "Erkan hosts the Asia session with TraderMade, TMade Alex's community. Erkan's bio on X reads \"Streamer @ TraderMade\".",
+        link: { label: "The live streams, on TMade Alex's channel", href: "https://www.youtube.com/@TMadeAlex/streams" },
+        also: { label: "TMade Alex's own site", href: "https://tmadealex.github.io/" },
         said: said.xBio,
       },
     ],

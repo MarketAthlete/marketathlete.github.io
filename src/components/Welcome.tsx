@@ -1,0 +1,145 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useId, useRef, useSyncExternalStore } from "react";
+import { setChoice, subscribe } from "./Controls";
+
+/*
+ * The board by the door. A first visit is shown it once: choose the light,
+ * choose the heat, and go in. Each choice shows at once on the page behind.
+ *
+ * It keeps nothing of its own. Closing it keeps the scheme and the heat as
+ * they stand, and the small script in the layout reads those two words on the
+ * next page: if either is there, this visitor has been in before. It opens
+ * again from its button, or with ?welcome=again on any address.
+ */
+
+interface Words {
+  label: string;
+  title: string;
+  sub: string;
+  schemeTitle: string;
+  arrive: Record<string, string>;
+  heatTitle: string;
+  doorsTitle: string;
+  doors: { name: string; line: string; href: string }[];
+  enter: string;
+  small: string;
+}
+
+type Names = Record<string, { name: string; note: string }>;
+
+const root = () => document.documentElement;
+
+/* The visitor is in: keep the two choices, and let the plan draw itself. */
+function arrived() {
+  const d = root().dataset;
+  setChoice("scheme", d.scheme ?? "asia");
+  setChoice("heat", d.heat ?? "medium");
+  d.arrived = "";
+  if (/[?&]welcome=again/.test(location.search)) {
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
+}
+
+export default function Welcome({ words, schemes, heats }: { words: Words; schemes: Names; heats: Names }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const id = useId();
+  const scheme = useSyncExternalStore(subscribe, () => root().dataset.scheme ?? "asia", () => "asia");
+  const heat = useSyncExternalStore(subscribe, () => root().dataset.heat ?? "medium", () => "medium");
+
+  useEffect(() => {
+    if (!("arrived" in root().dataset) && !ref.current?.open) ref.current?.showModal();
+  }, []);
+
+  const close = () => ref.current?.close();
+
+  return (
+    <>
+      <button type="button" className="sill-welcome" onClick={() => ref.current?.showModal()}>
+        {words.label}
+      </button>
+      <dialog
+        ref={ref}
+        className="window welcome"
+        aria-labelledby={id}
+        onClose={arrived}
+        onClick={(e) => {
+          if (e.target === ref.current) close();
+        }}
+      >
+        <div className="window-inner welcome-inner">
+          {/* The board opens at its top: the title takes the first focus, so nothing scrolls away on a phone. */}
+          <h2 id={id} className="welcome-title" tabIndex={-1} autoFocus>
+            {words.title}
+          </h2>
+          <p className="welcome-sub">{words.sub}</p>
+
+          <fieldset className="welcome-row">
+            <legend>{words.schemeTitle}</legend>
+            <div className="welcome-tiles">
+              {Object.entries(schemes).map(([k, o]) => (
+                <label key={k} className={`welcome-tile welcome-tile-${k}`}>
+                  <input
+                    type="radio"
+                    name="welcome-scheme"
+                    value={k}
+                    checked={scheme === k}
+                    onChange={() => setChoice("scheme", k)}
+                  />
+                  <span>
+                    <b>{o.name}</b>
+                    <small>{words.arrive[k]}</small>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset className="welcome-row">
+            <legend>{words.heatTitle}</legend>
+            <div className="welcome-tiles welcome-heats">
+              {Object.entries(heats).map(([k, o]) => (
+                <label key={k} className={`welcome-tile welcome-heat-${k}`}>
+                  <input
+                    type="radio"
+                    name="welcome-heat"
+                    value={k}
+                    checked={heat === k}
+                    onChange={() => setChoice("heat", k)}
+                  />
+                  <span>
+                    <i aria-hidden="true" />
+                    <b>{o.name}</b>
+                    <small>{o.note}</small>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="welcome-row">
+            <h3>{words.doorsTitle}</h3>
+            <ul className="welcome-doors">
+              {words.doors.map((d) => (
+                <li key={d.href}>
+                  <Link href={d.href} onClick={close}>
+                    <b>{d.name}</b>
+                    <small>{d.line}</small>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="actions welcome-actions">
+            <button type="button" className="button" onClick={close}>
+              {words.enter}
+            </button>
+            <span className="note">{words.small}</span>
+          </p>
+        </div>
+      </dialog>
+    </>
+  );
+}

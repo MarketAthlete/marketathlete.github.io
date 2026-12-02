@@ -12,6 +12,9 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
 - **Only what Erkan has published.** Every line about Erkan comes from a page Erkan runs (the YouTube channel, X,
   Instagram), and carries that page's address and the day it was read: see `src/data/said.ts`. Never write about
   Erkan's life, family, work, beliefs or plans from anywhere else. Not from a message, not from a stream, not from memory.
+  One line rests on Erkan's public streams themselves and not on a written page: that Erkan hosts the Asia session
+  with TraderMade, the seat the table calls "The SushiBox". The friend who looks after the house has watched it. Add
+  no other line of that kind.
 - **Erkan by name, and no pronoun.** The house speaks about Erkan in the third person and never uses a pronoun for
   Erkan. A quotation keeps Erkan's own words exactly; emoji and hashtags may be left off, and no word is changed.
 - **A kept room stays kept.** A room marked "Kept for Erkan" waits for Erkan's own words. Do not fill it, and do not
@@ -19,8 +22,8 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
 - **Figures and trading.** Only figures Erkan has published, in Erkan's exact words, each with its date, and with the
   risk line beside them. Promise no result. What Erkan trades by is named and pointed to where Erkan teaches it; how
   it works is never written up here.
-- **Other people.** Erkan's partners are linked to pages they run themselves. None of their figures is repeated, and
-  nobody else is written about.
+- **Other people.** Erkan's partners are linked to pages they run themselves (TMade Alex's own site among them, since
+  2 December 2026). None of their figures is repeated, and nobody else is written about.
 - `ready` and `indexable` in `src/data/site.ts` were set on Erkan's word on 2 December 2026. Change either only when
   Erkan asks.
 - If you are unsure what Erkan wants, say so and stop. Do not guess, and do not fill the gap.
@@ -37,10 +40,13 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
 ## Never add these
 
 - No tracking of any kind: no analytics, no pixels, no fingerprinting, no cookies.
-- The device is asked to remember two choices, the scheme and the heat, and nothing else. Add nothing to that.
+- The device is asked to remember two choices, the scheme and the heat, and nothing else. Add nothing to that. The
+  welcome on a first visit knows a returning visitor by those two choices alone.
 - No forms. The letterbox is a list of links.
 - No third-party scripts, fonts, pictures or frames. A visitor's browser asks this site for files and no other.
   Fonts are built in when the site is built.
+- No referral links, discount codes or affiliate links, Erkan's or anyone else's. GitHub Pages is not for running a
+  business, and this house is a portfolio, not a shop. Erkan's own pages carry those.
 - No wallet connection, no custody, no checkout and no minting. The Support window lists pages Erkan runs. A row for
   sending money appears only when Erkan supplies a handle, and no helper ever supplies one.
 - No new package without saying which one, why, and what it loads.

@@ -56,6 +56,11 @@ export default function Desk() {
               <a href={w.link.href} rel="noopener noreferrer" className="link">
                 {w.link.label}
               </a>
+              {"also" in w && w.also ? (
+                <a href={w.also.href} rel="noopener noreferrer" className="link">
+                  {w.also.label}
+                </a>
+              ) : null}
             </div>
           ))}
         </div>

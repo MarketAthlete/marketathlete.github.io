@@ -28,6 +28,8 @@ export interface Tone {
 export const site = {
   /* The name Erkan publishes under, and the name the house uses for the person. */
   name: "Market Athlete",
+  /* The mark beside the name, as Erkan's own channel banner shows it. */
+  mark: "\u2122",
   person: "Erkan",
   organisation: "MarketAthlete",
   url: "https://marketathlete.github.io",
@@ -78,10 +80,45 @@ export const site = {
       "The house asks this device to remember two choices, the scheme and the heat, and nothing else. No cookies, no trackers, no forms.",
     source: { label: "How this house is built", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
     changelog: { label: "What changed, and when", href: "https://marketathlete.github.io/changelog-astro-public/" },
-    rights: "Erkan's words, pictures and mark are Erkan's.",
+    rights: "Market Athlete\u2122 and Erkan's words, pictures and mark are Erkan's.",
   },
 
-  /* The two schemes, named for two sessions of the trading day. */
+  /*
+   * The board by the door: what a first visit is shown, once. It opens again
+   * from "Welcome" in the strip at the foot of the screen, or with
+   * ?welcome=again on any address. It keeps nothing of its own: closing it
+   * keeps the scheme and the heat, and that is how the house knows a visitor
+   * has been in before.
+   */
+  welcome: {
+    label: "Welcome",
+    title: "Come in.",
+    sub: "Choose how you arrive. Both can be changed at any time, from the bar at the top.",
+    schemeTitle: "The light",
+    arrive: {
+      asia: "Night: chalk on iron. The session Erkan hosts with TraderMade.",
+      newyork: "Morning: graphite on steel. The session on Erkan's own channel.",
+    },
+    heatTitle: "The heat",
+    doorsTitle: "Which door first?",
+    doors: [
+      { name: "The table", line: "Where Erkan hosts.", href: "/table/" },
+      { name: "The desk", line: "Live sessions, and the clock of the trading day.", href: "/desk/" },
+      { name: "The training floor", line: "Markets and fitness, and a drill to try.", href: "/training/" },
+    ],
+    enter: "Come in",
+    small: "The house asks this device to remember these two choices, and nothing else.",
+  },
+
+  /* The sill: a thin strip that stays at the foot of the screen, for what should never be far away. */
+  sill: {
+    label: "Always near",
+    changelog: { label: "What changed", href: "https://marketathlete.github.io/changelog-astro-public/" },
+    map: { label: "Map", href: "https://marketathlete.github.io/changelog-astro-public/map/" },
+    source: { label: "Source", wide: " on GitHub", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
+  },
+
+  /* The two schemes, named for two sessions of the trading day: the two Erkan hosts. */
   schemes: {
     label: "Scheme",
     asia: { name: "Asia", note: "night: chalk on iron" },

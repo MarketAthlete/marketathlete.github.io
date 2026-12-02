@@ -14,7 +14,10 @@ export default function FrontDoor() {
       <div className="door frame">
         <div>
           <p className="door-whose">{home.kicker}</p>
-          <h1 className="door-name">{site.name}</h1>
+          <h1 className="door-name">
+            {site.name}
+            <sup className="door-mark">{site.mark}</sup>
+          </h1>
           <p className="door-three">{site.tagline}</p>
           <Line s={home.lede} size="small" />
           <div className="prose">

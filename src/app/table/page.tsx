@@ -31,6 +31,12 @@ export default function TheTable() {
               <a href={s.link.href} rel="noopener noreferrer" className="link">
                 {s.link.label}
               </a>
+              {s.also ? (
+                <a href={s.also.href} rel="noopener noreferrer" className="link">
+                  {s.also.label}
+                </a>
+              ) : null}
+              {s.note ? <p className="note">{s.note}</p> : null}
             </div>
           ))}
         </div>

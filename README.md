@@ -22,7 +22,7 @@
 2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** Erkan. It was set up, and is looked after, as a gift by a friend in Erkan's community. Erkan decides what stays, and can take the keys whenever Erkan likes.
 3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Nothing is needed. To change a word, see *Change the words* below. To ask for a change, tell the friend who looks after it.
 
-Every quotation in this house is one Erkan has published, and it carries the page it is on and the day it was read. Nothing else said about Erkan goes past those pages. A room with nothing in it yet says "Kept for Erkan". It never makes anything up.
+Every quotation in this house is one Erkan has published, and it carries the page it is on and the day it was read. Nothing else said about Erkan goes past those pages and Erkan's public streams. A room with nothing in it yet says "Kept for Erkan". It never makes anything up.
 
 ## <img src="assets/icons/pencil-line.svg" width="24" height="24" alt=""> Change the words
 
@@ -30,7 +30,7 @@ Every word and every setting lives in one folder, [`src/data`](./src/data). Noth
 
 | To change | Open this file |
 | --- | --- |
-| The name, the gift line, the risk line, the colours, the switches, the small words on buttons | [`site.ts`](./src/data/site.ts) |
+| The name, the gift line, the risk line, the colours, the switches, the welcome on a first visit, the strip at the foot of the screen, the small words on buttons | [`site.ts`](./src/data/site.ts) |
 | Erkan's own lines, each with where it was said and when | [`said.ts`](./src/data/said.ts) |
 | The rooms: their names, their addresses, and which are kept | [`rooms.ts`](./src/data/rooms.ts) |
 | What each room says | [`home.ts`](./src/data/home.ts), [`desk.ts`](./src/data/desk.ts), [`training.ts`](./src/data/training.ts), [`film.ts`](./src/data/film.ts), [`coaching.ts`](./src/data/coaching.ts), [`table.ts`](./src/data/table.ts), [`story.ts`](./src/data/story.ts), [`contact.ts`](./src/data/contact.ts), [`pantry.ts`](./src/data/pantry.ts) |
@@ -95,7 +95,8 @@ Three ways, from the lightest to the most final. Each needs only an owner.
 
 - No forms, no sign-in, no cookies, no analytics and no trackers.
 - A visitor's browser asks this site for its files and asks no other site for anything. The fonts are built in, and Erkan's pictures and thumbnails are copies kept here ([`PROVENANCE.md`](./PROVENANCE.md) says where each came from).
-- The device is asked to remember two choices, the scheme and the heat, and nothing else.
+- The device is asked to remember two choices, the scheme and the heat, and nothing else. The welcome on a first visit keeps nothing of its own: once those two choices are kept, it stays shut.
+- No referral links and no discount codes, Erkan's or anyone else's. The house is a portfolio, not a shop.
 - The Support window takes no payment, holds nothing and connects to no wallet.
 - It promises no result from trading, and nothing in it is financial advice.
 
@@ -117,7 +118,7 @@ node scripts/serve-out.mjs              # to look at it on this computer only; s
 | [`src/data/`](./src/data) | Every word and setting |
 | [`src/app/`](./src/app) | The rooms: `/`, `/desk/`, `/training/`, `/film/`, `/coaching/`, `/table/`, `/story/`, `/contact/`, `/pantry/`, and the page for a wrong address, which is the pantry |
 | [`src/plan/geometry.ts`](./src/plan/geometry.ts) | The plan of the house, as numbers: walls, doors, where each name is written |
-| [`src/components/`](./src/components) | The plan, the bar, the session clock, the drill, the Support window |
+| [`src/components/`](./src/components) | The plan, the bar, the welcome board, the sill (the strip at the foot of the screen), the session clock, the drill, the Support window |
 | [`src/app/globals.css`](./src/app/globals.css) | The look: two schemes (Asia, New York) and the heat (Low, Medium, High) |
 | [`public/assets/`](./public/assets) | Erkan's own pictures and thumbnails, copied here |
 | [`retired/`](./retired) | The small site this began as, kept and not built |

@@ -29,8 +29,9 @@ export const coaching = {
       },
       {
         name: "TMade Alex",
-        what: "TraderMade, where Erkan streams",
+        what: "TraderMade, where Erkan hosts the Asia session",
         links: [
+          { label: "tmadealex.github.io", href: "https://tmadealex.github.io/" },
           { label: "TMade Alex on YouTube", href: "https://www.youtube.com/@TMadeAlex" },
           { label: "TMade Alex on X", href: "https://x.com/TMadeAlex" },
         ],

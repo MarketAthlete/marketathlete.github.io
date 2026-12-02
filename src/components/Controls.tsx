@@ -12,13 +12,13 @@ type Names = Record<string, { name: string; note: string }>;
 
 const root = () => document.documentElement;
 
-function subscribe(change: () => void) {
+export function subscribe(change: () => void) {
   const watch = new MutationObserver(change);
   watch.observe(root(), { attributes: true, attributeFilter: ["data-scheme", "data-heat"] });
   return () => watch.disconnect();
 }
 
-function set(key: "scheme" | "heat", value: string) {
+export function setChoice(key: "scheme" | "heat", value: string) {
   root().dataset[key] = value;
   try {
     localStorage.setItem(`marketathlete-${key}`, value);
@@ -55,7 +55,7 @@ function Choice({
             name={`house-${group}`}
             value={id}
             checked={value === id}
-            onChange={() => set(group, id)}
+            onChange={() => setChoice(group, id)}
           />
           <span>{o.name}</span>
         </label>

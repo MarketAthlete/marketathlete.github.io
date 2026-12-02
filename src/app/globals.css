@@ -3,7 +3,7 @@
 /*
  * The look of the house: a chalk plan on cast iron, lit by a flame.
  *
- * Two schemes, named for the two sessions on Erkan's own channel:
+ * Two schemes, named for two sessions of the trading day, the two Erkan hosts:
  *   Asia      night: chalk on iron (the first scheme for everyone)
  *   New York  morning: graphite on steel
  * The flame is mixed from the six --tone-* values in src/data/site.ts. The
@@ -30,6 +30,7 @@
   --hand: var(--font-hand-face), "Bradley Hand", "Segoe Print", cursive;
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --bar-h: 3.75rem;
+  --sill-h: 2.375rem;
 }
 
 :root[data-scheme="newyork"] {
@@ -68,6 +69,7 @@
 html {
   background: var(--ground);
   scroll-padding-top: calc(var(--bar-h) + 1rem);
+  scroll-padding-bottom: calc(var(--sill-h) + 1rem);
 }
 
 body {
@@ -80,6 +82,8 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   overflow-x: clip;
+  /* Room for the sill, which stays at the foot of the screen. */
+  padding-bottom: calc(var(--sill-h) + env(safe-area-inset-bottom, 0px));
 }
 
 main {
@@ -515,20 +519,21 @@ a.plan-room:focus-visible .plan-light {
   opacity: 0.22;
 }
 
-/* The one thing the page plays by itself: the walls are drawn, then the doors open. */
+/* The one thing the page plays by itself: the walls are drawn, then the doors open.
+   It waits until the visitor is in (data-arrived), so the board by the door never hides it. */
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-heat="low"]) .plan[data-draw] .plan-walls line {
+  :root[data-arrived]:not([data-heat="low"]) .plan[data-draw] .plan-walls line {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     animation: plan-draw 0.7s ease-out forwards;
     animation-delay: calc(var(--i) * 55ms);
   }
 
-  :root:not([data-heat="low"]) .plan[data-draw] :is(.plan-furniture, .plan-hand, .plan-kept, .plan-swing, .plan-here, .plan-pilot) {
+  :root[data-arrived]:not([data-heat="low"]) .plan[data-draw] :is(.plan-furniture, .plan-hand, .plan-kept, .plan-swing, .plan-here, .plan-pilot) {
     animation: plan-fade 0.6s 1.35s both;
   }
 
-  :root:not([data-heat="low"]) .plan[data-draw] .plan-leaf {
+  :root[data-arrived]:not([data-heat="low"]) .plan[data-draw] .plan-leaf {
     animation: plan-door 0.7s 1.8s both cubic-bezier(0.3, 0.7, 0.2, 1);
   }
 }
@@ -1106,10 +1111,14 @@ details.more > summary {
   color: var(--ink-soft);
 }
 
-.ref-links {
-  margin-block: 0.6rem 1.4rem;
-  display: grid;
-  gap: 0.3rem;
+.support-elsewhere {
+  max-width: 36rem;
+  margin-bottom: 1.4rem;
+}
+
+.support-elsewhere a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 /* ---------- the list of rooms ---------- */
@@ -1441,4 +1450,307 @@ a.jar:hover::before {
   height: 100%;
   pointer-events: none;
   z-index: 30;
+}
+
+/* ---------- the sill: a thin strip that stays at the foot of the screen ---------- */
+
+.sill {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 20;
+  background: var(--ground);
+  border-top: 1px solid var(--rule);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  font-stretch: 80%;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.sill-inner {
+  height: var(--sill-h);
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2.6vw, 1.9rem);
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sill-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.sill-inner > a,
+.sill-inner > button {
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding-block: 0.3rem;
+}
+
+.sill-inner > a:hover,
+.sill-inner > button:hover {
+  color: var(--ink);
+}
+
+/* The porch light: the pilot, small, beside the welcome. */
+.sill-inner > .sill-welcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+}
+
+.sill-welcome::before {
+  content: "";
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--pilot);
+}
+
+.sill-end {
+  margin-left: auto;
+}
+
+@media (max-width: 30rem) {
+  .sill-wide {
+    display: none;
+  }
+}
+
+@media print {
+  .sill {
+    display: none;
+  }
+}
+
+/* ---------- the board by the door: the welcome ---------- */
+
+.welcome {
+  width: min(44rem, calc(100vw - 1.5rem));
+  /* The board's button lives in the sill, so the board sets its own type again. */
+  white-space: normal;
+  font-stretch: 100%;
+  font-weight: 400;
+  font-size: 1.0625rem;
+}
+
+.welcome-inner {
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.welcome-title {
+  font-size: clamp(2.25rem, 7vw, 3.5rem);
+  line-height: 0.95;
+}
+
+.welcome-title:focus {
+  outline: none;
+}
+
+.welcome-sub {
+  font-family: var(--hand);
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  max-width: 30rem;
+  margin-block: 0.7rem 0.4rem;
+}
+
+.welcome-row {
+  margin-top: 1.4rem;
+}
+
+.welcome-row legend,
+.welcome-row h3 {
+  font-stretch: 80%;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+  color: var(--ink-note);
+  margin-bottom: 0.5rem;
+}
+
+.welcome-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.welcome-heats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.welcome-tile {
+  display: block;
+  cursor: pointer;
+}
+
+.welcome-tile input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.welcome-tile > span {
+  display: grid;
+  gap: 0.15rem;
+  align-content: start;
+  height: 100%;
+  padding: 0.8rem 0.9rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+.welcome-tile b {
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1.125rem;
+  line-height: 1.15;
+}
+
+.welcome-tile small,
+.welcome-doors small {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.welcome-tile small {
+  opacity: 0.82;
+}
+
+/* Each light is shown in its own colours, whichever one the page is in. */
+.welcome-tile-asia > span {
+  background: #15120f;
+  color: #efe9df;
+  border-color: #413d39;
+}
+
+.welcome-tile-newyork > span {
+  background: #e7eaec;
+  color: #1a1d20;
+  border-color: #c2c5c7;
+}
+
+.welcome-tile input:checked + span {
+  border-color: var(--tone-primary);
+  box-shadow: inset 0 0 0 2px var(--tone-primary);
+}
+
+.welcome-tile input:focus-visible + span {
+  outline: 2px solid var(--pilot);
+  outline-offset: 3px;
+}
+
+/* The three heats, each with its own small fire. */
+.welcome-heats i {
+  position: relative;
+  display: block;
+  width: 2.25rem;
+  height: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.welcome-heats i::before,
+.welcome-heats i::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+}
+
+.welcome-heats i::before {
+  left: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--pilot);
+}
+
+.welcome-heat-medium i::after,
+.welcome-heat-high i::after {
+  left: 0.75rem;
+  width: 0.5rem;
+  height: 0.875rem;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: var(--tone-primary);
+}
+
+.welcome-heat-high i::after {
+  box-shadow:
+    0.75rem -0.3rem 0 -0.17rem var(--tone-on-dark),
+    1.2rem 0.1rem 0 -0.19rem var(--tone-on-dark),
+    1.05rem -0.75rem 0 -0.2rem var(--tone-on-dark);
+}
+
+.welcome-doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.welcome-doors a {
+  display: block;
+  height: 100%;
+  padding: 0.7rem 0.9rem 0.8rem;
+  border-left: 2px solid var(--flame);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+.welcome-doors a:hover {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.welcome-doors b {
+  font-stretch: 125%;
+  font-weight: 800;
+}
+
+.welcome-doors small {
+  color: var(--ink-soft);
+}
+
+.welcome-actions {
+  margin-top: 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.25rem;
+}
+
+.welcome-actions .note {
+  flex: 1 1 14rem;
+  margin: 0;
+}
+
+@media (max-width: 34rem) {
+  .welcome-heats,
+  .welcome-doors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .welcome-heats .welcome-tile > span {
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    align-items: center;
+  }
+
+  .welcome-heats i {
+    grid-row: span 2;
+    margin: 0;
+  }
+}
+
+/* The mark beside the name, small. */
+.door-mark {
+  font-size: 0.28em;
+  font-weight: 600;
+  vertical-align: super;
+  margin-left: 0.12em;
+  letter-spacing: 0;
+}
+
+/* The small line under a seat's doors. */
+.set .note {
+  margin: 0;
 }

@@ -36,7 +36,7 @@ export const rooms: Room[] = [
     id: "table",
     name: "The table",
     href: "/table/",
-    line: "Where Erkan hosts, and where to pull up a chair today.",
+    line: "Where Erkan hosts, and where to pull up a chair.",
   },
   {
     id: "desk",
