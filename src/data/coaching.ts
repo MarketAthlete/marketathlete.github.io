@@ -8,10 +8,10 @@ export const coaching = {
 
   lab: {
     title: "The Liquidity Lab",
-    text: "The Liquidity Lab is Zarb's group mentorship for prop firm traders. Erkan's bio names Erkan as a trading coach there, and Erkan's own links list it under \"Education and community\".",
+    text: "Erkan's bio names Erkan as a trading coach for the Liquidity Lab, and Erkan's own links list Zarb's page under \"Education and community\".",
     said: said.instagramBio,
     link: { label: "The Liquidity Lab, on its own page", href: "https://iamzarb.com/" },
-    note: "What the Lab offers and what it costs are on that page, in Zarb's words.",
+    note: "What the Lab offers is on that page, in Zarb's words.",
   },
 
   beside: {
@@ -40,7 +40,7 @@ export const coaching = {
   },
 
   mind: {
-    title: "What Erkan coaches first",
+    title: "Erkan, on the mind",
     lines: [said.psychology, said.limitations, said.sinkOrSwim],
   },
 

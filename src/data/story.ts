@@ -21,7 +21,7 @@ export const story = {
     { when: "February 2023", what: "Erkan joins X." },
     { when: "25 December 2024", what: "The streams turn to futures: the S&P 500, then the Nasdaq." },
     { when: "3 August 2026", what: "A video about a payout, and the same process day after day." },
-    { when: "18 August 2026", what: "The latest stream on the channel so far." },
+    { when: "18 August 2026", what: "The latest stream listed on the channel." },
   ],
   recordNote: "Each date is from the channel's or the profile's own page.",
   kept: [

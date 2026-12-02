@@ -8,7 +8,7 @@ export const home = {
   lede: said.bridges,
   intro: [
     "Erkan trades futures live, coaches other traders, and trains. This house has a room for each.",
-    "Every line in it is Erkan's own, with where it was said. A room that is still waiting says so.",
+    "Every quoted line in it is Erkan's own, with where it was said. A room that is still waiting says so.",
   ],
   comeIn: { label: "Come in", href: "/table/" },
   seeRooms: { label: "See every room", href: "#rooms" },

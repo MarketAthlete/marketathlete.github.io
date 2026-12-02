@@ -11,7 +11,7 @@ All were fetched on **2 December 2026**.
 | File | Fetched from | What it is |
 | --- | --- | --- |
 | `public/assets/erkan/mark.jpg` | the avatar of <https://www.youtube.com/@marketathlete> | the Market Athlete mark: a ring holding rising bars, with a tick that is also an arrow |
-| `public/assets/erkan/banner.jpg` | the banner of <https://www.youtube.com/@marketathlete> | the mark, "MARKET ATHLETE" and "PRECISION. PATIENCE. EXECUTION." |
+| `public/assets/erkan/banner.jpg` | the banner of <https://www.youtube.com/@marketathlete> | the mark, "MARKET ATHLETE™" and "PRECISION. PATIENCE. EXECUTION." |
 | `public/assets/erkan/portrait.jpg` | the profile photograph on <https://x.com/market_athlete> | Erkan, in front of trading screens |
 
 ## The share card

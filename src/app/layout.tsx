@@ -82,7 +82,7 @@ const person = {
   "@type": "Person",
   name: site.person,
   alternateName: site.name,
-  description: site.description,
+  description: `${site.person} publishes as ${site.name}: a futures trader who streams live, a trading coach, and someone who trains.`,
   url: site.url,
   sameAs: [
     "https://www.youtube.com/@marketathlete",

@@ -4,7 +4,7 @@ import { said } from "./said";
 export const desk = {
   lede: said.notJustTrading,
   intro: [
-    "Erkan trades futures on the New York session and streams it live. The channel began in 2022 with forex, and every stream since is still there to watch.",
+    "Erkan trades futures on the New York session and streams it live. The channel began in 2022 with forex, and 62 of its streams are there to watch.",
   ],
 
   clock: {
@@ -29,13 +29,13 @@ export const desk = {
     ways: [
       {
         name: "Erkan's own channel",
-        text: "Live trading on the New York session, and every past stream.",
+        text: "Live trading on the New York session, and the past streams on the channel.",
         link: { label: "Market Athlete on YouTube", href: "https://www.youtube.com/@marketathlete/streams" },
       },
       {
         name: "TraderMade",
-        text: "Erkan's bio on X reads \"Streamer @ TraderMade\". TraderMade's live sessions are on TMade Alex's channel.",
-        link: { label: "TMade Alex on YouTube", href: "https://www.youtube.com/@TMadeAlex/streams" },
+        text: "Erkan's bio on X reads \"Streamer @ TraderMade\". TraderMade is TMade Alex's community.",
+        link: { label: "TMade Alex on YouTube", href: "https://www.youtube.com/@TMadeAlex" },
         said: said.xBio,
       },
     ],
@@ -49,7 +49,7 @@ export const desk = {
     shorts: "shorts",
     videos: "videos",
     first: "First stream",
-    latest: "Latest stream",
+    latest: "Latest stream listed",
     byYear: "Uploads by year",
   },
 
@@ -61,7 +61,7 @@ export const desk = {
 
   words: {
     title: "The words Erkan trades by",
-    lead: "Named here, with where Erkan used each. How any of it works is Erkan's to teach, live and in the Liquidity Lab, and is not written up in this house.",
+    lead: "Named here, with where Erkan used each. How any of it works is Erkan's to teach, and is not written up in this house.",
     list: [
       { word: "VWAP and FVGs", said: said.vwapAndFvgs },
       { word: "DOL, and the behaviour of the session", said: said.dol },

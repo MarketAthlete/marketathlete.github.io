@@ -15,7 +15,7 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
 - **Erkan by name, and no pronoun.** The house speaks about Erkan in the third person and never uses a pronoun for
   Erkan. A quotation keeps Erkan's own words exactly; emoji and hashtags may be left off, and no word is changed.
 - **A kept room stays kept.** A room marked "Kept for Erkan" waits for Erkan's own words. Do not fill it, and do not
-  hint at what might go there.
+  guess at it.
 - **Figures and trading.** Only figures Erkan has published, in Erkan's exact words, each with its date, and with the
   risk line beside them. Promise no result. What Erkan trades by is named and pointed to where Erkan teaches it; how
   it works is never written up here.

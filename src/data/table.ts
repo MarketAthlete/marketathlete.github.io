@@ -4,7 +4,7 @@ import { said } from "./said";
 export const table = {
   lede: "Every house has a table. This one is where Erkan hosts.",
   intro: [
-    "Erkan hosts live sessions, and the door is open. Here is where to pull up a chair today.",
+    "Erkan hosts live sessions, and the door is open. Here is where to pull up a chair.",
   ],
 
   seatsTitle: "Pull up a chair",
@@ -16,8 +16,8 @@ export const table = {
     },
     {
       name: "With TraderMade",
-      text: "Erkan streams with TraderMade, on TMade Alex's channel.",
-      link: { label: "TMade Alex, live streams", href: "https://www.youtube.com/@TMadeAlex/streams" },
+      text: "Erkan's bio on X reads \"Streamer @ TraderMade\". TraderMade is TMade Alex's community.",
+      link: { label: "TMade Alex on YouTube", href: "https://www.youtube.com/@TMadeAlex" },
     },
     {
       name: "In the Lab",
@@ -26,7 +26,7 @@ export const table = {
     },
   ],
 
-  cookedTitle: "In the kitchen's own word",
+  cookedTitle: "In Erkan's own word",
   cooked: said.cooked,
   cookedNote: "The word is Erkan's own, from the day itself.",
 

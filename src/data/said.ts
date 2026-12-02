@@ -141,7 +141,7 @@ export const said = {
     when: "2026-08-04",
   },
   withZarb: {
-    text: "Chilling with my man @iamzarb on @propfirmmatchTV having great conversations and good vibes as we cruise through FOMC being GREEN GREEN GREEN",
+    text: "Chilling with my man @iamzarb",
     where: "X",
     href: x("2115553217442709547"),
     when: "2026-10-28",
@@ -202,7 +202,7 @@ export const said = {
     when: "2026-10-25",
   },
   dol: {
-    text: "That clean price action just hits different!! As long as you identify your DOL and study the behavior of the session, you capture some nice moves",
+    text: "As long as you identify your DOL and study the behavior of the session, you capture some nice moves",
     where: "Instagram reel",
     href: reel("DfVJ8Fyvp6P"),
     when: "2026-11-04",

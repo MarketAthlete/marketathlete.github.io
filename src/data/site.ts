@@ -52,7 +52,7 @@ export const site = {
 
   /*
    * The house is open and may be found by search.
-   * Both were set on 2 December 2026, on Erkan's word, given through Christopher.
+   * Both were set on 2 December 2026, on Erkan's word.
    * ready: false would show one quiet holding line at every address.
    * indexable: false would ask search engines not to list the house.
    */
@@ -81,7 +81,7 @@ export const site = {
     rights: "Erkan's words, pictures and mark are Erkan's.",
   },
 
-  /* The two schemes, named for the two sessions on Erkan's own channel. */
+  /* The two schemes, named for two sessions of the trading day. */
   schemes: {
     label: "Scheme",
     asia: { name: "Asia", note: "night: chalk on iron" },

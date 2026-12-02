@@ -22,7 +22,7 @@
 2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** Erkan. It was set up, and is looked after, as a gift by a friend in Erkan's community. Erkan decides what stays, and can take the keys whenever Erkan likes.
 3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Nothing is needed. To change a word, see *Change the words* below. To ask for a change, tell the friend who looks after it.
 
-Every line about Erkan in this house is one Erkan has published, and it carries the page it is on and the day it was read. A room with nothing in it yet says "Kept for Erkan". It never makes anything up.
+Every quotation in this house is one Erkan has published, and it carries the page it is on and the day it was read. Nothing else said about Erkan goes past those pages. A room with nothing in it yet says "Kept for Erkan". It never makes anything up.
 
 ## <img src="assets/icons/pencil-line.svg" width="24" height="24" alt=""> Change the words
 

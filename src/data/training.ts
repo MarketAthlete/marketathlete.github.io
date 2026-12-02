@@ -33,7 +33,7 @@ export const training = {
       early: "Early. The setup was not there yet.",
       late: "Late. It was there, and it went.",
     },
-    done: "Three reps. The same three words, every session.",
+    done: "Three reps. The same three words, every time.",
     closing: said.stayPatient,
   },
 };

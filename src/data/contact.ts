@@ -4,7 +4,7 @@ export const contact = {
   note: "No address is copied into this house. To reach Erkan, write on a page Erkan runs.",
   links: [
     { label: "YouTube", handle: "Market Athlete", href: "https://www.youtube.com/@marketathlete", note: "Live streams, shorts and videos." },
-    { label: "X", handle: "market_athlete", href: "https://x.com/market_athlete", note: "Trades, months, and what Erkan is thinking." },
+    { label: "X", handle: "market_athlete", href: "https://x.com/market_athlete", note: "Posts, in Erkan's own words." },
     { label: "Instagram", handle: "market.athlete", href: "https://www.instagram.com/market.athlete/", note: "Reels, and the links Erkan keeps in the bio." },
   ],
   alsoTitle: "Erkan also points here",
