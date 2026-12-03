@@ -85,14 +85,24 @@ function SupportWords() {
           </li>
         ))}
       </ul>
-      <h3 className="window-sub">{support.elsewhere.title}</h3>
-      <p className="note support-elsewhere">
-        {support.elsewhere.text}{" "}
-        <a href={support.elsewhere.link.href} rel="noopener noreferrer">
-          {support.elsewhere.link.label}
+      <h3 className="window-sub">{support.linksTitle}</h3>
+      <p className="note">
+        {support.linksLead}{" "}
+        <a href={support.linksSource.href} rel="noopener noreferrer">
+          {support.linksSource.label}
         </a>
         .
       </p>
+      <ul className="ref-links">
+        {support.links.map((l) => (
+          <li key={l.label}>
+            <a href={l.href} rel="noopener noreferrer sponsored" className="link">
+              {l.label}
+            </a>
+            <span className="note"> {l.note}</span>
+          </li>
+        ))}
+      </ul>
       {site.supportHandle ? (
         <div className="support-money">
           <h3 className="window-sub">{support.moneyTitle}</h3>

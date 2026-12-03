@@ -1111,14 +1111,10 @@ details.more > summary {
   color: var(--ink-soft);
 }
 
-.support-elsewhere {
-  max-width: 36rem;
-  margin-bottom: 1.4rem;
-}
-
-.support-elsewhere a {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.ref-links {
+  margin-block: 0.6rem 1.4rem;
+  display: grid;
+  gap: 0.3rem;
 }
 
 /* ---------- the list of rooms ---------- */

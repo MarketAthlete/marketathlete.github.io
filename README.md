@@ -96,7 +96,7 @@ Three ways, from the lightest to the most final. Each needs only an owner.
 - No forms, no sign-in, no cookies, no analytics and no trackers.
 - A visitor's browser asks this site for its files and asks no other site for anything. The fonts are built in, and Erkan's pictures and thumbnails are copies kept here ([`PROVENANCE.md`](./PROVENANCE.md) says where each came from).
 - The device is asked to remember two choices, the scheme and the heat, and nothing else. The welcome on a first visit keeps nothing of its own: once those two choices are kept, it stays shut.
-- No referral links and no discount codes, Erkan's or anyone else's. The house is a portfolio, not a shop.
+- It sells nothing. It is a portfolio first: the only referral links in it are Erkan's own three, listed last in the Support window, exactly as Erkan publishes them and said plainly to be referral links.
 - The Support window takes no payment, holds nothing and connects to no wallet.
 - It promises no result from trading, and nothing in it is financial advice.
 
