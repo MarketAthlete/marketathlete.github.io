@@ -9,7 +9,7 @@
 
 [![Site](https://img.shields.io/badge/Site-marketathlete.github.io-d63c1a?style=flat-square)](https://marketathlete.github.io/)
 ![Status](https://img.shields.io/badge/Status-open-4f170b?style=flat-square)
-![Opened](https://img.shields.io/badge/Opened-2026--12--02-a32e14?style=flat-square)
+![Opened](https://img.shields.io/badge/Opened-2026--12--03-a32e14?style=flat-square)
 ![For](https://img.shields.io/badge/For-Erkan-64748b?style=flat-square)
 
 <img src="assets/icons/map-pin.svg" width="16" height="16" alt=""> **You are here:** MarketAthlete › `marketathlete.github.io` · public · `main` is the working branch
