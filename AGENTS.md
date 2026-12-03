@@ -50,7 +50,28 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
   GitHub Pages is not for running a business, and this house is a portfolio first, never a marketing page.
 - No wallet connection, no custody, no checkout and no minting. The Support window lists pages Erkan runs. A row for
   sending money appears only when Erkan supplies a handle, and no helper ever supplies one.
-- No new package without saying which one, why, and what it loads.
+- No new package without saying which one, why, and what it loads. The one beyond the framework is `three`, for the
+  walk on the first screen. It is built into the site's own files and loaded only there. No model, texture or font is
+  ever fetched for it: the house is drawn from the plan's own numbers.
+
+## The walk on the first screen
+
+The front door's plan stands up as a house in 3D, and scrolling walks through it (`src/walk/`,
+`src/components/Walk.tsx`). If you change it, keep these true:
+
+- **The plan is the house's still form, and it always works.** At Low heat, when a device asks for less motion or to
+  save data, without WebGL, and the moment 3D fails or runs slow, the page shows the chalk plan, silently. Never make
+  the plan depend on the walk.
+- **The walk is a picture of the list.** Each room's name, line and door are ordinary page content beside the walk
+  (the list of stops). The 3D canvas is hidden from screen readers and holds no words of its own beyond the plan's.
+- **One thing plays by itself:** the house standing up, once. Everything else answers the scroll or a key. No loop
+  runs while nothing moves.
+- **Nothing new is kept.** The walk reads the scheme and the heat from the page; the head script marks `data-walk`
+  and stores nothing.
+- **The plan pops out** over every page (`PlanWindow.tsx`): from "Rooms", the small plan in each room, and the corner
+  of the walk. On a tall phone it turns on its side and its words stay upright (`turned` in `geometry.ts`).
+- The way through the house and how each room is seen are numbers in `src/plan/geometry.ts` (`route`, `views`).
+  Words stay in `src/data/`.
 
 ## Never ask for a secret
 

@@ -1,17 +1,22 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, ReactNode, SVGProps } from "react";
 import Link from "next/link";
 import { room as roomOf, type RoomId } from "@/data/rooms";
 import { site } from "@/data/site";
-import { VIEW, boxes, doors, frontStep, labels, letterbox, walls, type Door, type PlanRoom } from "@/plan/geometry";
+import { VIEW, boxes, doors, frontStep, labels, letterbox, turned, walls, type Door, type PlanRoom } from "@/plan/geometry";
 
 /*
- * The plan of the house. One drawing serves three places: the first screen
- * (large, with furniture and names), the top of every room (small, as the
- * menu), and the window that lists the rooms.
+ * The plan of the house. One drawing serves every place it appears: the first
+ * screen (large, with furniture and names), the window that opens from "Rooms"
+ * and from the small plan at the top of every room, that small plan itself,
+ * and the corner of the walk on the first screen.
  *
  * Every room is a link. A room's door swings open when the room is pointed at
  * or focused; a kept room's door stands open already. The walls are roughened
  * so they read as chalk.
+ *
+ * `turn` stands the plan on its side for a tall, narrow screen: the drawing
+ * turns, and the words stay upright. `still` draws it with no links, for a
+ * place where the whole plan is one button.
  */
 
 const ORDER: PlanRoom[] = ["training", "desk", "film", "coaching", "table", "pantry", "story", "spare"];
@@ -90,6 +95,11 @@ const furniture: Record<PlanRoom, ReactNode> = {
   spare: null,
 };
 
+/* Where a word sits: on the plan as drawn, or, when the plan is turned, at its own place and turned back upright. */
+function place(turn: boolean, flat: [number, number], side: [number, number]): SVGProps<SVGTextElement> {
+  return turn ? { x: side[0], y: side[1], transform: `rotate(-90 ${side[0]} ${side[1]})` } : { x: flat[0], y: flat[1] };
+}
+
 function DoorLeaf({ d }: { d: Door }) {
   /* +1 or -1: which way the leaf turns from open to shut. */
   const turn = d.ox * d.cy - d.oy * d.cx;
@@ -106,16 +116,46 @@ function DoorLeaf({ d }: { d: Door }) {
   );
 }
 
-function Here({ at, label, left = false }: { at: [number, number]; label: boolean; left?: boolean }) {
+function Here({ at, label, left = false, turn }: { at: [number, number]; label: boolean; left?: boolean; turn: boolean }) {
   return (
     <g className="plan-here" transform={`translate(${at[0]} ${at[1]})`}>
       <circle className="plan-here-ring" r={label ? 15 : 40} />
       <circle className="plan-here-dot" r={label ? 6.5 : 18} />
       {label ? (
-        <text className="plan-hand" x={left ? -24 : 24} y="9" textAnchor={left ? "end" : "start"}>
-          {site.ui.youAreHere}
-        </text>
+        <g transform={turn ? "rotate(-90)" : undefined}>
+          <text className="plan-hand" x={left && !turn ? -24 : 24} y="9" textAnchor={left && !turn ? "end" : "start"}>
+            {site.ui.youAreHere}
+          </text>
+        </g>
       ) : null}
+    </g>
+  );
+}
+
+/* A room: a link, or, on a still plan, only a drawing. */
+function RoomShape({
+  still,
+  href,
+  className,
+  label,
+  current,
+  children,
+}: {
+  still: boolean;
+  href?: string;
+  className: string;
+  label: string;
+  current: boolean;
+  children: ReactNode;
+}) {
+  if (still) return <g className={className}>{children}</g>;
+  return href ? (
+    <Link href={href} className={className} aria-label={label} aria-current={current ? "page" : undefined}>
+      {children}
+    </Link>
+  ) : (
+    <g className={className} role="img" aria-label={label}>
+      {children}
     </g>
   );
 }
@@ -125,24 +165,33 @@ export default function Plan({
   size = "full",
   uid,
   draw = false,
+  turn = false,
+  still = false,
 }: {
-  /** The room the visitor is in. */
-  here: RoomId;
+  /** The room the visitor is in, or null to mark none. */
+  here: RoomId | null;
   size?: "full" | "mini";
   /** A short name, different for each plan on a page, so their chalk filters do not collide. */
   uid: string;
   /** true on the first screen only: the walls are drawn in, once. */
   draw?: boolean;
+  /** Stand the plan on its side, for a tall narrow screen. */
+  turn?: boolean;
+  /** No links: the plan is a picture inside something that is itself pressed. */
+  still?: boolean;
 }) {
   const full = size === "full";
   const chalk = full ? `url(#chalk-${uid})` : undefined;
+  const w = turn ? VIEW.h : VIEW.w;
+  const h = turn ? VIEW.w : VIEW.h;
 
   return (
     <svg
-      className={`plan plan-${size}`}
-      viewBox={`0 0 ${VIEW.w} ${VIEW.h}`}
-      role="group"
-      aria-label={site.ui.planTitle}
+      className={`plan plan-${size}${turn ? " plan-turned" : ""}`}
+      viewBox={`0 0 ${w} ${h}`}
+      role={still ? undefined : "group"}
+      aria-label={still ? undefined : site.ui.planTitle}
+      aria-hidden={still ? true : undefined}
       data-draw={draw ? "" : undefined}
     >
       {full ? (
@@ -154,95 +203,96 @@ export default function Plan({
         </defs>
       ) : null}
 
-      {ORDER.map((id) => {
-        const r = roomOf(id);
-        const b = boxes[id];
-        const lab = labels[id];
-        const door = doors.find((d) => d.room === id);
-        const cls = `plan-room${r.kept ? " is-kept" : ""}${here === id ? " is-here" : ""}`;
-        const inner = (
-          <>
-            <rect className="plan-light" x={b.x} y={b.y} width={b.w} height={b.h} />
-            {r.kept ? (
-              <rect className="plan-kept" x={b.x + 16} y={b.y + 16} width={b.w - 32} height={b.h - 32} />
-            ) : null}
-            {full && furniture[id] ? (
-              <g className="plan-furniture" filter={chalk}>
-                {furniture[id]}
-              </g>
-            ) : null}
-            {full && id === "table" ? (
-              <g className="plan-pilot">
-                <path d="M447 372 c-5 -7 -1 -11 0 -15 c1 4 5 8 0 15z" />
-                <circle cx="447" cy="377" r="3" />
-              </g>
-            ) : null}
-            {door ? <DoorLeaf d={door} /> : null}
-            {full ? (
-              <text className={`plan-hand plan-name${id === "pantry" ? " is-small" : ""}`} x={lab.x} y={lab.y}>
-                {r.name}
-              </text>
-            ) : null}
-            {full && r.kept ? (
-              <text className="plan-hand plan-note" x={lab.x} y={lab.y + 28}>
-                {site.ui.kept}
-              </text>
-            ) : null}
-            {full && id === "pantry" ? (
-              <text className="plan-hand plan-note plan-lost" x={lab.x} y={lab.y - 22}>
-                {site.ui.lost}
-              </text>
-            ) : null}
-            {here === id ? <Here at={lab.here} label={full} /> : null}
-            <rect className="plan-hit" x={b.x} y={b.y} width={b.w} height={b.h} />
-          </>
-        );
-        const name = `${r.name}. ${r.line}${r.kept ? ` ${site.ui.kept}.` : ""}`;
-        return r.href ? (
-          <Link key={id} href={r.href} className={cls} aria-label={name} aria-current={here === id ? "page" : undefined}>
-            {inner}
-          </Link>
-        ) : (
-          <g key={id} className={cls} role="img" aria-label={name}>
-            {inner}
-          </g>
-        );
-      })}
+      <g transform={turn ? `translate(${VIEW.h} 0) rotate(90)` : undefined}>
+        {ORDER.map((id) => {
+          const r = roomOf(id);
+          const b = boxes[id];
+          const lab = labels[id];
+          const side = turned[id];
+          const door = doors.find((d) => d.room === id);
+          const cls = `plan-room${r.kept ? " is-kept" : ""}${here === id ? " is-here" : ""}`;
+          const name = `${r.name}. ${r.line}${r.kept ? ` ${site.ui.kept}.` : ""}`;
+          return (
+            <RoomShape key={id} still={still} href={r.href} className={cls} label={name} current={here === id}>
+              <rect className="plan-light" x={b.x} y={b.y} width={b.w} height={b.h} />
+              {r.kept ? <rect className="plan-kept" x={b.x + 16} y={b.y + 16} width={b.w - 32} height={b.h - 32} /> : null}
+              {full && furniture[id] ? (
+                <g className="plan-furniture" filter={chalk}>
+                  {furniture[id]}
+                </g>
+              ) : null}
+              {full && id === "table" ? (
+                <g className="plan-pilot" transform={turn ? "rotate(-90 447 372)" : undefined}>
+                  <path d="M447 372 c-5 -7 -1 -11 0 -15 c1 4 5 8 0 15z" />
+                  <circle cx="447" cy="377" r="3" />
+                </g>
+              ) : null}
+              {door ? <DoorLeaf d={door} /> : null}
+              {full ? (
+                <text className={`plan-hand plan-name${id === "pantry" || (turn && side.small) ? " is-small" : ""}`} {...place(turn, [lab.x, lab.y], side.name)}>
+                  {r.name}
+                </text>
+              ) : null}
+              {full && r.kept ? (
+                <text className="plan-hand plan-note" {...place(turn, [lab.x, lab.y + 28], [side.name[0] + 28, side.name[1]])}>
+                  {site.ui.kept}
+                </text>
+              ) : null}
+              {full && id === "pantry" ? (
+                <text className="plan-hand plan-note plan-lost" {...place(turn, [lab.x, lab.y - 22], side.note ?? side.name)}>
+                  {site.ui.lost}
+                </text>
+              ) : null}
+              {here === id ? <Here at={lab.here} label={full} turn={turn} /> : null}
+              <rect className="plan-hit" x={b.x} y={b.y} width={b.w} height={b.h} />
+            </RoomShape>
+          );
+        })}
 
-      <g className="plan-walls" filter={chalk}>
-        {walls.map(([x1, y1, x2, y2], i) => (
-          <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} pathLength={1} style={{ "--i": i } as CSSProperties} />
-        ))}
-      </g>
-
-      {/* Outside the front door: where a visitor arrives, and the letterbox. */}
-      <Link
-        href={roomOf("door").href as string}
-        className={`plan-room plan-step${here === "door" ? " is-here" : ""}`}
-        aria-label={`${roomOf("door").name}. ${roomOf("door").line}`}
-        aria-current={here === "door" ? "page" : undefined}
-      >
-        {here === "door" ? <Here at={frontStep} label={full} left /> : <circle className="plan-step-dot" cx={frontStep[0]} cy={frontStep[1]} r="5" />}
-        <rect className="plan-hit" x="470" y="704" width="150" height="52" />
-      </Link>
-      <Link
-        href={roomOf("letterbox").href as string}
-        className={`plan-room plan-letterbox${here === "letterbox" ? " is-here" : ""}`}
-        aria-label={`${roomOf("letterbox").name}. ${roomOf("letterbox").line}`}
-        aria-current={here === "letterbox" ? "page" : undefined}
-      >
-        <g className="plan-furniture" filter={chalk}>
-          <rect x={letterbox.x} y={letterbox.y} width={letterbox.w} height={letterbox.h} rx="3" />
-          <path d={`M${letterbox.x + 5} ${letterbox.y + 6} h${letterbox.w - 10}`} />
+        <g className="plan-walls" filter={chalk}>
+          {walls.map(([x1, y1, x2, y2], i) => (
+            <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} pathLength={1} style={{ "--i": i } as CSSProperties} />
+          ))}
         </g>
-        {full ? (
-          <text className="plan-hand plan-note" x={letterbox.x + letterbox.w + 10} y={letterbox.y + 16}>
-            {roomOf("letterbox").name}
-          </text>
-        ) : null}
-        {here === "letterbox" ? <Here at={[letterbox.x + letterbox.w / 2, letterbox.y + letterbox.h / 2]} label={false} /> : null}
-        <rect className="plan-hit" x={letterbox.x - 10} y="704" width="200" height="52" />
-      </Link>
+
+        {/* Outside the front door: where a visitor arrives, and the letterbox. */}
+        <RoomShape
+          still={still}
+          href={roomOf("door").href}
+          className={`plan-room plan-step${here === "door" ? " is-here" : ""}`}
+          label={`${roomOf("door").name}. ${roomOf("door").line}`}
+          current={here === "door"}
+        >
+          {here === "door" ? (
+            <Here at={frontStep} label={full} left turn={turn} />
+          ) : (
+            <circle className="plan-step-dot" cx={frontStep[0]} cy={frontStep[1]} r="5" />
+          )}
+          <rect className="plan-hit" x="470" y="704" width="150" height="52" />
+        </RoomShape>
+        <RoomShape
+          still={still}
+          href={roomOf("letterbox").href}
+          className={`plan-room plan-letterbox${here === "letterbox" ? " is-here" : ""}`}
+          label={`${roomOf("letterbox").name}. ${roomOf("letterbox").line}`}
+          current={here === "letterbox"}
+        >
+          <g className="plan-furniture" filter={chalk}>
+            <rect x={letterbox.x} y={letterbox.y} width={letterbox.w} height={letterbox.h} rx="3" />
+            <path d={`M${letterbox.x + 5} ${letterbox.y + 6} h${letterbox.w - 10}`} />
+          </g>
+          {full ? (
+            /* Turned, this one name runs along the outside wall, as a plan writes a name in a narrow place. */
+            <text className="plan-hand plan-note" x={letterbox.x + letterbox.w + 10} y={letterbox.y + 16}>
+              {roomOf("letterbox").name}
+            </text>
+          ) : null}
+          {here === "letterbox" ? (
+            <Here at={[letterbox.x + letterbox.w / 2, letterbox.y + letterbox.h / 2]} label={false} turn={turn} />
+          ) : null}
+          <rect className="plan-hit" x={letterbox.x - 10} y="704" width="200" height="52" />
+        </RoomShape>
+      </g>
     </svg>
   );
 }
