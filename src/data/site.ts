@@ -1,117 +1,58 @@
 /*
- * Every word and every setting of this site lives in this folder (src/data).
- * To change what the site says, change the text between the quote marks below
- * and save. Nothing else needs touching.
+ * Every word and every setting of this house lives in this folder (src/data).
+ * To change what the house says, change the text between the quote marks and
+ * save. Nothing else needs touching.
  *
- *   site.ts     the name, the words, the links, the colours, and three switches
- *               (ready, indexable, supportAddress)
- *   work.ts     the list of work (empty until someone fills it)
- *   gallery.ts  the list of pictures (empty until someone fills it)
+ *   site.ts      the name, the gift line, the colours, the switches, the small words
+ *   said.ts      Erkan's own lines, each with where it was said and when
+ *   rooms.ts     the rooms: their names, their addresses, and which are kept
+ *   home.ts, training.ts, desk.ts, film.ts, coaching.ts, table.ts, story.ts,
+ *   contact.ts, support.ts, pantry.ts    one file for each room
+ *   uploads.ts   the list of uploads on YouTube (written by a script)
  *
- * The about, offer and links lists below each hold an example line that starts
- * with two slashes (//). A line that starts with // is a note and does not show
- * on the site. To use an example, remove the two slashes at its start, then
- * change the words between the quote marks.
+ * The rule of this house: Erkan by name, never a pronoun, and only what Erkan
+ * has published. A room with nothing in it yet says so. It never makes anything up.
  */
 
-export interface SiteLink {
-  /** The words people read, for example "Write to me". */
-  label: string;
-  /** Where the link goes: a web address, or a mailto: address. */
-  href: string;
-  /** Optional: one short line under the link. */
-  note?: string;
-}
-
-export interface Offer {
-  title: string;
-  text: string;
-}
-
 export interface Tone {
-  /** The four shades of this home's colour family. */
+  /** The four shades of this home's colour family, vermilion. */
   primary: string;
   deep: string;
   mid: string;
   tint: string;
-  /** The two lighter shades used when a device is in dark mode. */
+  /** The two lighter shades used on the night scheme. */
   onDark: string;
   onDarkSoft: string;
 }
 
-export interface Site {
-  name: string;
-  organisation: string;
-  language: string;
-  tagline: string;
-  about: string[];
-  offer: Offer[];
-  links: SiteLink[];
-  tone: Tone;
-  indexable: boolean;
-  ready: boolean;
-  supportAddress: string;
-  supportNetwork: string;
-  supportNote: string;
-  labels: {
-    about: string;
-    work: string;
-    gallery: string;
-    offer: string;
-    contact: string;
-    support: string;
-    empty: string;
-  };
-  holding: {
-    title: string;
-    lines: string[];
-    /** Who set the place up. {name} in the line is filled with a link to `by`. */
-    gift: { line: string; by: { name: string; href: string } };
-  };
-  notFound: { title: string; line: string; back: string };
-  footer: string;
-  ui: {
-    skip: string;
-    menu: string;
-    seeIt: string;
-    openPicture: string;
-    pictureCount: string;
-    closePicture: string;
-    previousPicture: string;
-    nextPicture: string;
-    ownAddress: string;
-    network: string;
-    copyAddress: string;
-    addressCopied: string;
-    supportHow: string;
-  };
-}
-
-export const site: Site = {
-  /* Who the site speaks for, and the organisation that holds it. */
-  name: "Erkan",
+export const site = {
+  /* The name Erkan publishes under, and the name the house uses for the person. */
+  name: "Market Athlete",
+  /* The mark beside the name, as Erkan's own channel banner shows it. */
+  mark: "\u2122",
+  /*
+   * Erkan's mark, the picture: a cyan ring holding rising bars, with a tick that is also an arrow. It is
+   * Erkan's channel picture, restored sharp. It is always shown whole, on its own black square, in Erkan's
+   * own colours, and never moves. The bar, the board by the door and the foot show it beside the name.
+   */
+  markPicture: {
+    src: "/assets/erkan/mark.svg",
+    png: "/assets/erkan/mark-1024.png",
+    alt: "Erkan's mark: a cyan ring holding rising bars, two red and one cyan, with a tick that is also an arrow.",
+  },
+  person: "Erkan",
   organisation: "MarketAthlete",
-  language: "en-GB",
+  url: "https://marketathlete.github.io",
+  language: "en",
 
-  /* One line under the name. Empty until its owner writes it. */
-  tagline: "",
+  /* Erkan's own three words, from the banner of the channel. */
+  tagline: "Precision. Patience. Execution.",
 
-  /* The about section: one entry per paragraph. Remove the two slashes to use the example. */
-  about: [
-    // "A first paragraph, in the owner's own words.",
-  ],
+  /* The line search engines and link previews show. */
+  description:
+    "The house of Erkan, who publishes as Market Athlete: a futures trader who streams live, a trading coach, and someone who trains. Precision. Patience. Execution.",
 
-  /* What is offered: a short title and a sentence or two for each. Remove the two slashes to use the example. */
-  offer: [
-    // { title: "A thing on offer", text: "What it is, said plainly." },
-  ],
-
-  /* The contact page is these links and nothing else. There is no form. Remove the two slashes to use the example. */
-  links: [
-    // { label: "A place to find me", href: "https://example.org/", note: "Optional: one short line." },
-  ],
-
-  /* The colour family. The whole site is drawn from these six values. */
+  /* The colour family. The flame in this house is mixed from these six values. */
   tone: {
     primary: "#d63c1a",
     deep: "#4f170b",
@@ -119,79 +60,105 @@ export const site: Site = {
     tint: "#feece7",
     onDark: "#ff7752",
     onDarkSoft: "#ffb399",
-  },
-
-  /* false = search engines are told not to list the site. Change to true when it should be found. */
-  indexable: false,
-
-  /* false = every address shows the one quiet holding page. Change to true to show the real sections. */
-  ready: false,
+  } satisfies Tone,
 
   /*
-   * The owner's own wallet address, and the network it is on. The support panel
-   * appears only when both are filled in, so nobody sends to the wrong network.
-   * While either one is empty, the panel is not on the site at all.
+   * The house is open and may be found by search.
+   * Both were set on 2 December 2026, on Erkan's word.
+   * ready: false would show one quiet holding line at every address.
+   * indexable: false would ask search engines not to list the house.
    */
-  supportAddress: "",
-  supportNetwork: "",
-  /* Optional: one plain line of the owner's own, shown above the address. */
+  ready: true,
+  indexable: true,
+
+  /*
+   * A way to send money, if Erkan ever wants one here. Only Erkan supplies it.
+   * While supportHandle is empty, the Support window shows no row for money at all.
+   */
+  supportHandle: "",
+  supportHandleLabel: "",
   supportNote: "",
 
-  /* The headings of the sections, and the words in the menu. */
-  labels: {
-    about: "About",
-    work: "Work",
-    gallery: "Gallery",
-    offer: "What I offer",
-    contact: "Contact",
-    support: "Support",
-    /* Shown on a page that has nothing on it yet. */
-    empty: "Nothing is here yet.",
-  },
+  /* The gift line, at the foot of every page. */
+  gift: "This house was set up, and is looked after, as a gift by a friend in Erkan's community. Erkan decides what stays.",
 
-  /* The holding page, shown while ready is false. */
-  holding: {
-    title: "A place is being kept here.",
-    lines: [
-      "A website should sound like the person it speaks for, so this one waits for Erkan.",
-      "Nothing is asked of anyone, and nothing is expected.",
-    ],
-    /* Leave {name} as it is: the site puts the link there. */
-    gift: {
-      line: "{name}, a friend, set this place up as a gift. Nothing here speaks for Erkan yet, and Erkan decides what stays.",
-      by: { name: "Christopher W", href: "https://github.com/drasticstatic" },
-    },
-  },
+  /* The plain risk line that stays beside anything about trading. */
+  risk: "Trading futures carries a real risk of loss. Nothing in this house is financial advice, and a past result promises nothing about the next one.",
 
-  /* The page shown for an address that does not exist. */
-  notFound: {
-    title: "This page is not here.",
-    line: "The address may have changed, or it may never have been one.",
-    back: "Go to the front page",
+  footer: {
+    remembers:
+      "The house asks this device to remember two choices, the scheme and the heat, and nothing else. No cookies, no trackers, no forms.",
+    source: { label: "How this house is built", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
+    changelog: { label: "What changed, and when", href: "https://marketathlete.github.io/changelog-astro-public/" },
+    rights: "Market Athlete\u2122 and Erkan's words, pictures and mark are Erkan's.",
   },
-
-  /* The one line at the foot of every page once the site is ready. (The holding page says it in its own words.) */
-  footer: "This place was set up as a gift. The person it is for decides what stays.",
 
   /*
-   * The small words on buttons and for screen readers. They rarely need changing.
-   * In pictureCount, {n} and {total} are filled in by the site: leave them as they are.
+   * The board by the door: what a first visit is shown, once. It opens again
+   * from "Welcome" in the strip at the foot of the screen, or with
+   * ?welcome=again on any address. It keeps nothing of its own: closing it
+   * keeps the scheme and the heat, and that is how the house knows a visitor
+   * has been in before.
    */
+  welcome: {
+    label: "Welcome",
+    title: "Come in.",
+    sub: "Choose how you arrive. Both can be changed at any time, from the bar at the top.",
+    schemeTitle: "The light",
+    arrive: {
+      asia: "Night: chalk on iron. The session Erkan hosts with TraderMade.",
+      newyork: "Morning: graphite on steel. The session on Erkan's own channel.",
+    },
+    heatTitle: "The heat",
+    doorsTitle: "Which door first?",
+    doors: [
+      { name: "The table", line: "Where Erkan hosts.", href: "/table/" },
+      { name: "The desk", line: "Live sessions, and the clock of the trading day.", href: "/desk/" },
+      { name: "The training floor", line: "Markets and fitness, and a drill to try.", href: "/training/" },
+    ],
+    enter: "Come in",
+    small: "The house asks this device to remember these two choices, and nothing else.",
+  },
+
+  /* The sill: a thin strip that stays at the foot of the screen, for what should never be far away. */
+  sill: {
+    label: "Always near",
+    changelog: { label: "What changed", href: "https://marketathlete.github.io/changelog-astro-public/" },
+    map: { label: "Map", href: "https://marketathlete.github.io/changelog-astro-public/map/" },
+    source: { label: "Source", wide: " on GitHub", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
+  },
+
+  /* The two schemes, named for two sessions of the trading day: the two Erkan hosts. */
+  schemes: {
+    label: "Scheme",
+    asia: { name: "Asia", note: "night: chalk on iron" },
+    newyork: { name: "New York", note: "morning: graphite on steel" },
+  },
+
+  /* The heat dial. */
+  heat: {
+    label: "Heat",
+    low: { name: "Low", note: "the pilot light alone, and still" },
+    medium: { name: "Medium", note: "the house as it arrives" },
+    high: { name: "High", note: "embers, and chalk dust under the pointer" },
+  },
+
+  /* The small words on buttons and for screen readers. */
   ui: {
-    skip: "Skip to the page",
-    menu: "Pages",
-    seeIt: "See it",
-    openPicture: "Open the picture",
-    pictureCount: "Picture {n} of {total}",
-    closePicture: "Close the picture",
-    previousPicture: "Previous picture",
-    nextPicture: "Next picture",
-    ownAddress: "My own address",
-    network: "Network",
-    copyAddress: "Copy address",
-    addressCopied: "Address copied",
-    /* The plain note under the address. It says what the panel does and does not do. */
-    supportHow:
-      "To send something, paste this address into your own wallet. This page does not connect to a wallet, hold anything or take a payment. Read the address back before you send, because a transfer cannot be undone.",
+    skip: "Skip to the room",
+    rooms: "Rooms",
+    roomsTitle: "The rooms of the house",
+    support: "Support",
+    risk: "About risk",
+    close: "Close",
+    youAreHere: "You are here",
+    kept: "Kept for Erkan",
+    planTitle: "The plan of the house",
+    planHelp: "Each room is a door. Press one to go in.",
+    lost: "Lost?",
+    read: "read",
+    holding: "The house is being made ready.",
   },
 };
+
+export type Site = typeof site;

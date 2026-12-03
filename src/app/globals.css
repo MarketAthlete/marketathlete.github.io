@@ -1,442 +1,1812 @@
 @import "tailwindcss";
 
 /*
- * Colour. No colour value is written in this file. The six --tone-* values
- * come from src/data/site.ts (layout.tsx puts them on the <html> element), and
- * everything below is mixed from them, once for light and once for dark.
+ * The look of the house: a chalk plan on cast iron, lit by a flame.
+ *
+ * Two schemes, named for two sessions of the trading day, the two Erkan hosts:
+ *   Asia      night: chalk on iron (the first scheme for everyone)
+ *   New York  morning: graphite on steel
+ * The flame is mixed from the six --tone-* values in src/data/site.ts. The
+ * pilot light is the cyan of Erkan's own mark. It is used small, and only as light.
+ *
+ * The heat dial changes one thing: at Low the flame is out and the pilot is
+ * the only light; at High it burns a little brighter.
  */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
+  --ground: #15120f;
+  --surface: #201b17;
+  --rule: #413d39;
+  --ink: #efe9df;
+  --ink-soft: #bfbab1;
+  --ink-note: #9c9790;
+  --flame: var(--tone-on-dark);
+  --flame-fill: var(--tone-on-dark);
+  --on-flame: #15120f;
+  --pilot: #3bc0df;
+  --lit: 0.12;
 
-  --ground: color-mix(in oklab, var(--tone-tint) 28%, white);
-  --surface: color-mix(in oklab, var(--tone-tint) 80%, white);
-  --ink: color-mix(in oklab, var(--tone-deep) 36%, black);
-  --ink-soft: color-mix(in oklab, var(--ink) 72%, var(--ground));
-  --accent: var(--tone-primary);
-  --accent-ink: var(--tone-mid);
-  --accent-shade: var(--tone-mid);
-  --rule: color-mix(in oklab, var(--tone-mid) 22%, var(--ground));
-  --night: color-mix(in oklab, var(--tone-deep) 50%, black);
-
-  /* How far the bookmark hangs down the page. */
-  --ribbon-w: 2.25rem;
-  --ribbon-h: clamp(6.5rem, 19svh, 11rem);
-  --header-h: 4.5rem;
+  --voice: var(--font-voice-face), "Arial Narrow", Arial, sans-serif;
+  --hand: var(--font-hand-face), "Bradley Hand", "Segoe Print", cursive;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --bar-h: 3.75rem;
+  --sill-h: 2.375rem;
 }
 
-@media (prefers-color-scheme: dark) {
+:root[data-scheme="newyork"] {
+  color-scheme: light;
+  --ground: #e7eaec;
+  --surface: #f5f6f7;
+  --rule: #c2c5c7;
+  --ink: #1a1d20;
+  --ink-soft: #434649;
+  --ink-note: #606365;
+  --flame: var(--tone-mid);
+  --flame-fill: var(--tone-primary);
+  --on-flame: #ffffff;
+  --pilot: #0b6f87;
+  --lit: 0.1;
+}
+
+:root[data-heat="low"] {
+  --flame: var(--pilot);
+  --flame-fill: var(--pilot);
+  --lit: 0.08;
+}
+
+:root[data-heat="high"] {
+  --lit: 0.2;
+}
+
+@media (max-width: 52rem) {
   :root {
-    --ground: var(--night);
-    --surface: color-mix(in oklab, var(--tone-deep) 64%, black);
-    --ink: color-mix(in oklab, var(--tone-tint) 90%, white);
-    --ink-soft: color-mix(in oklab, var(--ink) 66%, var(--ground));
-    --accent: var(--tone-on-dark);
-    --accent-ink: var(--tone-on-dark-soft);
-    --accent-shade: var(--tone-primary);
-    --rule: color-mix(in oklab, var(--tone-on-dark) 24%, var(--ground));
+    --bar-h: 6.5rem;
   }
 }
 
-@media (max-width: 40rem) {
-  :root {
-    --ribbon-w: 1.75rem;
-    --ribbon-h: clamp(5.5rem, 15svh, 8rem);
-  }
+/* ---------- the page ---------- */
+
+html {
+  background: var(--ground);
+  scroll-padding-top: calc(var(--bar-h) + 1rem);
+  scroll-padding-bottom: calc(var(--sill-h) + 1rem);
 }
 
-@theme inline {
-  --color-ground: var(--ground);
-  --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-rule: var(--rule);
-  --color-night: var(--night);
-  --font-display: var(--font-display-face), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-text-face), system-ui, -apple-system, "Segoe UI", sans-serif;
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--voice);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-x: clip;
+  /* Room for the sill, which stays at the foot of the screen. */
+  padding-bottom: calc(var(--sill-h) + env(safe-area-inset-bottom, 0px));
 }
 
-@layer base {
-  html {
-    background: var(--ground);
-    color: var(--ink);
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    text-wrap: balance;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  ::selection {
-    background: var(--accent);
-    color: var(--ground);
-  }
+main {
+  flex: 1;
 }
 
-@layer components {
-  /* One column of page, the same width on every route. */
-  .frame {
-    width: 100%;
-    max-width: 68rem;
-    margin-inline: auto;
-    padding-inline: clamp(1.25rem, 6vw, 5rem);
-  }
-
-  /*
-   * The bookmark: a ribbon hanging from the top edge of the page, holding the
-   * place. It is the one drawn thing on the site. It hangs still, except for
-   * one drop when the page first opens (see the motion block at the foot).
-   */
-  .ribbon-rail {
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 0;
-    pointer-events: none;
-  }
-
-  .ribbon {
-    display: block;
-    width: var(--ribbon-w);
-    height: var(--ribbon-h);
-    background: linear-gradient(
-      to right,
-      var(--accent-shade) 0 22%,
-      var(--accent) 22% 100%
-    );
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.85rem), 0 100%);
-    transform-origin: top;
-  }
-
-  /* The header row sits to the right of the ribbon. */
-  .beside-ribbon {
-    padding-left: calc(var(--ribbon-w) + 1.25rem);
-  }
-
-  /* The first block of every page starts just under the ribbon's tail. */
-  .below-ribbon {
-    padding-top: calc(var(--ribbon-h) - var(--header-h) + 2.75rem);
-  }
-
-  /* Running words: the serif, a little larger, with room between the lines. */
-  .prose-serif {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    line-height: 1.6;
-    max-width: 34em;
-  }
-
-  .prose-serif > * + * {
-    margin-top: 1em;
-  }
-
-  .text-link {
-    color: var(--accent-ink);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-  }
-
-  .text-link:hover {
-    text-decoration-thickness: 2px;
-  }
-
-  /*
-   * The gallery: rows of pictures that keep their own shapes. Each cell starts
-   * as wide as its picture would be at the row height (--row), and the cells in
-   * a row then share the spare width in proportion to their shapes, so every
-   * picture in a row ends up the same height. The ::after takes the spare width
-   * of the last row, so a short last row is not stretched.
-   */
-  .gallery-rows {
-    --row: 8rem;
-    --gap: 0.5rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--gap);
-  }
-
-  .gallery-rows::after {
-    content: "";
-    flex: 999 1 0;
-  }
-
-  .gallery-cell {
-    flex: var(--ratio) 1 calc(var(--row) * var(--ratio));
-    min-width: 0;
-  }
-
-  .gallery-open {
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: var(--surface);
-    cursor: zoom-in;
-  }
-
-  .gallery-open:focus-visible {
-    outline-offset: 2px;
-  }
-
-  .gallery-thumb {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-  }
-
-  .gallery-open:hover .gallery-thumb {
-    opacity: 0.88;
-  }
-
-  @media (min-width: 40rem) {
-    .gallery-rows {
-      --row: 13rem;
-      --gap: 0.75rem;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .gallery-rows {
-      --row: 15.5rem;
-    }
-  }
-
-  /*
-   * The picture viewer covers the whole screen, dark in both schemes. Three
-   * rows: the count and close button, the picture, the caption. The caption
-   * row has a fixed height, so the picture's row never changes size, and the
-   * previous and next buttons, pinned to its middle, never move.
-   */
-  .lightbox {
-    width: 100vw;
-    max-width: 100vw;
-    height: 100dvh;
-    max-height: 100dvh;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    overflow: hidden;
-    background: color-mix(in oklab, var(--night) 96%, transparent);
-    color: var(--tone-tint);
-  }
-
-  .lightbox::backdrop {
-    background: var(--night);
-  }
-
-  .lightbox-frame {
-    position: relative;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    height: 100%;
-  }
-
-  .lightbox-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1rem 1.25rem 0.5rem;
-  }
-
-  .lightbox-count {
-    font-size: 0.875rem;
-    font-variant-numeric: tabular-nums;
-    color: color-mix(in oklab, var(--tone-tint) 78%, transparent);
-  }
-
-  .lightbox-stage {
-    position: relative;
-    min-height: 0;
-    touch-action: pan-y pinch-zoom;
-  }
-
-  /* The ground is pinned to the stage, so the picture inside it can be sized to fit. */
-  .lightbox-ground {
-    position: absolute;
-    inset: 0.5rem 5.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .lightbox-picture {
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    user-select: none;
-    -webkit-user-drag: none;
-  }
-
-  .lightbox-caption {
-    height: 6.75rem;
-    overflow-y: auto;
-    width: 100%;
-    max-width: 62ch;
-    margin-inline: auto;
-    padding: 0.75rem 1.5rem 1.25rem;
-    text-align: center;
-  }
-
-  .lightbox-title {
-    font-size: 1.375rem;
-    line-height: 1.25;
-  }
-
-  .lightbox-words {
-    margin-top: 0.25rem;
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: color-mix(in oklab, var(--tone-tint) 80%, transparent);
-  }
-
-  .lightbox-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid color-mix(in oklab, var(--tone-tint) 35%, transparent);
-    border-radius: 999px;
-    color: var(--tone-tint);
-    background: color-mix(in oklab, var(--night) 70%, transparent);
-    cursor: pointer;
-  }
-
-  .lightbox-button:hover {
-    border-color: var(--tone-on-dark);
-    color: var(--tone-on-dark-soft);
-  }
-
-  .lightbox-button:focus-visible {
-    outline-color: var(--tone-on-dark);
-  }
-
-  /* Pinned to the middle of the picture's row, at the two edges of the screen. */
-  .lightbox-step {
-    position: absolute;
-    top: 50%;
-    width: 3rem;
-    height: 3rem;
-    transform: translateY(-50%);
-  }
-
-  .lightbox-step-previous {
-    left: 1.25rem;
-  }
-
-  .lightbox-step-next {
-    right: 1.25rem;
-  }
-
-  /*
-   * On a phone the picture takes the whole width and nearly all the height.
-   * The count and close button float over its top edge, the step buttons over
-   * its sides, and the caption below is kept to a few short lines.
-   */
-  @media (max-width: 40rem) {
-    .lightbox-frame {
-      grid-template-rows: minmax(0, 1fr) auto;
-    }
-
-    .lightbox-top {
-      position: absolute;
-      inset: 0 0 auto 0;
-      z-index: 1;
-      padding: 0.625rem 0.625rem 1.5rem 1rem;
-      background: linear-gradient(color-mix(in oklab, var(--night) 75%, transparent), transparent);
-    }
-
-    .lightbox-ground {
-      inset: 0;
-    }
-
-    .lightbox-step {
-      width: 2.75rem;
-      height: 2.75rem;
-      background: color-mix(in oklab, var(--night) 55%, transparent);
-    }
-
-    .lightbox-step-previous {
-      left: 0.5rem;
-    }
-
-    .lightbox-step-next {
-      right: 0.5rem;
-    }
-
-    .lightbox-caption {
-      height: 6rem;
-      padding: 0.5rem 1rem 0.75rem;
-    }
-
-    .lightbox-title {
-      font-size: 1.0625rem;
-    }
-
-    .lightbox-words {
-      margin-top: 0.125rem;
-      font-size: 0.8125rem;
-      line-height: 1.4;
-    }
-  }
+h1,
+h2,
+h3 {
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
-/* While the picture viewer is open, the page behind it holds still. */
-html:has(dialog.lightbox[open]) {
-  overflow: hidden;
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.375rem);
+}
+
+h3 {
+  font-size: 1.1875rem;
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pilot);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.frame {
+  width: min(100%, 86rem);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  left: -200vw;
+  top: 0.5rem;
+  z-index: 40;
+  background: var(--surface);
+  padding: 0.5rem 0.8rem;
+}
+
+.skip:focus {
+  left: 0.5rem;
+}
+
+.holding {
+  padding-block: 30svh;
+  font-family: var(--hand);
+  font-size: 1.5rem;
+}
+
+.note {
+  color: var(--ink-note);
+  font-size: 0.9375rem;
+}
+
+.link,
+.prose a {
+  color: var(--flame);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.link:hover,
+.prose a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.button {
+  display: inline-block;
+  background: var(--flame-fill);
+  color: var(--on-flame);
+  font-stretch: 110%;
+  font-weight: 700;
+  padding: 0.7rem 1.3rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.button:hover {
+  filter: brightness(1.08);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.prose p {
+  max-width: 38rem;
+  margin-block: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.selectable {
+  user-select: all;
+}
+
+/* ---------- the bar ---------- */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ground);
+  border-bottom: 1px solid var(--rule);
+}
+
+.bar-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 0.45rem clamp(0.6rem, 1.8vw, 1.25rem);
+  min-height: var(--bar-h);
+}
+
+.bar-name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 /*
- * Motion: one moment, once. The ribbon drops into place when the page opens.
- * Anyone who has asked their device for less motion sees it already hanging.
- * Apart from that, only the picture viewer moves, and only when asked to.
+ * Erkan's mark: Erkan's own colours on its own black square, the same in both schemes and at every heat. The
+ * black is the mark's: on iron it melts into the page, on steel it stands as a black tile, and it is never
+ * taken away (without it, the pale band of the ring is lost on a light ground). Square corners, never a circle
+ * (a circle cuts off the tail of the tick), never smaller than 24px, never recoloured, never moved.
  */
+.mark-picture {
+  display: block;
+  flex: none;
+  background: #000;
+}
+
+.bar-mark {
+  width: 2rem;
+  height: 2rem;
+}
+
+@media (max-width: 52rem) {
+  .bar-mark {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1.8vw, 1.25rem);
+}
+
+.bar-button {
+  font-stretch: 80%;
+  font-weight: 600;
+  padding: 0.35rem 0.1rem;
+  border-bottom: 1px solid var(--ink-note);
+  cursor: pointer;
+}
+
+.bar-button:hover {
+  border-color: var(--flame);
+}
+
+.bar-support {
+  color: var(--flame);
+  border-color: currentColor;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.15rem;
+}
+
+.choice legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.choice label {
+  position: relative;
+  display: block;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: block;
+  padding: 0.22rem 0.5rem;
+  font-stretch: 75%;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--ink-note);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.choice input:checked + span {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--flame);
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--pilot);
+  outline-offset: 2px;
+}
+
+.knob {
+  width: 1.7rem;
+  height: 1.7rem;
+  margin-inline: 0.15rem 0.05rem;
+  flex: none;
+}
+
+.knob circle {
+  fill: var(--surface);
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+}
+
+.knob-mark {
+  stroke: var(--flame);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform-origin: 20px 20px;
+  transition: transform 0.25s;
+}
+
+.knob-detents {
+  stroke: var(--ink-note);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+:root[data-heat="low"] .knob-mark {
+  transform: rotate(-52deg);
+}
+
+:root[data-heat="high"] .knob-mark {
+  transform: rotate(52deg);
+}
+
+@media (max-width: 52rem) {
+  /* On a phone: the name, Rooms and Support on one line; the scheme and the heat on the next. */
+  .bar-inner {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "name rooms support" "controls controls controls";
+    padding-block: 0.55rem;
+  }
+
+  .bar-name {
+    grid-area: name;
+  }
+
+  .bar-rooms {
+    grid-area: rooms;
+  }
+
+  .bar-support {
+    grid-area: support;
+  }
+
+  .controls {
+    grid-area: controls;
+    justify-content: space-between;
+  }
+
+  .choice span {
+    padding-inline: 0.36rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* ---------- the plan ---------- */
+
+.plan {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.plan-walls line {
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.plan-furniture {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plan-light {
+  fill: var(--flame);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.plan-hit {
+  fill: transparent;
+}
+
+.plan-kept {
+  fill: none;
+  stroke: var(--ink-note);
+  stroke-width: 2;
+  stroke-dasharray: 3 9;
+  stroke-linecap: round;
+}
+
+.plan-swing {
+  fill: none;
+  stroke: var(--ink-note);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+}
+
+.plan-leaf {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transform-box: view-box;
+  transform: rotate(calc(var(--shut) * 0.7));
+  transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.plan-room {
+  cursor: pointer;
+  outline: none;
+}
+
+g.plan-room {
+  cursor: default;
+}
+
+.plan-room:hover .plan-leaf,
+.plan-room:focus-visible .plan-leaf,
+.plan-room.is-kept .plan-leaf,
+.plan-room.is-here .plan-leaf {
+  transform: rotate(0deg);
+}
+
+a.plan-room:hover .plan-light,
+a.plan-room:focus-visible .plan-light {
+  opacity: var(--lit);
+}
+
+.plan-room.is-here .plan-light {
+  opacity: calc(var(--lit) * 0.75);
+}
+
+.plan-room:focus-visible .plan-hit {
+  stroke: var(--pilot);
+  stroke-width: 4;
+}
+
+.plan-hand {
+  font-family: var(--hand);
+  font-size: 28px;
+  fill: var(--ink);
+}
+
+.plan-name.is-small {
+  font-size: 21px;
+}
+
+.plan-note {
+  font-size: 21px;
+  fill: var(--ink-note);
+}
+
+.plan-lost {
+  fill: var(--flame);
+}
+
+.plan-here-dot {
+  fill: var(--pilot);
+}
+
+.plan-here-ring {
+  fill: none;
+  stroke: var(--pilot);
+  stroke-width: 2;
+  opacity: 0.55;
+}
+
+.plan-pilot path {
+  fill: var(--flame);
+}
+
+.plan-pilot circle {
+  fill: var(--pilot);
+}
+
+.plan-step-dot {
+  fill: var(--ink-note);
+}
+
+.plan-mini .plan-walls line {
+  stroke-width: 9;
+}
+
+.plan-mini .plan-leaf {
+  stroke-width: 8;
+}
+
+.plan-mini .plan-swing {
+  display: none;
+}
+
+.plan-mini .plan-kept {
+  stroke-width: 5;
+  stroke-dasharray: 6 18;
+}
+
+.plan-mini .plan-furniture {
+  stroke-width: 7;
+}
+
+.plan-mini .plan-here-ring {
+  stroke-width: 6;
+}
+
+.plan-mini .plan-room.is-here .plan-light {
+  opacity: 0.3;
+}
+
+.plan-mini a.plan-room:hover .plan-light {
+  opacity: 0.22;
+}
+
+/* The one thing the page plays by itself: the walls are drawn, then the doors open.
+   It waits until the visitor is in (data-arrived), so the board by the door never hides it. */
 @media (prefers-reduced-motion: no-preference) {
-  .ribbon {
-    animation: ribbon-drop 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  :root[data-arrived]:not([data-heat="low"]) .plan[data-draw] .plan-walls line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: plan-draw 0.7s ease-out forwards;
+    animation-delay: calc(var(--i) * 55ms);
   }
 
-  @keyframes ribbon-drop {
-    from {
-      transform: translateY(-100%);
-    }
-    to {
-      transform: translateY(0);
-    }
+  :root[data-arrived]:not([data-heat="low"]) .plan[data-draw] :is(.plan-furniture, .plan-hand, .plan-kept, .plan-swing, .plan-here, .plan-pilot) {
+    animation: plan-fade 0.6s 1.35s both;
   }
 
-  /* Motion that answers a person: a new picture in the viewer fades in. */
-  .lightbox-picture {
-    animation: picture-in 200ms ease-out both;
+  :root[data-arrived]:not([data-heat="low"]) .plan[data-draw] .plan-leaf {
+    animation: plan-door 0.7s 1.8s both cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+}
+
+@keyframes plan-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes plan-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes plan-door {
+  from {
+    transform: rotate(var(--shut));
+  }
+}
+
+/* ---------- the front door ---------- */
+
+.door {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  align-items: center;
+  padding-block: clamp(1.75rem, 6vh, 4.5rem);
+}
+
+.door-whose {
+  font-family: var(--hand);
+  font-size: 1.25rem;
+  color: var(--ink-soft);
+}
+
+.door-name {
+  font-size: clamp(2.6rem, 5.4vw, 4.75rem);
+  line-height: 0.96;
+  margin-block: 0.3rem 0.7rem;
+}
+
+.door-three {
+  font-stretch: 78%;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+  color: var(--flame);
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 62rem) {
+  .door {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- a room ---------- */
+
+.room-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem);
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+  padding-block: clamp(1.75rem, 5vh, 3.5rem) 1.5rem;
+}
+
+.room-head h1 {
+  font-size: clamp(2.25rem, 5.2vw, 4.5rem);
+  margin-bottom: 1.25rem;
+}
+
+.room-map-note {
+  font-family: var(--hand);
+  font-size: 1rem;
+  color: var(--ink-soft);
+  margin-top: 0.4rem;
+}
+
+.here-dot {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--pilot);
+}
+
+@media (max-width: 46rem) {
+  .room-head {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  @keyframes picture-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
+  .room-map {
+    max-width: 13rem;
+    grid-row: 1;
   }
+}
+
+.band {
+  padding-block: clamp(2rem, 6vh, 3.75rem);
+  border-top: 1px solid var(--rule);
+}
+
+.band > h2 {
+  margin-bottom: 0.9rem;
+}
+
+.band > .note,
+.band > .lead {
+  max-width: 40rem;
+  margin-bottom: 1.5rem;
+}
+
+.lead {
+  color: var(--ink-soft);
+}
+
+.stack {
+  display: grid;
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+/* One of Erkan's lines. */
+.line blockquote p {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.line-big blockquote p {
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+  max-width: 22ch;
+}
+
+.line-normal blockquote p {
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+  max-width: 34ch;
+}
+
+.line-small blockquote p {
+  font-stretch: 100%;
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  letter-spacing: 0;
+  max-width: 36rem;
+}
+
+.line figcaption {
+  margin-top: 0.6rem;
+  font-stretch: 80%;
+  font-size: 0.9375rem;
+  color: var(--ink-note);
+}
+
+.line-who {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.cite a {
+  text-decoration: underline;
+  text-decoration-color: var(--flame);
+  text-underline-offset: 0.2em;
+}
+
+.believe .believe-first {
+  font-size: clamp(2rem, 4.6vw, 3.75rem);
+  max-width: none;
+}
+
+.believe .believe-rest {
+  font-stretch: 100%;
+  font-weight: 500;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  max-width: 36rem;
+  margin-top: 0.9rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 24rem) {
+  .bar-name {
+    font-size: 1rem;
+  }
+}
+
+/* A place kept for Erkan. */
+.kept {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  max-width: 38rem;
+  padding: 1rem 1.1rem;
+  border: 1.5px dashed var(--ink-note);
+  border-radius: 3px;
+  font-family: var(--hand);
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.kept b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.kept-door {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.kept-swing {
+  stroke: var(--flame);
+  stroke-dasharray: 2 4;
+}
+
+/* A thing set apart gets a chalk outline, as a room does. */
+.sets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+.set {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  min-width: 0;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 3px;
+}
+
+.set p {
+  color: var(--ink-soft);
+}
+
+.set .what {
+  font-family: var(--hand);
+  color: var(--ink-note);
+}
+
+.set .line {
+  margin-top: 0.4rem;
+}
+
+/* ---------- uploads, the tape, the record ---------- */
+
+.uploads {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 1.4rem 1rem;
+}
+
+.upload {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.upload img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--surface);
+}
+
+.upload-title {
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.upload-meta {
+  font-stretch: 80%;
+  font-size: 0.9375rem;
+  color: var(--ink-note);
+}
+
+.upload:hover .upload-title,
+.tape a:hover .tape-title {
+  color: var(--flame);
+}
+
+.year {
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+  margin-block: 2rem 0.9rem;
+}
+
+.tape {
+  border-top: 1px solid var(--rule);
+}
+
+.tape li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.tape a {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr) auto;
+  gap: 0.1rem 1rem;
+  padding: 0.55rem 0;
+  align-items: baseline;
+}
+
+.tape time,
+.tape-length {
+  font-stretch: 78%;
+  font-weight: 500;
+  color: var(--ink-note);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 40rem) {
+  .tape a {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .tape time {
+    grid-column: 1 / -1;
+  }
+}
+
+details.more > summary {
+  cursor: pointer;
+  color: var(--flame);
+  font-weight: 600;
+  padding: 0.9rem 0;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  margin-bottom: 2rem;
+}
+
+.counts dt {
+  font-stretch: 80%;
+  color: var(--ink-note);
+}
+
+.counts dd {
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3vw, 2.375rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.years {
+  max-width: 34rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.years li {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) 2rem;
+  gap: 0.75rem;
+  align-items: center;
+  font-stretch: 80%;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.years i {
+  display: block;
+  height: 0.7rem;
+  background: var(--ink-soft);
+  border-radius: 1px;
+  min-width: 2px;
+}
+
+/* ---------- the clock and the chalk chart ---------- */
+
+.clock {
+  display: grid;
+  grid-template-columns: minmax(13rem, 19rem) minmax(0, 1fr);
+  gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 44rem) {
+  .clock {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .clock-face {
+    max-width: 17rem;
+  }
+}
+
+.clock-rim,
+.clock-track {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1.5;
+}
+
+.clock-tick {
+  stroke: var(--ink-note);
+  stroke-width: 1.5;
+}
+
+.clock-hour {
+  font-family: var(--hand);
+  font-size: 15px;
+  fill: var(--ink-note);
+  text-anchor: middle;
+}
+
+.clock-arc {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.is-open .clock-arc {
+  stroke: var(--flame);
+}
+
+.clock-hand path {
+  stroke: var(--pilot);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.clock-hand circle,
+.clock-pin {
+  fill: var(--pilot);
+}
+
+.clock-read {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.clock-read div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--rule);
+  align-items: baseline;
+}
+
+.clock-read dt {
+  font-weight: 600;
+}
+
+.clock-read dd {
+  font-stretch: 80%;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.clock-read div:first-child dd {
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+.clock-read .is-open dd {
+  color: var(--flame);
+}
+
+.chalk-chart svg {
+  width: 100%;
+  max-width: 46rem;
+  height: auto;
+}
+
+.candle path,
+.candle rect {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: none;
+}
+
+.candle.down rect {
+  fill: var(--ink);
+}
+
+.chalk-level {
+  stroke: var(--ink-note);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 10;
+  fill: none;
+}
+
+/* ---------- windows ---------- */
+
+.window {
+  margin: auto;
+  padding: 0;
+  width: min(46rem, calc(100vw - 2rem));
+  max-height: min(48rem, calc(100svh - 2rem));
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: auto;
+}
+
+.window::backdrop {
+  background: rgb(0 0 0 / 0.62);
+}
+
+.window-inner {
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.window-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.window-head h2 {
+  font-size: 1.75rem;
+}
+
+.window-lead {
+  color: var(--ink-soft);
+  max-width: 36rem;
+  margin-bottom: 1.25rem;
+}
+
+.window-sub {
+  margin-block: 1.6rem 0.4rem;
+}
+
+.quiet {
+  color: var(--ink-note);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+.ways li {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+}
+
+.ways p {
+  color: var(--ink-soft);
+}
+
+.ref-links {
+  margin-block: 0.6rem 1.4rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+/* ---------- the list of rooms ---------- */
+
+.room-list-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: 1.25rem 2rem;
+  align-items: start;
+}
+
+.room-list-wrap:not(:has(.room-list-plan)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 40rem) {
+  .room-list-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .room-list-plan {
+    max-width: 12rem;
+  }
+}
+
+.room-list li {
+  border-top: 1px solid var(--rule);
+}
+
+.room-list li.is-kept {
+  border-top-style: dashed;
+  border-top-color: var(--ink-note);
+}
+
+.room-list a,
+.room-list-still {
+  display: grid;
+  grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr);
+  gap: 0.1rem 1.25rem;
+  padding: 0.75rem 0;
+  align-items: baseline;
+}
+
+.room-list-name {
+  font-stretch: 125%;
+  font-weight: 800;
+}
+
+.room-list li.is-kept .room-list-name {
+  font-weight: 500;
+}
+
+.room-list-line {
+  color: var(--ink-soft);
+}
+
+.room-list-line b {
+  font-family: var(--hand);
+  font-weight: 500;
+  color: var(--ink-note);
+}
+
+.room-list a:hover .room-list-name,
+.room-list a[aria-current="page"] .room-list-name {
+  color: var(--flame);
+}
+
+@media (max-width: 34rem) {
+  .room-list a,
+  .room-list-still {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- the story, the letterbox, the pantry ---------- */
+
+.pictures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.pictures figure {
+  width: min(13rem, 100%);
+}
+
+.pictures img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: #000;
+}
+
+.pictures figcaption {
+  margin-top: 0.4rem;
+}
+
+.record {
+  max-width: 44rem;
+  border-top: 1px solid var(--rule);
+}
+
+.record li {
+  display: grid;
+  grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
+  gap: 0.1rem 1.25rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.record time,
+.record .when {
+  font-stretch: 80%;
+  color: var(--ink-note);
+  font-variant-numeric: tabular-nums;
+}
+
+.finds {
+  max-width: 44rem;
+  border-top: 1px solid var(--rule);
+}
+
+.finds li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.finds a {
+  display: grid;
+  grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr);
+  gap: 0.1rem 1.25rem;
+  padding: 0.8rem 0;
+  align-items: baseline;
+}
+
+.finds b {
+  font-stretch: 125%;
+  font-weight: 800;
+}
+
+.finds span span {
+  display: block;
+  color: var(--ink-note);
+  font-size: 0.9375rem;
+}
+
+.finds a:hover b {
+  color: var(--flame);
+}
+
+.jars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 1.6rem 1rem;
+  padding-top: 0.6rem;
+}
+
+.jar {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  padding: 0.9rem 0.9rem 1rem;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 3px 3px 14px 14px;
+}
+
+.jar::before {
+  content: "";
+  position: absolute;
+  top: -0.62rem;
+  left: 18%;
+  right: 18%;
+  height: 0.55rem;
+  border: 1.5px solid var(--ink-soft);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+
+.jar-name {
+  font-family: var(--hand);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.jar-line {
+  color: var(--ink-note);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+a.jar:hover {
+  border-color: var(--flame);
+}
+
+a.jar:hover::before {
+  border-color: var(--flame);
+}
+
+.jar.is-kept {
+  border-style: dashed;
+}
+
+/* ---------- the drill ---------- */
+
+.drill {
+  max-width: 40rem;
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.drill-reps {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.drill-reps li {
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  padding-top: 0.5rem;
+  border-top: 2px solid var(--rule);
+  color: var(--ink-note);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.drill-reps li.is-now {
+  border-color: var(--flame);
+  color: var(--ink-soft);
+}
+
+.drill-reps b {
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+
+.drill-track {
+  --p: 0;
+  position: relative;
+  width: 100%;
+  height: 3.25rem;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.drill-line {
+  position: absolute;
+  left: calc(100% / 1.2);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--flame);
+}
+
+.drill-marker {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--p) / 1.2 * 100%));
+}
+
+.drill-marker::before {
+  content: "";
+  position: absolute;
+  left: -0.45rem;
+  top: calc(50% - 0.45rem);
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--pilot);
+}
+
+.drill-say {
+  font-family: var(--hand);
+  font-size: 1.1875rem;
+  min-height: 1.8em;
+}
+
+.drill-button {
+  min-width: 11rem;
+  text-align: center;
+  touch-action: none;
+  user-select: none;
+}
+
+.drill-button.is-held {
+  filter: brightness(0.86);
+}
+
+/* ---------- the foot ---------- */
+
+.foot {
+  margin-top: clamp(3rem, 8vh, 5rem);
+  padding-block: 1.75rem 3rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-note);
+  font-size: 0.9375rem;
+}
+
+.foot p {
+  max-width: 48rem;
+  margin-block: 0.45rem;
+}
+
+/* The mark at the foot, beside the foot's words: a maker's mark on the last page. */
+.foot-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(1rem, 3vw, 1.5rem);
+  align-items: start;
+}
+
+.foot-mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: 0.5rem;
+}
+
+/* On a narrow phone the mark stands above the words, so the words keep the whole width. */
+@media (max-width: 30rem) {
+  .foot-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.foot a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.foot-gift {
+  font-family: var(--hand);
+  font-size: 1.0625rem;
+  color: var(--ink-soft);
+}
+
+/* What High heat adds sits over the page and never takes a press. */
+.heat {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* ---------- the sill: a thin strip that stays at the foot of the screen ---------- */
+
+.sill {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 20;
+  background: var(--ground);
+  border-top: 1px solid var(--rule);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  font-stretch: 80%;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.sill-inner {
+  height: var(--sill-h);
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2.6vw, 1.9rem);
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sill-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.sill-inner > a,
+.sill-inner > button {
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding-block: 0.3rem;
+}
+
+.sill-inner > a:hover,
+.sill-inner > button:hover {
+  color: var(--ink);
+}
+
+/* The porch light: the pilot, small, beside the welcome. */
+.sill-inner > .sill-welcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+}
+
+.sill-welcome::before {
+  content: "";
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--pilot);
+}
+
+.sill-end {
+  margin-left: auto;
+}
+
+@media (max-width: 30rem) {
+  .sill-wide {
+    display: none;
+  }
+}
+
+@media print {
+  .sill {
+    display: none;
+  }
+}
+
+/* ---------- the board by the door: the welcome ---------- */
+
+.welcome {
+  width: min(44rem, calc(100vw - 1.5rem));
+  /* The board's button lives in the sill, so the board sets its own type again. */
+  white-space: normal;
+  font-stretch: 100%;
+  font-weight: 400;
+  font-size: 1.0625rem;
+}
+
+.welcome-inner {
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+/* The board's head: the mark, as big as the title's letters, then "Come in." The sign by the door. */
+.welcome-head {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2.5vw, 1.1rem);
+}
+
+.welcome-mark {
+  width: clamp(2.25rem, 7vw, 3.5rem);
+  height: clamp(2.25rem, 7vw, 3.5rem);
+}
+
+.welcome-title {
+  font-size: clamp(2.25rem, 7vw, 3.5rem);
+  line-height: 0.95;
+}
+
+.welcome-title:focus {
+  outline: none;
+}
+
+.welcome-sub {
+  font-family: var(--hand);
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  max-width: 30rem;
+  margin-block: 0.7rem 0.4rem;
+}
+
+.welcome-row {
+  margin-top: 1.4rem;
+}
+
+.welcome-row legend,
+.welcome-row h3 {
+  font-stretch: 80%;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+  color: var(--ink-note);
+  margin-bottom: 0.5rem;
+}
+
+.welcome-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.welcome-heats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.welcome-tile {
+  display: block;
+  cursor: pointer;
+}
+
+.welcome-tile input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.welcome-tile > span {
+  display: grid;
+  gap: 0.15rem;
+  align-content: start;
+  height: 100%;
+  padding: 0.8rem 0.9rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+.welcome-tile b {
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1.125rem;
+  line-height: 1.15;
+}
+
+.welcome-tile small,
+.welcome-doors small {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.welcome-tile small {
+  opacity: 0.82;
+}
+
+/* Each light is shown in its own colours, whichever one the page is in. */
+.welcome-tile-asia > span {
+  background: #15120f;
+  color: #efe9df;
+  border-color: #413d39;
+}
+
+.welcome-tile-newyork > span {
+  background: #e7eaec;
+  color: #1a1d20;
+  border-color: #c2c5c7;
+}
+
+.welcome-tile input:checked + span {
+  border-color: var(--tone-primary);
+  box-shadow: inset 0 0 0 2px var(--tone-primary);
+}
+
+.welcome-tile input:focus-visible + span {
+  outline: 2px solid var(--pilot);
+  outline-offset: 3px;
+}
+
+/* The three heats, each with its own small fire. */
+.welcome-heats i {
+  position: relative;
+  display: block;
+  width: 2.25rem;
+  height: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.welcome-heats i::before,
+.welcome-heats i::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+}
+
+.welcome-heats i::before {
+  left: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--pilot);
+}
+
+.welcome-heat-medium i::after,
+.welcome-heat-high i::after {
+  left: 0.75rem;
+  width: 0.5rem;
+  height: 0.875rem;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: var(--tone-primary);
+}
+
+.welcome-heat-high i::after {
+  box-shadow:
+    0.75rem -0.3rem 0 -0.17rem var(--tone-on-dark),
+    1.2rem 0.1rem 0 -0.19rem var(--tone-on-dark),
+    1.05rem -0.75rem 0 -0.2rem var(--tone-on-dark);
+}
+
+.welcome-doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.welcome-doors a {
+  display: block;
+  height: 100%;
+  padding: 0.7rem 0.9rem 0.8rem;
+  border-left: 2px solid var(--flame);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+.welcome-doors a:hover {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.welcome-doors b {
+  font-stretch: 125%;
+  font-weight: 800;
+}
+
+.welcome-doors small {
+  color: var(--ink-soft);
+}
+
+.welcome-actions {
+  margin-top: 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.25rem;
+}
+
+.welcome-actions .note {
+  flex: 1 1 14rem;
+  margin: 0;
+}
+
+@media (max-width: 34rem) {
+  .welcome-heats,
+  .welcome-doors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .welcome-heats .welcome-tile > span {
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    align-items: center;
+  }
+
+  .welcome-heats i {
+    grid-row: span 2;
+    margin: 0;
+  }
+}
+
+/* The mark beside the name, small. */
+.door-mark {
+  font-size: 0.28em;
+  font-weight: 600;
+  vertical-align: super;
+  margin-left: 0.12em;
+  letter-spacing: 0;
+}
+
+/* The small line under a seat's doors. */
+.set .note {
+  margin: 0;
 }
