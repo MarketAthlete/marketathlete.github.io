@@ -210,11 +210,38 @@ h3 {
 }
 
 .bar-name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   font-stretch: 125%;
   font-weight: 800;
   font-size: 1.125rem;
   letter-spacing: -0.01em;
   white-space: nowrap;
+}
+
+/*
+ * Erkan's mark: Erkan's own colours on its own black square, the same in both schemes and at every heat. The
+ * black is the mark's: on iron it melts into the page, on steel it stands as a black tile, and it is never
+ * taken away (without it, the pale band of the ring is lost on a light ground). Square corners, never a circle
+ * (a circle cuts off the tail of the tick), never smaller than 24px, never recoloured, never moved.
+ */
+.mark-picture {
+  display: block;
+  flex: none;
+  background: #000;
+}
+
+.bar-mark {
+  width: 2rem;
+  height: 2rem;
+}
+
+@media (max-width: 52rem) {
+  .bar-mark {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
 }
 
 .controls {
@@ -1427,6 +1454,27 @@ a.jar:hover::before {
   margin-block: 0.45rem;
 }
 
+/* The mark at the foot, beside the foot's words: a maker's mark on the last page. */
+.foot-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(1rem, 3vw, 1.5rem);
+  align-items: start;
+}
+
+.foot-mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: 0.5rem;
+}
+
+/* On a narrow phone the mark stands above the words, so the words keep the whole width. */
+@media (max-width: 30rem) {
+  .foot-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .foot a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -1533,6 +1581,18 @@ a.jar:hover::before {
 
 .welcome-inner {
   padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+/* The board's head: the mark, as big as the title's letters, then "Come in." The sign by the door. */
+.welcome-head {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2.5vw, 1.1rem);
+}
+
+.welcome-mark {
+  width: clamp(2.25rem, 7vw, 3.5rem);
+  height: clamp(2.25rem, 7vw, 3.5rem);
 }
 
 .welcome-title {

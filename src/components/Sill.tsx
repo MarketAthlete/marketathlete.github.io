@@ -14,6 +14,7 @@ export default function Sill() {
       <div className="frame sill-inner">
         <Welcome
           words={site.welcome}
+          mark={site.markPicture.src}
           schemes={{ asia: site.schemes.asia, newyork: site.schemes.newyork }}
           heats={{ low: site.heat.low, medium: site.heat.medium, high: site.heat.high }}
         />
