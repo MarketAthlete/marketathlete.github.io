@@ -73,12 +73,17 @@ const tone = {
 /* Runs before the first paint, so the page arrives in the scheme and at the heat
    this device last chose, with no flash. It reads two words and nothing else.
    If either word is there, this visitor has been in before: the page is marked
-   "arrived", and the board by the door stays shut. ?welcome=again opens it. */
+   "arrived", and the board by the door stays shut. ?welcome=again opens it.
+   Last, it says whether this device can take the walk on the first screen
+   (data-walk): not at Low heat, not when the visitor asks for less motion or
+   to save data, and only where the browser can draw in 3D. It keeps nothing. */
 const arrive =
   `(function(){var d=document.documentElement;try{var s=localStorage.getItem("marketathlete-scheme"),` +
   `h=localStorage.getItem("marketathlete-heat");if(s==="asia"||s==="newyork")d.dataset.scheme=s;` +
   `if(h==="low"||h==="medium"||h==="high")d.dataset.heat=h;` +
-  `if((s||h)&&!/[?&]welcome=again/.test(location.search))d.dataset.arrived=""}catch(e){d.dataset.arrived=""}})();`;
+  `if((s||h)&&!/[?&]welcome=again/.test(location.search))d.dataset.arrived=""}catch(e){d.dataset.arrived=""}` +
+  `try{var c=navigator.connection;if(d.dataset.heat!=="low"&&!matchMedia("(prefers-reduced-motion: reduce)").matches` +
+  `&&!(c&&c.saveData)&&window.WebGLRenderingContext)d.dataset.walk=""}catch(e){}})();`;
 
 /* What a search engine is told about whose house this is. Only what Erkan publishes. */
 const person = {

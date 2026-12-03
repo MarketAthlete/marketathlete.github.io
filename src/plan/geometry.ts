@@ -78,6 +78,56 @@ export const labels: Record<PlanRoom, { x: number; y: number; here: [number, num
   spare: { x: 942, y: 562, here: [1040, 640] },
 };
 
+/*
+ * Where a room's name is written when the plan is turned on its side for a
+ * tall screen. The drawing turns a quarter to the right; the words stay
+ * upright, so each starts at the top left of its room as it now stands.
+ * The numbers are on the plan as drawn (before the turn).
+ */
+const corner = (id: PlanRoom): [number, number] => [boxes[id].x + 42, boxes[id].y + boxes[id].h - 22];
+export const turned: Record<PlanRoom, { name: [number, number]; note?: [number, number]; small?: boolean }> = {
+  training: { name: corner("training") },
+  desk: { name: corner("desk") },
+  film: { name: corner("film") },
+  /* Clear of the board on the wall. */
+  coaching: { name: [110, 678] },
+  table: { name: corner("table") },
+  /* "Lost?" goes under the name here, where the shelves leave room. */
+  pantry: { name: [802, 448], note: [828, 448] },
+  /* Turned, these two stand side by side and are narrow: their names are written smaller. */
+  story: { name: corner("story"), small: true },
+  spare: { name: corner("spare"), small: true },
+};
+
 /** Outside the front door: where a visitor stands on arriving, and the letterbox beside it. */
 export const frontStep: [number, number] = [550, 730];
 export const letterbox: Box = { x: 690, y: 716, w: 34, h: 20 };
+
+/*
+ * The way through the house, for the walk on the first screen: in at the front
+ * door, round the house room by room, and out past the letterbox. Each room is
+ * next to the one before it, so the walk never jumps across the house.
+ */
+export const route: RoomId[] = ["door", "table", "coaching", "training", "desk", "film", "story", "spare", "pantry", "letterbox"];
+
+/*
+ * How the walk looks at each room: from which side (degrees round from the
+ * front of the house: below 0 from the left, above 0 from the right), and how
+ * steeply (degrees above the floor). The walk turns a little towards each
+ * room's own door, never so far that the plan's top stops being the top.
+ * `tall` is the side used on a tall, narrow screen, where it differs; `nudge`
+ * moves the point looked at, in plan units.
+ */
+export const views: Record<RoomId, { side: number; steep: number; tall?: number; nudge?: [number, number] }> = {
+  /* On a tall screen the house is first seen from its right-hand side, the way the plan turns to fit a phone. */
+  door: { side: 0, steep: 48, tall: 90 },
+  table: { side: 0, steep: 52, nudge: [0, 34] },
+  coaching: { side: 26, steep: 54 },
+  training: { side: 12, steep: 54 },
+  desk: { side: -8, steep: 62 },
+  film: { side: -26, steep: 54 },
+  story: { side: -22, steep: 60 },
+  spare: { side: -22, steep: 60 },
+  pantry: { side: -18, steep: 64 },
+  letterbox: { side: 10, steep: 44 },
+};

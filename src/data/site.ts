@@ -145,6 +145,11 @@ export const site = {
     kept: "Kept for Erkan",
     planTitle: "The plan of the house",
     planHelp: "Each room is a door. Press one to go in.",
+    /* The walk on the first screen, and the plan that opens from every room. */
+    walkTitle: "The way through the house",
+    walkHint: "Scroll to walk through the house, room by room.",
+    goIn: "Go in",
+    openPlan: "Open the plan",
     lost: "Lost?",
     read: "read",
     holding: "The house is being made ready.",

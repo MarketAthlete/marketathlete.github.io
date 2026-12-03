@@ -66,6 +66,10 @@ checks = [
     ("--flame", "--ground", 4.5), ("--flame", "--surface", 4.5), ("--pilot", "--ground", 4.5),
     ("--on-flame", "--flame-fill", 4.5),
 ]
+# The walk on the first screen and the plan that pops out over every room. The words of a stop sit on the page's
+# ground and the plan's window on the raised surface, both measured above. The "You are here" dot is a mark, not
+# text: it needs 3 to 1 to be seen, on the surface of the plan's window and of the walk's floor as well.
+checks += [("--pilot", "--surface", 3)]
 failed = 0
 for label, base in (("Asia", asia), ("New York", newyork)):
     for heat, scheme in (("", base), (" at Low heat", {**base, **low})):

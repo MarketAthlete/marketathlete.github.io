@@ -1,18 +1,29 @@
 import Link from "next/link";
-import { RoomList } from "@/components/Bar";
 import Line from "@/components/Line";
 import Plan from "@/components/Plan";
+import RoomList from "@/components/RoomList";
 import { UploadCard } from "@/components/Uploads";
+import Walk from "@/components/Walk";
 import { home } from "@/data/home";
+import { room } from "@/data/rooms";
 import { site } from "@/data/site";
 import { uploads } from "@/data/uploads";
+import { route } from "@/plan/geometry";
 
-/* The front door: the name, the three words, and the plan of the house. */
+/*
+ * The front door: the name, the three words, and the house.
+ *
+ * Where the device can, the plan stands up as a house and scrolling walks
+ * through it, one room at a time: each room in the list below is a stop on
+ * the way. Everywhere else (Low heat, less motion, no 3D) the plan stays as
+ * it is drawn, and the list of stops is not shown, since the plan and the
+ * list of every room further down already hold the same doors.
+ */
 export default function FrontDoor() {
   return (
     <>
-      <div className="door frame">
-        <div>
+      <section className="walk frame" id="house">
+        <div className="walk-door">
           <p className="door-whose">{home.kicker}</p>
           <h1 className="door-name">
             {site.name}
@@ -33,12 +44,37 @@ export default function FrontDoor() {
               {home.seeRooms.label}
             </a>
           </p>
+          <p className="walk-hint">{site.ui.walkHint}</p>
         </div>
-        <div>
+
+        <Walk>
           <Plan here="door" uid="door" draw />
+          <Plan here="door" uid="door-turned" draw turn />
           <p className="note">{site.ui.planHelp}</p>
-        </div>
-      </div>
+        </Walk>
+
+        <ol className="walk-stops" aria-label={site.ui.walkTitle}>
+          {route.slice(1).map((id) => {
+            const r = room(id);
+            return (
+              <li key={id} className={`walk-stop${r.kept ? " is-kept" : ""}`} data-room={id}>
+                <div className="walk-card">
+                  <h2>{r.name}</h2>
+                  <p className="walk-line">
+                    {r.kept ? <b>{site.ui.kept}. </b> : null}
+                    {r.line}
+                  </p>
+                  {r.href ? (
+                    <Link href={r.href} className="button" aria-label={`${site.ui.goIn}: ${r.name}`}>
+                      {site.ui.goIn}
+                    </Link>
+                  ) : null}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
 
       <section className="band frame">
         <h2>{home.linesTitle}</h2>
@@ -66,7 +102,7 @@ export default function FrontDoor() {
 
       <section className="band frame" id="rooms">
         <h2>{home.roomsTitle}</h2>
-        <RoomList here="door" plan={false} />
+        <RoomList here="door" />
       </section>
     </>
   );

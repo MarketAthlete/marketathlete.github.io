@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Line from "@/components/Line";
-import Plan from "@/components/Plan";
+import { MapLink } from "@/components/RoomHead";
 import { pantry } from "@/data/pantry";
-import { rooms } from "@/data/rooms";
+import { room, rooms } from "@/data/rooms";
 import { site } from "@/data/site";
 
 /*
@@ -24,12 +24,7 @@ export default function Pantry() {
             </Link>
           </p>
         </div>
-        <nav className="room-map" aria-label={site.ui.planTitle}>
-          <Plan here="pantry" size="mini" uid="mini-pantry" />
-          <p className="room-map-note">
-            <span className="here-dot" aria-hidden="true" /> {site.ui.youAreHere}: the pantry
-          </p>
-        </nav>
+        <MapLink id="pantry" name={room("pantry").name} />
       </header>
 
       <section className="band frame">
