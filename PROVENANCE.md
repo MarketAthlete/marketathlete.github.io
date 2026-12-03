@@ -4,15 +4,33 @@ Every picture here is **Erkan's own**, fetched from a page Erkan runs and copied
 visitor's browser asks this site for its files and no other. All rights in them are Erkan's. They are outside any
 licence this repository may one day carry, and Erkan can have any of them taken down by saying so.
 
-All were fetched on **2 December 2026**.
+All were fetched on **2 December 2026**, except Erkan's mark, which was restored sharp from the channel picture on
+**3 December 2026** (below).
 
-## Erkan's mark, banner and photograph
+## Erkan's banner and photograph
 
 | File | Fetched from | What it is |
 | --- | --- | --- |
-| `public/assets/erkan/mark.jpg` | the avatar of <https://www.youtube.com/@marketathlete> | the Market Athlete mark: a ring holding rising bars, with a tick that is also an arrow |
 | `public/assets/erkan/banner.jpg` | the banner of <https://www.youtube.com/@marketathlete> | the mark, "MARKET ATHLETE™" and "PRECISION. PATIENCE. EXECUTION." |
 | `public/assets/erkan/portrait.jpg` | the profile photograph on <https://x.com/market_athlete> | Erkan, in front of trading screens |
+
+## Erkan's mark, restored sharp
+
+The channel picture is the only copy of the mark that Erkan's pages give, and it is soft: 900 px across, blurred, with
+the specks a compressed picture carries. On 3 December 2026 an AI helper (Alfred · ClaudeCodeCLI · Anthropic
+[Opus-5.5]), at the request of the friend who looks after this house, restored it as a sharp drawing. Nothing was
+added, moved or recoloured: every shape and colour was measured from the channel picture, and the frame is the
+picture's own black square. The same files are on the shelf in Erkan's `brand-assets` repository, with how they were
+made. The day Erkan has an original file, it replaces these. The mark and all rights in it are Erkan's.
+
+| File | Made from | What it is | Where the house shows it |
+| --- | --- | --- | --- |
+| `public/assets/erkan/mark.svg` | the avatar of <https://www.youtube.com/@marketathlete>, restored as a drawing | the Market Athlete mark: a cyan ring holding rising bars, two red and one cyan, with a tick that is also an arrow, on black | beside the name in the bar; on the board by the door; at the foot; in the story; the tab icon |
+| `public/assets/erkan/mark-1024.png` | the drawing above, 1024 × 1024 | the same mark | what a search engine is told is the logo of Market Athlete |
+| `public/favicon.ico` | the drawing above, at 16, 32 and 48 px | the same mark | the tab icon, where a browser does not take a drawing |
+| `public/apple-touch-icon.png` | the drawing above, at 180 px | the same mark | the icon when the house is added to a phone's home screen |
+
+The soft copy fetched on 2 December 2026, `public/assets/erkan/mark.jpg`, is kept in `retired/`.
 
 ## The share card
 

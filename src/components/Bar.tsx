@@ -2,6 +2,7 @@ import Link from "next/link";
 import { rooms } from "@/data/rooms";
 import { site } from "@/data/site";
 import { support } from "@/data/support";
+import Mark from "./Mark";
 import Controls from "./Controls";
 import Plan from "./Plan";
 import Window from "./Window";
@@ -13,6 +14,7 @@ export default function Bar() {
     <div className="bar">
       <div className="frame bar-inner">
         <Link href="/" className="bar-name">
+          <Mark src={site.markPicture.src} size={32} className="bar-mark" />
           {site.name}
         </Link>
         <Window label={site.ui.rooms} title={site.ui.roomsTitle} close={site.ui.close} className="bar-button bar-rooms">

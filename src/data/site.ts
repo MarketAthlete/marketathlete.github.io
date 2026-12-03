@@ -30,6 +30,16 @@ export const site = {
   name: "Market Athlete",
   /* The mark beside the name, as Erkan's own channel banner shows it. */
   mark: "\u2122",
+  /*
+   * Erkan's mark, the picture: a cyan ring holding rising bars, with a tick that is also an arrow. It is
+   * Erkan's channel picture, restored sharp. It is always shown whole, on its own black square, in Erkan's
+   * own colours, and never moves. The bar, the board by the door and the foot show it beside the name.
+   */
+  markPicture: {
+    src: "/assets/erkan/mark.svg",
+    png: "/assets/erkan/mark-1024.png",
+    alt: "Erkan's mark: a cyan ring holding rising bars, two red and one cyan, with a tick that is also an arrow.",
+  },
   person: "Erkan",
   organisation: "MarketAthlete",
   url: "https://marketathlete.github.io",

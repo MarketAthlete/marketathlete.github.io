@@ -8,9 +8,9 @@ export const story = {
     href: "https://x.com/market_athlete",
   },
   mark: {
-    src: "/assets/erkan/mark.jpg",
-    alt: "Erkan's mark: a ring holding rising bars, with a tick that is also an arrow.",
-    credit: "The Market Athlete mark, from the channel. All rights are Erkan's.",
+    src: "/assets/erkan/mark.svg",
+    alt: "Erkan's mark: a cyan ring holding rising bars, two red and one cyan, with a tick that is also an arrow.",
+    credit: "The Market Athlete mark: the channel's picture, restored sharp. All rights are Erkan's.",
     href: "https://www.youtube.com/@marketathlete",
   },
   recordTitle: "The record",

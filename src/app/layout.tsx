@@ -26,13 +26,9 @@ const hand = Shantell_Sans({
   display: "swap",
 });
 
-/* The tab icon: a door standing open, with the pilot light on. Drawn here, so it is not a file to fetch. */
-const mark =
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">` +
-  `<rect width="32" height="32" rx="5" fill="#15120f"/>` +
-  `<path d="M8 26V7h17" fill="none" stroke="#efe9df" stroke-width="2.6" stroke-linecap="round"/>` +
-  `<path d="M8 26A19 19 0 0 0 25 7" fill="none" stroke="${site.tone.onDark}" stroke-width="2" stroke-dasharray="2.5 3.5"/>` +
-  `<circle cx="22.5" cy="24" r="2.8" fill="#3bc0df"/></svg>`;
+/* The tab icon is Erkan's mark, whole, on its own black square: drawn sharp (SVG) for browsers that take one,
+   and as pictures for the rest (favicon.ico: 16, 32 and 48 px; apple-touch-icon.png: 180 px, for a phone's home
+   screen). All three are this site's own files. The door that was the tab icon before is kept in retired/. */
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -41,7 +37,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   /* Search engines: the switch is `indexable` in src/data/site.ts. */
   robots: site.indexable && site.ready ? { index: true, follow: true } : { index: false, follow: false },
-  icons: { icon: [{ url: `data:image/svg+xml,${encodeURIComponent(mark)}`, type: "image/svg+xml" }] },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: site.markPicture.src, type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
   openGraph: {
     type: "profile",
     siteName: site.name,
@@ -88,6 +90,12 @@ const person = {
   alternateName: site.name,
   description: `${site.person} publishes as ${site.name}: a futures trader who streams live, a trading coach, and someone who trains.`,
   url: site.url,
+  /* The name Erkan publishes under, with Erkan's mark as its logo. */
+  brand: {
+    "@type": "Brand",
+    name: site.name,
+    logo: `${site.url}${site.markPicture.png}`,
+  },
   sameAs: [
     "https://www.youtube.com/@marketathlete",
     "https://x.com/market_athlete",
