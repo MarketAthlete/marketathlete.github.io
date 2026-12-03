@@ -18,7 +18,7 @@
 
 ## <img src="assets/icons/compass.svg" width="24" height="24" alt=""> TL;DR
 
-1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** The website at [marketathlete.github.io](https://marketathlete.github.io/): a house for Erkan, who publishes as Market Athlete. Its first screen is a floor plan, and every room is a door.
+1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** The website at [marketathlete.github.io](https://marketathlete.github.io/): a house for Erkan, who publishes as Market Athlete. Its first screen is the house itself: the chalk floor plan stands up in 3D, and scrolling walks through it, room by room. Where 3D cannot run, or the heat is Low, the plan stays as it is drawn, and every room on it is a door.
 2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** Erkan. It was set up, and is looked after, as a gift by a friend in Erkan's community. Erkan decides what stays, and can take the keys whenever Erkan likes.
 3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Nothing is needed. To change a word, see *Change the words* below. To ask for a change, tell the friend who looks after it.
 
@@ -95,14 +95,15 @@ Three ways, from the lightest to the most final. Each needs only an owner.
 
 - No forms, no sign-in, no cookies, no analytics and no trackers.
 - A visitor's browser asks this site for its files and asks no other site for anything. The fonts are built in, and Erkan's pictures and thumbnails are copies kept here ([`PROVENANCE.md`](./PROVENANCE.md) says where each came from).
-- The device is asked to remember two choices, the scheme and the heat, and nothing else. The welcome on a first visit keeps nothing of its own: once those two choices are kept, it stays shut.
+- The device is asked to remember two choices, the scheme and the heat, and nothing else. The welcome on a first visit keeps nothing of its own: once those two choices are kept, it stays shut. The walk keeps nothing either.
+- It plays one thing by itself: on the first screen, once, the house stands up. Everything else moves only when the visitor scrolls or presses. At Low heat, or when a device asks for less motion or to save data, nothing moves at all.
 - It sells nothing. It is a portfolio first: the only referral links in it are Erkan's own three, listed last in the Support window, exactly as Erkan publishes them and said plainly to be referral links.
 - The Support window takes no payment, holds nothing and connects to no wallet.
 - It promises no result from trading, and nothing in it is financial advice.
 
 ## <img src="assets/icons/layers.svg" width="24" height="24" alt=""> How it is built
 
-For a helper, or for the curious. Next.js 16, React 19, Tailwind 4 and TypeScript, written out as plain files and served by GitHub Pages.
+For a helper, or for the curious. Next.js 16, React 19, Tailwind 4 and TypeScript, written out as plain files and served by GitHub Pages. The walk on the first screen is drawn with [three.js](https://threejs.org/), which is built into the site's own files and loaded only on the front door, only when the device can walk.
 
 ```sh
 npm ci                                  # install, exactly as package-lock.json says
@@ -117,8 +118,9 @@ node scripts/serve-out.mjs              # to look at it on this computer only; s
 | --- | --- |
 | [`src/data/`](./src/data) | Every word and setting |
 | [`src/app/`](./src/app) | The rooms: `/`, `/desk/`, `/training/`, `/film/`, `/coaching/`, `/table/`, `/story/`, `/contact/`, `/pantry/`, and the page for a wrong address, which is the pantry |
-| [`src/plan/geometry.ts`](./src/plan/geometry.ts) | The plan of the house, as numbers: walls, doors, where each name is written |
-| [`src/components/`](./src/components) | The plan, the bar, the welcome board, the sill (the strip at the foot of the screen), the session clock, the drill, the Support window |
+| [`src/plan/geometry.ts`](./src/plan/geometry.ts) | The plan of the house, as numbers: walls, doors, where each name is written, and the way the walk goes through the house |
+| [`src/walk/`](./src/walk) | The house in 3D: the plan stood up (`model.ts`) and drawn (`scene.ts`). The only place three.js is used |
+| [`src/components/`](./src/components) | The plan, the walk, the plan's window (it opens from "Rooms" and from the small plan in every room), the bar, the welcome board, the sill (the strip at the foot of the screen), the session clock, the drill, the Support window |
 | [`src/app/globals.css`](./src/app/globals.css) | The look: two schemes (Asia, New York) and the heat (Low, Medium, High) |
 | [`public/assets/`](./public/assets) | Erkan's own pictures and thumbnails, copied here |
 | [`retired/`](./retired) | The small site this began as, kept and not built |
