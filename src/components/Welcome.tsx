@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useSyncExternalStore } from "react";
 import { setChoice, subscribe } from "./Controls";
+import Mark from "./Mark";
 
 /*
  * The board by the door. A first visit is shown it once: choose the light,
@@ -42,7 +43,18 @@ function arrived() {
   }
 }
 
-export default function Welcome({ words, schemes, heats }: { words: Words; schemes: Names; heats: Names }) {
+export default function Welcome({
+  words,
+  schemes,
+  heats,
+  mark,
+}: {
+  words: Words;
+  schemes: Names;
+  heats: Names;
+  /** The file of Erkan's mark, shown beside the title: the house's sign by the door. */
+  mark: string;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   const scheme = useSyncExternalStore(subscribe, () => root().dataset.scheme ?? "asia", () => "asia");
@@ -70,9 +82,12 @@ export default function Welcome({ words, schemes, heats }: { words: Words; schem
       >
         <div className="window-inner welcome-inner">
           {/* The board opens at its top: the title takes the first focus, so nothing scrolls away on a phone. */}
-          <h2 id={id} className="welcome-title" tabIndex={-1} autoFocus>
-            {words.title}
-          </h2>
+          <div className="welcome-head">
+            <Mark src={mark} size={56} className="welcome-mark" />
+            <h2 id={id} className="welcome-title" tabIndex={-1} autoFocus>
+              {words.title}
+            </h2>
+          </div>
           <p className="welcome-sub">{words.sub}</p>
 
           <fieldset className="welcome-row">
