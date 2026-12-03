@@ -274,10 +274,21 @@ export default function Walk({ children }: { children: ReactNode }) {
     const shown = () => {
       if (!document.hidden) kick();
     };
+
+    /* Tabbing to a room's door brings the walk to that room, not to somewhere between two. */
+    const focus = (e: FocusEvent) => {
+      const stop = (e.target as Element | null)?.closest?.(".walk-stop");
+      if (!stop || !house || d.walk === undefined) return;
+      const i = Array.from(document.querySelectorAll(".walk-stop")).indexOf(stop) + 1;
+      if (anchors[i] !== undefined && Math.abs(window.scrollY - anchors[i]) > 2) {
+        window.scrollTo({ top: anchors[i], behavior: "smooth" });
+      }
+    };
     still.addEventListener("change", sync);
     narrow.addEventListener("change", sync);
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", shown);
+    document.addEventListener("focusin", focus);
 
     if (d.walk !== undefined && wants()) void start();
     else if (d.walk !== undefined) off();
@@ -290,6 +301,7 @@ export default function Walk({ children }: { children: ReactNode }) {
       narrow.removeEventListener("change", sync);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", shown);
+      document.removeEventListener("focusin", focus);
       cancelAnimationFrame(frame);
       house?.dispose();
       house = null;

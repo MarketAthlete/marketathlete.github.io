@@ -31,6 +31,8 @@
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --bar-h: 3.75rem;
   --sill-h: 2.375rem;
+  /* The screen between the bar and the sill. */
+  --stage-h: calc(100svh - var(--bar-h) - var(--sill-h));
 }
 
 :root[data-scheme="newyork"] {
@@ -566,7 +568,6 @@ a.plan-room:focus-visible .plan-light {
  * screen and each room's words come up over its foot.
  */
 .walk {
-  --stage-h: calc(100svh - var(--bar-h) - var(--sill-h));
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
   column-gap: clamp(1.5rem, 3.5vw, 3.5rem);
@@ -1534,6 +1535,126 @@ details.more > summary {
   font-stretch: 80%;
   color: var(--ink-note);
   font-variant-numeric: tabular-nums;
+}
+
+/* The last line of the record: the telling, kept for Erkan, behind an open door. */
+.record .hall-end {
+  align-items: start;
+  border-bottom-style: dashed;
+  border-bottom-color: var(--ink-note);
+}
+
+.hall-kept {
+  font-family: var(--hand);
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.hall-kept b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hall-hint {
+  display: none;
+}
+
+.hall-view > h2 {
+  margin-bottom: 0.9rem;
+}
+
+/*
+ * The record as a hallway. Scrolling down walks along it: the doorways pass from
+ * right to left, a floor line runs under them, and the last doorway stands open.
+ * Only where the browser ties a movement to the scroll, only when the visitor has
+ * not asked for less motion, and not at Low heat. Otherwise: the plain list above.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-heat="low"]) .hall {
+      height: calc(var(--stage-h) + 9 * min(21rem, 74vw));
+      view-timeline: --hall block;
+    }
+
+    :root:not([data-heat="low"]) .hall-view {
+      position: sticky;
+      top: var(--bar-h);
+      height: var(--stage-h);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
+      overflow: hidden;
+      container-type: inline-size;
+    }
+
+    :root:not([data-heat="low"]) .hall-view > h2 {
+      margin-bottom: 0.3rem;
+    }
+
+    :root:not([data-heat="low"]) .hall-track {
+      display: flex;
+      align-items: stretch;
+      gap: clamp(1.25rem, 4vw, 3rem);
+      width: max-content;
+      max-width: none;
+      justify-self: start;
+      padding-right: clamp(1.25rem, 10vw, 8rem);
+      border-top: 0;
+      border-bottom: 1.5px solid var(--ink-soft);
+      animation: hall-walk linear both;
+      animation-timeline: --hall;
+      animation-range: contain 0% contain 100%;
+    }
+
+    :root:not([data-heat="low"]) .hall-track li {
+      width: min(17rem, 66vw);
+      min-height: min(15rem, 38svh);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      padding: 1.25rem 1.3rem;
+      border: 1.5px solid var(--ink-soft);
+      border-bottom: 0;
+      border-radius: 3px 3px 0 0;
+      font-size: 1.125rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    :root:not([data-heat="low"]) .hall-track .when {
+      font-stretch: 125%;
+      font-weight: 800;
+      font-size: 1.375rem;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    :root:not([data-heat="low"]) .hall-track .hall-end {
+      border-style: dashed;
+      border-color: var(--ink-note);
+      border-bottom: 0;
+    }
+
+    :root:not([data-heat="low"]) .hall-end .kept-door {
+      width: 3rem;
+      height: 3rem;
+    }
+
+    :root:not([data-heat="low"]) .hall-hint {
+      display: block;
+      margin-bottom: 2rem;
+      font-family: var(--hand);
+      font-size: 1.0625rem;
+      color: var(--ink-soft);
+    }
+  }
+}
+
+@keyframes hall-walk {
+  to {
+    transform: translateX(calc(-100% + 100cqw));
+  }
 }
 
 .finds {

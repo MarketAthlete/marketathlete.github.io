@@ -1,5 +1,6 @@
 import Kept from "@/components/Kept";
 import RoomHead from "@/components/RoomHead";
+import { site } from "@/data/site";
 import { story } from "@/data/story";
 import { roomMeta } from "@/util/meta";
 
@@ -32,16 +33,35 @@ export default function TheStory() {
         </div>
       </section>
 
+      {/*
+        The record as a hallway: where the browser can, and the visitor has not asked for less motion, scrolling
+        walks along it, past one doorway for each date, to the last doorway, which is open and kept for Erkan's
+        own telling. Everywhere else it is the plain list it always was. Nothing here is written for Erkan.
+      */}
       <section className="band frame">
-        <h2>{story.recordTitle}</h2>
-        <ol className="record">
-          {story.record.map((r) => (
-            <li key={r.when}>
-              <span className="when">{r.when}</span>
-              <span>{r.what}</span>
-            </li>
-          ))}
-        </ol>
+        <div className="hall">
+          <div className="hall-view">
+            <h2>{story.recordTitle}</h2>
+            <p className="hall-hint">{site.ui.hallHint}</p>
+            <ol className="record hall-track">
+              {story.record.map((r) => (
+                <li key={r.when}>
+                  <span className="when">{r.when}</span>
+                  <span>{r.what}</span>
+                </li>
+              ))}
+              <li className="hall-end">
+                <svg viewBox="0 0 34 34" aria-hidden="true" className="kept-door">
+                  <path d="M4 30 V4 M4 4 H30" />
+                  <path d="M4 30 A26 26 0 0 0 30 4" className="kept-swing" />
+                </svg>
+                <span className="hall-kept">
+                  <b>{site.ui.kept}.</b> {story.kept[0]}
+                </span>
+              </li>
+            </ol>
+          </div>
+        </div>
         <p className="note" style={{ marginTop: "0.8rem" }}>
           {story.recordNote}
         </p>
@@ -49,7 +69,7 @@ export default function TheStory() {
 
       <section className="band frame">
         <div className="stack">
-          {story.kept.map((k) => (
+          {story.kept.slice(1).map((k) => (
             <Kept key={k}>{k}</Kept>
           ))}
         </div>

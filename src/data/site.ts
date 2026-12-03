@@ -150,6 +150,8 @@ export const site = {
     walkHint: "Scroll to walk through the house, room by room.",
     goIn: "Go in",
     openPlan: "Open the plan",
+    /* The record in the story, when it is a hallway. */
+    hallHint: "Scroll to walk along the record, to the door kept for Erkan.",
     lost: "Lost?",
     read: "read",
     holding: "The house is being made ready.",
