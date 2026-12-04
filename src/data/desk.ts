@@ -8,6 +8,43 @@ export const desk = {
     "Erkan also hosts the Asia session with TraderMade, on TMade Alex's channel.",
   ],
 
+  /*
+   * The desk up close: how this room opens where a device can show it in 3D. Each stop is a place the view rests at,
+   * with one line and a door further down this room. Elsewhere the same desk is a drawing in chalk, with the stops'
+   * names written on it.
+   */
+  scene: {
+    title: "The desk, up close",
+    hint: "Scroll to come up to the desk.",
+    note: "A desk drawn for this house, in code. It is not a picture of Erkan's own desk, and its screens show no market.",
+    stops: [
+      {
+        id: "screens",
+        name: "Three screens",
+        line: "Two charts and a ladder, drawn in chalk. A drawing: not market data, and not a real day.",
+        link: { label: "The words Erkan trades by", href: "#words" },
+      },
+      {
+        id: "live",
+        name: "On air",
+        line: "A microphone, a camera, and the small light that says live. Erkan trades futures on the New York session and streams it live.",
+        link: { label: "Where to watch", href: "#watch" },
+      },
+      {
+        id: "clock",
+        name: "The clock",
+        line: "New York time, now. The clock further down this room shows the whole trading day.",
+        link: { label: "The clock of the trading day", href: "#clock" },
+      },
+      {
+        id: "above",
+        name: "From above",
+        line: "Seen from straight above, the desk is the plan again, with the room drawn round it in chalk.",
+        link: { label: "Open the plan", href: "/#house", plan: true },
+      },
+    ],
+  },
+
   clock: {
     title: "The clock",
     lead: "One day of the futures market, on New York time. The hand is now.",
