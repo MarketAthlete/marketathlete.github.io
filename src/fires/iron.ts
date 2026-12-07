@@ -8,6 +8,9 @@
  * from one outline each. Neither is a picture of anything Erkan owns:
  * they stand where the plan draws them. Nothing has a name, a number or a
  * mark on it, and the table has nothing set on it.
+ *
+ * A first writing: on no page yet, and not yet looked at. The stage takes
+ * only the desk until these have been seen and set right.
  */
 import {
   AdditiveBlending,

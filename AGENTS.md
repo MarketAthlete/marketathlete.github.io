@@ -88,8 +88,8 @@ If you change it, keep these true:
   hidden from screen readers. Nothing moves unless the visitor scrolls or tabs to a stop.
 - **Everything is made in code.** No model, texture, picture or font is fetched. It keeps nothing.
 - **It stands on the plan.** The floor's chalk lines, the wall and "You are here" come from `src/plan/geometry.ts`.
-- `src/fires/iron.ts` holds the kettlebells and the stove, made the same way, for the training floor and the table.
-  They are on no page yet.
+- `src/fires/iron.ts` holds a first writing of the kettlebells and the stove, in the same way, for the training
+  floor and the table. They are on no page yet, and nobody has looked at them: look before you use them.
 
 ## Never ask for a secret
 

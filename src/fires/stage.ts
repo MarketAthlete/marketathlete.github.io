@@ -59,7 +59,7 @@ export interface Paint {
   high: boolean;
 }
 
-/* The desk is the one fire on a page so far. The kettlebells and the stove are made (iron.ts) and wait their turn. */
+/* The desk is the one fire on a page so far. The kettlebells and the stove are written (iron.ts) but not yet seen. */
 export type Kind = "desk";
 
 export interface Stage {
