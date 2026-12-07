@@ -387,7 +387,7 @@ export function build(canvas: HTMLCanvasElement, kind: Kind, words: { name: stri
     drawFloorPlan(planG, { room: fire.room, origin: fire.origin, span: fire.span, px: PX, stood: fire.wall !== false }, p.ink, p.inkNote, words.name, hand);
     planTex.needsUpdate = true;
 
-    over.color.setStyle(p.night ? "#fff2e2" : "#ffffff");
+    over.color.setStyle(p.night ? "#fff7ee" : "#ffffff");
     over.intensity = (p.night ? 85 : 6) * fire.light.power;
     over.castShadow = p.night;
     fill.color.setStyle(p.night ? p.inkNote : "#ffffff");
@@ -425,7 +425,7 @@ export function build(canvas: HTMLCanvasElement, kind: Kind, words: { name: stri
     const v = view(t);
     const aspect = width / height;
     /* On a narrow, tall screen the camera stands further back, so the whole thing still fits across. */
-    const back = Math.max(1, (1.22 / aspect) ** 0.86);
+    const back = Math.max(1, (1.3 / aspect) ** 0.9);
     const eye: XYZ = [v.look[0] + (v.eye[0] - v.look[0]) * back, v.look[1] + (v.eye[1] - v.look[1]) * back, v.look[2] + (v.eye[2] - v.look[2]) * back];
     camera.fov = v.fov;
     camera.aspect = aspect;

@@ -1,8 +1,9 @@
 /*
  * The desk, drawn in chalk from the front, as a coach would sketch it on a
- * board: the frame, the three screens, the microphone on its arm, the camera
- * with its small light, the key light, the chair pulled out, and the clock on
- * the wall at half past nine, when New York opens. The stops' names are
+ * board: the frame, the three screens, the microphone on its arm (it rises
+ * over the right screen), the camera with its small light, the key light on
+ * the left, the chair pulled out, and the clock on the wall at half past
+ * nine, when New York opens. The stops' names are
  * written beside what they name.
  *
  * It is the still form of the desk at the top of the room: what a visitor
@@ -60,15 +61,14 @@ export default function DeskDrawing({ label, names }: { label: string; names: { 
         <path className="sketch-soft" d="M40 660 H960" />
 
         {/* The clock on the wall, at half past nine. */}
-        <circle className="sketch-line" cx={X(0)} cy={Y(196)} r="45" />
+        <circle className="sketch-line" cx={X(0)} cy={Y(182)} r="45" />
         {Array.from({ length: 12 }, (_, i) => {
           const a = (i / 12) * Math.PI * 2;
-          return <path key={i} className="sketch-soft" d={`M${X(0) + Math.sin(a) * 34} ${Y(196) - Math.cos(a) * 34} L${X(0) + Math.sin(a) * 40} ${Y(196) - Math.cos(a) * 40}`} />;
+          return <path key={i} className="sketch-soft" d={`M${X(0) + Math.sin(a) * 34} ${Y(182) - Math.cos(a) * 34} L${X(0) + Math.sin(a) * 40} ${Y(182) - Math.cos(a) * 40}`} />;
         })}
-        <path className="sketch-line" d={`M${X(0)} ${Y(196)} l${Math.sin((285 * Math.PI) / 180) * 22} ${-Math.cos((285 * Math.PI) / 180) * 22} M${X(0)} ${Y(196)} V${Y(196) + 32}`} />
+        <path className="sketch-line" d={`M${X(0)} ${Y(182)} l${Math.sin((285 * Math.PI) / 180) * 22} ${-Math.cos((285 * Math.PI) / 180) * 22} M${X(0)} ${Y(182)} V${Y(182) + 32}`} />
 
         {/* The screens on their arm, each with its drawing. */}
-        <path className="sketch-soft" d={`M495 ${Y(135)} V${top} M505 ${Y(135)} V${top}`} />
         {monitors.map(([a, b], k) => (
           <g key={a}>
             <rect className="sketch-line" x={a} y={top} width={b - a} height={foot - top} rx="3" />
@@ -120,20 +120,20 @@ export default function DeskDrawing({ label, names }: { label: string; names: { 
         <rect className="sketch-soft" x={X(-56)} y={Y(70.4)} width="336" height="12" />
         <path className="sketch-dashed" d={`M${X(-54)} ${Y(59)} h324 M${X(-54)} ${Y(59)} v-${3 * 9} M${X(54)} ${Y(59)} v-${3 * 9}`} />
 
-        {/* The microphone on its arm, clamped at the back left. */}
-        <path className="sketch-line" d={`M${X(-76)} ${Y(74)} V${Y(83)} L${X(-72)} ${Y(122)} L${X(-47)} ${Y(107)}`} />
-        <path className="sketch-soft" d={`M${X(-77.5)} ${Y(83)} L${X(-73.5)} ${Y(121)} M${X(-71.5)} ${Y(119)} L${X(-48)} ${Y(105)}`} />
-        <rect className="sketch-line" x={X(-46)} y={Y(110)} width="22" height="46" rx="10" transform={`rotate(-28 ${X(-42)} ${Y(103)})`} />
-        <path className="sketch-soft" d={`M${X(-45)} ${Y(104)} h20 M${X(-45)} ${Y(101)} h20`} transform={`rotate(-28 ${X(-42)} ${Y(103)})`} />
+        {/* The microphone on its arm, clamped at the back right: the arm rises over the right screen. */}
+        <path className="sketch-line" d={`M${X(76)} ${Y(74)} V${Y(83)} L${X(74)} ${Y(138)} L${X(47)} ${Y(111)}`} />
+        <path className="sketch-soft" d={`M${X(77.5)} ${Y(83)} L${X(75.5)} ${Y(137)} M${X(72.5)} ${Y(135)} L${X(48)} ${Y(109)}`} />
+        <rect className="sketch-line" x={X(46) - 22} y={Y(112)} width="22" height="46" rx="10" transform={`rotate(28 ${X(42)} ${Y(105)})`} />
+        <path className="sketch-soft" d={`M${X(46) - 21} ${Y(106)} h20 M${X(46) - 21} ${Y(103)} h20`} transform={`rotate(28 ${X(42)} ${Y(105)})`} />
 
         {/* Headphones on a hook at the left end. */}
         <path className="sketch-soft" d={`M${X(-82.5)} ${Y(70)} V${Y(56)}`} />
         <circle className="sketch-line" cx={X(-82.5)} cy={Y(52)} r="13" />
 
-        {/* The key light on its pole, at the back right. */}
-        <path className="sketch-line" d={`M${X(80)} ${Y(74)} V${Y(150)}`} />
-        <rect className="sketch-line" x={X(80) - 14} y={Y(165)} width="64" height="54" rx="3" transform={`rotate(-6 ${X(86)} ${Y(156)})`} />
-        <rect className="sketch-glow" x={X(80) - 9} y={Y(163.5)} width="54" height="44" transform={`rotate(-6 ${X(86)} ${Y(156)})`} />
+        {/* The key light on its pole, at the back left. */}
+        <path className="sketch-line" d={`M${X(-80)} ${Y(74)} V${Y(150)}`} />
+        <rect className="sketch-line" x={X(-80) - 50} y={Y(165)} width="64" height="54" rx="3" transform={`rotate(6 ${X(-86)} ${Y(156)})`} />
+        <rect className="sketch-glow" x={X(-80) - 45} y={Y(163.5)} width="54" height="44" transform={`rotate(6 ${X(-86)} ${Y(156)})`} />
 
         {/* The chair, pulled out to the right, facing the desk. */}
         <path className="sketch-line" d="M800 520 h122 q8 0 8 8 v6 q0 8 -8 8 h-122 q-8 0 -8 -8 v-6 q0 -8 8 -8 z" />
@@ -144,18 +144,18 @@ export default function DeskDrawing({ label, names }: { label: string; names: { 
         ))}
 
         {/* The stops' names, written beside what they name. */}
-        <text className="sketch-hand" x="612" y="252">
+        <text className="sketch-hand" x="40" y="318">
           {names.screens}
         </text>
-        <path className="sketch-soft" d="M640 262 q10 14 30 26" />
-        <text className="sketch-hand" x="92" y="312">
+        <path className="sketch-soft" d="M206 322 q18 2 34 8" />
+        <text className="sketch-hand" x="790" y="262">
           {names.live}
         </text>
-        <path className="sketch-soft" d="M196 318 q60 10 158 26" />
-        <text className="sketch-hand" x="572" y="66">
+        <path className="sketch-soft" d="M784 262 q-60 16 -126 62" />
+        <text className="sketch-hand" x="572" y="108">
           {names.clock}
         </text>
-        <path className="sketch-soft" d="M566 60 q-8 4 -14 10" />
+        <path className="sketch-soft" d="M566 102 q-8 4 -14 10" />
       </g>
     </svg>
   );

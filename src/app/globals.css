@@ -1023,7 +1023,7 @@ a.plan-room:focus-visible .plan-light {
 .sketch {
   display: block;
   width: 100%;
-  max-width: 62rem;
+  max-width: 54rem;
   height: auto;
   margin-inline: auto;
 }
@@ -1204,6 +1204,7 @@ a.plan-room:focus-visible .plan-light {
   :root[data-walk] .scene {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
   }
 
   :root[data-walk] .scene > .room-map {

@@ -494,7 +494,7 @@ function deskExtras(build: DeskBuild, { scene, thing, keep, disc, at, anisotropy
   /* The flame at the desk: a low warm glow on the wall behind the screens. */
   const biasMat = keep(new MeshBasicMaterial({ map: disc, color: "#000", blending: AdditiveBlending, depthWrite: false, transparent: true }));
   const bias = new Mesh(keep(new PlaneGeometry(330, 170)), biasMat);
-  bias.position.set(0, 112, -89.2);
+  bias.position.set(0, 106, -89.2);
   thing.add(tallyCore, tallyGlow, pilotCore, pilotGlow, bias);
 
   /* The screens throw their own light forward, over the keyboard. */
@@ -531,7 +531,8 @@ function deskExtras(build: DeskBuild, { scene, thing, keep, disc, at, anisotropy
       pilotGlow.material.color.setStyle(p.pilot);
       pilotGlow.material.opacity = p.night ? 0.8 : 0.25;
       biasMat.color.setStyle(p.flame);
-      biasMat.opacity = p.night ? (p.high ? 0.44 : 0.22) : 0.06;
+      /* By morning the wall is in daylight, and the glow is not seen. */
+      biasMat.opacity = p.night ? (p.high ? 0.5 : 0.28) : 0;
 
       glowOfScreens.color.setStyle("#e9eef2");
       glowOfScreens.intensity = p.night ? 3 : 0.5;
