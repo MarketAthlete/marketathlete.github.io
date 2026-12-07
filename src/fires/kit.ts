@@ -121,10 +121,13 @@ export function ring(r: number, t: number, arc = Math.PI * 2, segments = 32) {
 /* ---------- putting things together ---------- */
 
 const place = new Object3D();
+/* A part is rolled about z first, then tipped about x, then swung about the upright: so a rod stood up, tipped and
+   swung ends where it is aimed. */
+place.rotation.order = "YXZ";
 
 export interface At {
   at?: XYZ;
-  /** Turned about x, y and z, in degrees, in that order. */
+  /** Degrees: tipped about x, swung about the upright (y), rolled about z. Applied roll first, swing last. */
   turn?: XYZ;
   size?: XYZ;
 }

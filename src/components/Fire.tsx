@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import type { Paint, Stage } from "@/fires/stage";
+import type { Kind, Paint, Stage } from "@/fires/stage";
 
 /*
  * A room's real thing, at the top of its page: the desk, built in code and lit,
@@ -37,7 +37,7 @@ function readPaint(): Paint {
   };
 }
 
-export default function Fire({ kind, name, children }: { kind: "desk"; name: string; children: ReactNode }) {
+export default function Fire({ kind, name, children }: { kind: Kind; name: string; children: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -66,6 +66,8 @@ export default function Fire({ kind, name, children }: { kind: "desk"; name: str
     const wants = () => !gone && !saving && d.heat !== "low" && !still.matches;
 
     function off() {
+      /* The page goes back to its still layout: the drawing, whole, under the room's name. */
+      delete d.walk;
       el?.classList.remove("is-live");
       cancelAnimationFrame(frame);
       frame = 0;
@@ -90,6 +92,8 @@ export default function Fire({ kind, name, children }: { kind: "desk"; name: str
       }
       anchors = [first];
       for (const s of stops) anchors.push(Math.max(anchors[anchors.length - 1] + 1, s.getBoundingClientRect().top + y - bar));
+      /* A thing with no stops is seen from afar and then from nearer, over one screen of scrolling. */
+      if (!stops.length) anchors.push(first + Math.max(1, el?.getBoundingClientRect().height ?? 1));
     }
 
     function progress() {
@@ -125,7 +129,7 @@ export default function Fire({ kind, name, children }: { kind: "desk"; name: str
     }
 
     function kick() {
-      if (!frame && thing && el?.classList.contains("is-live")) frame = requestAnimationFrame(tick);
+      if (!frame && thing && d.walk !== undefined && el?.classList.contains("is-live")) frame = requestAnimationFrame(tick);
     }
 
     function onScroll() {
@@ -164,6 +168,7 @@ export default function Fire({ kind, name, children }: { kind: "desk"; name: str
 
     function sync() {
       if (wants()) {
+        d.walk = "";
         if (thing) {
           el?.classList.add("is-live");
           thing.paint(readPaint());
@@ -200,7 +205,7 @@ export default function Fire({ kind, name, children }: { kind: "desk"; name: str
     /* Tabbing to a stop's door brings the view to that stop. */
     const focus = (e: FocusEvent) => {
       const stop = (e.target as Element | null)?.closest?.(".scene-stop");
-      if (!stop || !thing || !el.classList.contains("is-live")) return;
+      if (!stop || !thing || d.walk === undefined || !el.classList.contains("is-live")) return;
       const i = Array.from(section?.querySelectorAll(".scene-stop") ?? []).indexOf(stop) + 1;
       if (anchors[i] !== undefined && Math.abs(window.scrollY - anchors[i]) > 2) window.scrollTo({ top: anchors[i], behavior: "smooth" });
     };
@@ -212,6 +217,7 @@ export default function Fire({ kind, name, children }: { kind: "desk"; name: str
     document.addEventListener("focusin", focus);
 
     if (d.walk !== undefined && wants()) void start();
+    else if (d.walk !== undefined) off();
 
     return () => {
       watch.disconnect();

@@ -1,13 +1,14 @@
 /*
- * What is drawn on the desk's surfaces, in chalk, on a canvas: the three
- * screens, the clock's face, and the room's own plan on the floor.
+ * What is drawn on a real thing's surfaces, in chalk, on a canvas: the desk's
+ * three screens, the clock's face, the chalk dust by the kettlebells, and
+ * each room's own plan on its floor.
  *
  * The screens are drawings. Their candles come from a fixed list of made-up
  * steps, the same every time, and stand for no market and no day. A candle
  * that closed up is hollow; one that closed down is filled. No red, no green,
  * no numbers and no names.
  */
-import { boxes, doors, labels, walls } from "@/plan/geometry";
+import { boxes, doors, labels, walls, type PlanRoom } from "@/plan/geometry";
 import { seeded } from "./kit";
 
 function steps(seed: number, n: number, drift: (i: number) => number) {
@@ -190,28 +191,35 @@ export function drawDial(g: CanvasRenderingContext2D, s: number, face: string, t
   }
 }
 
-/** Plan units to centimetres, with the desk's middle as the origin. The plan's desk is 180 wide; a real one is 160. */
+/** Plan units to centimetres. The plan's desk is 180 wide; a real one is 160. Every room is drawn at this measure. */
 export const PLAN_CM = 160 / 180;
-export const planToDesk = (x: number, y: number): [number, number] => [(x - 620) * PLAN_CM, (y - 141) * PLAN_CM];
 
-/** The part of the floor the drawing covers, in centimetres. */
-export const FLOOR = { x0: -200, x1: 200, z0: -110, z1: 210, px: 5 };
+/** The part of a room's floor that is drawn on: which room, the plan point under the middle of the stage, and how far. */
+export interface FloorPlan {
+  room: PlanRoom;
+  origin: [number, number];
+  /** Centimetres: x from, x to, z from, z to. */
+  span: [number, number, number, number];
+  /** Dots to a centimetre. */
+  px: number;
+  /** The back wall stands up on the stage, so its line is not drawn on the floor as well. */
+  stood: boolean;
+}
 
 /**
- * The desk room as the plan draws it, on the floor: its walls in chalk, the door and its swing, the open archways,
+ * A room as the plan draws it, on its own floor: the walls in chalk, each door and its swing, the open archways, and
  * the room's name in the hand. The pilot ("You are here") is not drawn: the stage lights it.
  */
-export function drawFloorPlan(g: CanvasRenderingContext2D, ink: string, note: string, name: string, hand: string) {
-  const { x0, z0, px } = FLOOR;
-  const P = (x: number, y: number): [number, number] => {
-    const [cx, cz] = planToDesk(x, y);
-    return [(cx - x0) * px, (cz - z0) * px];
-  };
-  const room = boxes.desk;
-  const inside = (x: number, y: number) => x >= room.x - 60 && x <= room.x + room.w + 60 && y >= room.y - 30 && y <= room.y + room.h + 60;
+export function drawFloorPlan(g: CanvasRenderingContext2D, f: FloorPlan, ink: string, note: string, name: string, hand: string) {
+  const [x0, , z0] = f.span;
+  const px = f.px;
+  const P = (x: number, y: number): [number, number] => [((x - f.origin[0]) * PLAN_CM - x0) * px, ((y - f.origin[1]) * PLAN_CM - z0) * px];
+  const room = boxes[f.room];
+  const inside = (x: number, y: number) => x >= room.x - 70 && x <= room.x + room.w + 70 && y >= room.y - 30 && y <= room.y + room.h + 70;
   g.clearRect(0, 0, g.canvas.width, g.canvas.height);
   for (const [a, b, c, d] of walls) {
     if (!inside(a, b) && !inside(c, d)) continue;
+    if (f.stood && b === room.y && d === room.y) continue;
     const p = P(a, b);
     const q = P(c, d);
     chalk(g, () => {
@@ -240,17 +248,64 @@ export function drawFloorPlan(g: CanvasRenderingContext2D, ink: string, note: st
       g.lineTo(h[0] + Math.cos(open) * r, h[1] + Math.sin(open) * r);
     }, 4 * PLAN_CM * px, ink, 0.9);
   }
-  const l = labels.desk;
+  const l = labels[f.room];
   const at = P(l.x, l.y);
   g.fillStyle = ink;
   g.globalAlpha = 0.92;
-  g.font = `${28 * PLAN_CM * px}px ${hand}`;
+  g.font = `${20 * PLAN_CM * px}px ${hand}`;
   g.fillText(name, at[0], at[1]);
   g.globalAlpha = 1;
   dust(g, g.canvas.width, g.canvas.height, ink, 5000, 11);
 }
 
-/** Where the plan puts "You are here" in the desk room, in centimetres. */
-export function hereSpot(): [number, number] {
-  return planToDesk(labels.desk.here[0], labels.desk.here[1]);
+/** Where the plan puts "You are here" in a room, in centimetres from the middle of the stage. */
+export function hereSpot(room: PlanRoom, origin: [number, number]): [number, number] {
+  const h = labels[room].here;
+  return [(h[0] - origin[0]) * PLAN_CM, (h[1] - origin[1]) * PLAN_CM];
+}
+
+/** Chalk dust on the floor where a block of chalk has been set down and hands have been clapped: white, on nothing. */
+export function drawChalkDust(g: CanvasRenderingContext2D, s: number) {
+  const rnd = seeded(41);
+  g.clearRect(0, 0, s, s);
+  for (let i = 0; i < 26; i += 1) {
+    const a = rnd() * Math.PI * 2;
+    const d = rnd() ** 1.6 * s * 0.3;
+    const x = s / 2 + Math.cos(a) * d;
+    const y = s / 2 + Math.sin(a) * d * 0.8;
+    const r = s * (0.05 + rnd() * 0.12);
+    const blot = g.createRadialGradient(x, y, 0, x, y, r);
+    blot.addColorStop(0, `rgba(255,255,255,${0.1 + rnd() * 0.12})`);
+    blot.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = blot;
+    g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  g.fillStyle = "#fff";
+  for (let i = 0; i < 1500; i += 1) {
+    const a = rnd() * Math.PI * 2;
+    const d = rnd() ** 1.3 * s * 0.46;
+    g.globalAlpha = (0.15 + rnd() * 0.5) * (1 - d / (s * 0.48));
+    g.fillRect(s / 2 + Math.cos(a) * d, s / 2 + Math.sin(a) * d * 0.85, 1 + rnd() * 1.6, 1 + rnd() * 1.6);
+  }
+  g.globalAlpha = 1;
+}
+
+/** A flame's colours from its foot to its tip: the pilot's blue below, the flame above, and nothing at the very tip. */
+export function drawFlame(g: CanvasRenderingContext2D, h: number, pilot: string, flame: string, tip: string) {
+  const ramp = g.createLinearGradient(0, h, 0, 0);
+  ramp.addColorStop(0, pilot);
+  ramp.addColorStop(0.28, pilot);
+  ramp.addColorStop(0.5, flame);
+  ramp.addColorStop(0.8, tip);
+  g.clearRect(0, 0, g.canvas.width, h);
+  g.fillStyle = ramp;
+  g.fillRect(0, 0, g.canvas.width, h);
+  /* The tip thins to nothing. */
+  const thin = g.createLinearGradient(0, h * 0.34, 0, 0);
+  thin.addColorStop(0, "rgba(0,0,0,0)");
+  thin.addColorStop(1, "rgba(0,0,0,1)");
+  g.globalCompositeOperation = "destination-out";
+  g.fillStyle = thin;
+  g.fillRect(0, 0, g.canvas.width, h * 0.34);
+  g.globalCompositeOperation = "source-over";
 }

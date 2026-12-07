@@ -951,6 +951,316 @@ a.plan-room:focus-visible .plan-light {
   }
 }
 
+/* ---------- a room that opens on its real thing (the desk) ---------- */
+
+/*
+ * Still: the room's name and words on the left, the small plan on the right,
+ * and under them the thing, drawn in chalk. Live (:root[data-walk]): the
+ * thing itself, built in 3D, holds still on the right while the stops pass on
+ * the left; on a phone it fills the screen and each stop's words come up over
+ * its foot.
+ */
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem);
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+  padding-block: clamp(1.75rem, 5vh, 3.5rem) 2rem;
+}
+
+.scene-head {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.scene-head h1 {
+  font-size: clamp(2.25rem, 5.2vw, 4.5rem);
+  margin-bottom: 1.25rem;
+}
+
+.scene-note {
+  max-width: 34rem;
+  margin-top: 1.1rem;
+}
+
+.scene > .room-map {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.scene-stage {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  position: relative;
+  min-width: 0;
+}
+
+.scene-stops,
+.scene-hint,
+.scene-canvas {
+  display: none;
+}
+
+.scene-hint {
+  margin-top: 1.2rem;
+  font-family: var(--hand);
+  font-size: 1.0625rem;
+  color: var(--ink-soft);
+}
+
+.scene-hint::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.55rem;
+  border-radius: 50%;
+  background: var(--pilot);
+  vertical-align: 0.1em;
+}
+
+/* The thing, drawn in chalk: the still form. */
+.sketch {
+  display: block;
+  width: 100%;
+  max-width: 62rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.sketch-line,
+.sketch-soft,
+.sketch-dashed,
+.sketch-hollow path,
+.sketch-hollow rect,
+.sketch-filled path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sketch-line {
+  stroke: var(--ink);
+  stroke-width: 2.6;
+}
+
+.sketch-soft {
+  stroke: var(--ink-note);
+  stroke-width: 1.8;
+}
+
+.sketch-dashed {
+  stroke: var(--ink-note);
+  stroke-width: 1.6;
+  stroke-dasharray: 6 8;
+}
+
+.sketch-hollow path,
+.sketch-hollow rect,
+.sketch-filled path,
+.sketch-filled rect {
+  stroke: var(--ink-soft);
+  stroke-width: 1.3;
+}
+
+.sketch-filled rect {
+  fill: var(--ink-soft);
+}
+
+.sketch-flame {
+  fill: var(--flame);
+}
+
+.sketch-pilot {
+  fill: var(--pilot);
+}
+
+.sketch-glow {
+  fill: var(--ink);
+  opacity: 0.14;
+}
+
+.sketch-hand {
+  font-family: var(--hand);
+  font-size: 26px;
+  fill: var(--ink-soft);
+}
+
+@media (max-width: 46rem) {
+  .scene {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scene > .room-map {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: 13rem;
+  }
+
+  .scene-head {
+    grid-row: 2;
+  }
+
+  .scene-stage {
+    grid-row: 3;
+  }
+}
+
+:root[data-walk] .scene {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  column-gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  row-gap: 0;
+  padding-block: 0;
+}
+
+:root[data-walk] .scene-head {
+  min-height: var(--stage-h);
+  display: grid;
+  align-content: center;
+  padding-block: 2rem;
+}
+
+:root[data-walk] .scene-hint {
+  display: block;
+}
+
+:root[data-walk] .scene-stage {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  position: sticky;
+  top: var(--bar-h);
+  height: var(--stage-h);
+  /* The thing's room runs out to the edge of the screen on the right. */
+  margin-right: calc(-1 * (var(--gutter) + (100vw - min(100vw, 86rem)) / 2));
+}
+
+:root[data-walk] .scene-still {
+  height: 100%;
+  display: grid;
+  align-content: center;
+  padding-right: calc(var(--gutter) + (100vw - min(100vw, 86rem)) / 2);
+}
+
+/* The small plan keeps its corner, over the picture, while the stops pass. */
+:root[data-walk] .scene > .room-map {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  justify-self: end;
+  position: sticky;
+  top: calc(var(--bar-h) + 1rem);
+  z-index: 2;
+  width: clamp(9rem, 13vw, 11.5rem);
+  padding: 0.55rem 0.6rem 0.5rem;
+  background: var(--ground);
+}
+
+:root[data-walk] .scene-stops {
+  display: block;
+  grid-column: 1;
+  grid-row: 2;
+}
+
+:root[data-walk] .scene-stop {
+  min-height: calc(var(--stage-h) * 0.84);
+  display: grid;
+  align-content: center;
+}
+
+.scene-card {
+  max-width: 27rem;
+}
+
+.scene-card h2 {
+  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+}
+
+.scene-line {
+  margin-block: 0.7rem 1.2rem;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+/* The thing, once it is drawn: the chalk drawing steps back behind it. */
+.scene-stage.is-live .scene-canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: walk-in 0.6s ease-out both;
+  /* No hard edge: the room fades into the page beside the words, under the bar and above the sill. */
+  mask-image:
+    linear-gradient(to right, transparent, #000 16%),
+    linear-gradient(to bottom, transparent, #000 8%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+
+.scene-stage.is-live .scene-still {
+  visibility: hidden;
+}
+
+@media (max-width: 62rem) {
+  :root[data-walk] .scene {
+    display: flex;
+    flex-direction: column;
+  }
+
+  :root[data-walk] .scene > .room-map {
+    order: -1;
+    position: static;
+    align-self: start;
+    width: auto;
+    max-width: 13rem;
+    margin-top: 1.5rem;
+    padding: 0.7rem 0.75rem 0.65rem;
+  }
+
+  :root[data-walk] .scene-head {
+    min-height: 0;
+    padding-block: 1.25rem 2rem;
+  }
+
+  :root[data-walk] .scene-stage {
+    flex: none;
+    margin-inline: calc(-1 * var(--gutter));
+    z-index: 0;
+  }
+
+  :root[data-walk] .scene-still {
+    padding-inline: var(--gutter);
+  }
+
+  .scene-stage.is-live .scene-canvas {
+    mask-image: linear-gradient(to bottom, transparent, #000 6%);
+  }
+
+  :root[data-walk] .scene-stops {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(-0.5 * var(--stage-h));
+  }
+
+  :root[data-walk] .scene-stop {
+    min-height: var(--stage-h);
+    align-content: end;
+  }
+
+  /* Over the picture, words sit on the ground of the page, never on the picture. */
+  :root[data-walk] .scene-card {
+    max-width: none;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 1rem var(--gutter) 1.1rem;
+    background: var(--ground);
+    border-top: 1.5px solid var(--ink-soft);
+  }
+
+  .scene-line {
+    margin-block: 0.4rem 0.8rem;
+    font-size: 1.0625rem;
+  }
+}
+
 .band {
   padding-block: clamp(2rem, 6vh, 3.75rem);
   border-top: 1px solid var(--rule);

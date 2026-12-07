@@ -111,6 +111,7 @@ declare module "three" {
   export class BufferAttribute {
     constructor(array: Float32Array, itemSize: number);
     array: Float32Array;
+    count: number;
     needsUpdate: boolean;
     /** Set on an interleaved attribute (the lines keep their points this way): the buffer it reads from. */
     data?: { array: Float32Array; needsUpdate: boolean };
@@ -234,6 +235,8 @@ declare module "three" {
     emissiveMap?: Texture | null;
     emissiveIntensity?: number;
     envMapIntensity?: number;
+    alphaMap?: Texture | null;
+    flatShading?: boolean;
   }
 
   export class MeshStandardMaterial extends Material {
@@ -249,6 +252,12 @@ declare module "three" {
     emissiveMap: Texture | null;
     emissiveIntensity: number;
     envMapIntensity: number;
+  }
+
+  /* A floor that shows only the shade that falls on it: the page itself is the floor. */
+  export class ShadowMaterial extends Material {
+    constructor(parameters?: BasicParameters);
+    color: Color;
   }
 
   export class SpriteMaterial extends Material {
