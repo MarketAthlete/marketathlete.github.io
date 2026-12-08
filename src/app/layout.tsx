@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import Heat from "@/components/Heat";
 import Sill from "@/components/Sill";
 import { site } from "@/data/site";
+import { at } from "@/util/base";
 import "./globals.css";
 
 /* Both typefaces are downloaded once, when the house is built, and then served
@@ -39,10 +40,10 @@ export const metadata: Metadata = {
   robots: site.indexable && site.ready ? { index: true, follow: true } : { index: false, follow: false },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
-      { url: site.markPicture.src, type: "image/svg+xml" },
+      { url: at("/favicon.ico"), sizes: "48x48" },
+      { url: at(site.markPicture.src), type: "image/svg+xml" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    apple: [{ url: at("/apple-touch-icon.png"), sizes: "180x180" }],
   },
   openGraph: {
     type: "profile",
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     title: `${site.name}: the house of ${site.person}`,
     description: site.description,
     url: "/",
-    images: [{ url: "/assets/share/house.png", width: 1200, height: 630, alt: "The plan of a house, drawn in chalk on iron." }],
+    images: [{ url: at("/assets/share/house.png"), width: 1200, height: 630, alt: "The plan of a house, drawn in chalk on iron." }],
   },
   twitter: { card: "summary_large_image" },
   referrer: "no-referrer",
