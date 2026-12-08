@@ -1,0 +1,7 @@
+:HL["/earlier/the-plan-stands-up/_next/static/chunks/2024k8jiiw50p.css","style"]
+:HL["/earlier/the-plan-stands-up/_next/static/media/46d0df14f6745574-s.p.36zx4i55rnqp7.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/earlier/the-plan-stands-up/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/earlier/the-plan-stands-up/assets/erkan/mark.svg","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"film","h":64,"c":"$Q2"}]]
+0:{"b":"hodi5u6xt_U3DXbTt2WtV","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
