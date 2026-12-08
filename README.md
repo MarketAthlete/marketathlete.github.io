@@ -103,7 +103,7 @@ Three ways, from the lightest to the most final. Each needs only an owner.
 
 ## <img src="assets/icons/layers.svg" width="24" height="24" alt=""> How it is built
 
-For a helper, or for the curious. Next.js 16, React 19, Tailwind 4 and TypeScript, written out as plain files and served by GitHub Pages. The walk on the first screen is drawn with [three.js](https://threejs.org/), which is built into the site's own files and loaded only on the front door, only when the device can walk.
+For a helper, or for the curious. Next.js 16, React 19, Tailwind 4 and TypeScript, written out as plain files and served by GitHub Pages. The walk on the first screen and the desk at the top of the desk's page are drawn with [three.js](https://threejs.org/), which is built into the site's own files and loaded only on those two pages, only when the device can take it.
 
 ```sh
 npm ci                                  # install, exactly as package-lock.json says
@@ -119,7 +119,8 @@ node scripts/serve-out.mjs              # to look at it on this computer only; s
 | [`src/data/`](./src/data) | Every word and setting |
 | [`src/app/`](./src/app) | The rooms: `/`, `/desk/`, `/training/`, `/film/`, `/coaching/`, `/table/`, `/story/`, `/contact/`, `/pantry/`, and the page for a wrong address, which is the pantry |
 | [`src/plan/geometry.ts`](./src/plan/geometry.ts) | The plan of the house, as numbers: walls, doors, where each name is written, and the way the walk goes through the house |
-| [`src/walk/`](./src/walk) | The house in 3D: the plan stood up (`model.ts`) and drawn (`scene.ts`). The only place three.js is used |
+| [`src/walk/`](./src/walk) | The house in 3D: the plan stood up (`model.ts`) and drawn (`scene.ts`) |
+| [`src/fires/`](./src/fires) | A room's real thing, built in code at full size and lit: the workshop (`kit.ts`), the desk (`desk.ts`), what is drawn on it (`drawings.ts`) and the stage it stands on (`stage.ts`). With `src/walk/`, the only places three.js is used |
 | [`src/components/`](./src/components) | The plan, the walk, the plan's window (it opens from "Rooms" and from the small plan in every room), the bar, the welcome board, the sill (the strip at the foot of the screen), the session clock, the drill, the Support window |
 | [`src/app/globals.css`](./src/app/globals.css) | The look: two schemes (Asia, New York) and the heat (Low, Medium, High) |
 | [`public/assets/`](./public/assets) | Erkan's own pictures and thumbnails, copied here |

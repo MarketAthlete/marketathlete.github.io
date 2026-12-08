@@ -51,8 +51,9 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
 - No wallet connection, no custody, no checkout and no minting. The Support window lists pages Erkan runs. A row for
   sending money appears only when Erkan supplies a handle, and no helper ever supplies one.
 - No new package without saying which one, why, and what it loads. The one beyond the framework is `three`, for the
-  walk on the first screen. It is built into the site's own files and loaded only there. No model, texture or font is
-  ever fetched for it: the house is drawn from the plan's own numbers.
+  walk on the first screen and the desk at the top of the desk's page. It is built into the site's own files and
+  loaded only there. No model, texture or font is ever fetched for it: the house is drawn from the plan's own
+  numbers, and the desk is made in code.
 
 ## The walk on the first screen
 
@@ -72,6 +73,23 @@ The front door's plan stands up as a house in 3D, and scrolling walks through it
   of the walk. On a tall phone it turns on its side and its words stay upright (`turned` in `geometry.ts`).
 - The way through the house and how each room is seen are numbers in `src/plan/geometry.ts` (`route`, `views`).
   Words stay in `src/data/`.
+
+## The desk at the top of the desk's page
+
+The desk's page opens on the desk itself, built in 3D at full size and lit (`src/fires/`, `src/components/Fire.tsx`).
+If you change it, keep these true:
+
+- **It is a desk drawn for this house, and the page says so.** It is not a picture of Erkan's own desk. Nothing on
+  it carries a name, a mark or a number. Its screens are drawings in chalk and show no market: no red, no green, no
+  figures. The line that says so (`scene.note` in `src/data/desk.ts`) stays on the page in every form.
+- **The chalk drawing is its still form, and it always works** (`DeskDrawing.tsx`): at Low heat, with less motion,
+  saving data, without WebGL, and the moment 3D fails or runs slow. Change the desk and the drawing together.
+- **The stops are page content.** Each is a heading, a line and a link further down the room. The 3D picture is
+  hidden from screen readers. Nothing moves unless the visitor scrolls or tabs to a stop.
+- **Everything is made in code.** No model, texture, picture or font is fetched. It keeps nothing.
+- **It stands on the plan.** The floor's chalk lines, the wall and "You are here" come from `src/plan/geometry.ts`.
+- `src/fires/iron.ts` holds a first writing of the kettlebells and the stove, in the same way, for the training
+  floor and the table. They are on no page yet, and nobody has looked at them: look before you use them.
 
 ## Never ask for a secret
 

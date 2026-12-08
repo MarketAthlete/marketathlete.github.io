@@ -1,9 +1,12 @@
 import ChalkChart from "@/components/ChalkChart";
+import DeskDrawing from "@/components/DeskDrawing";
+import Fire from "@/components/Fire";
 import Line from "@/components/Line";
-import RoomHead from "@/components/RoomHead";
+import { MapLink } from "@/components/RoomHead";
 import SessionClock from "@/components/SessionClock";
 import { TapeRow } from "@/components/Uploads";
 import { desk } from "@/data/desk";
+import { room } from "@/data/rooms";
 import { site } from "@/data/site";
 import { uploads } from "@/data/uploads";
 import { longDate } from "@/util/dates";
@@ -11,7 +14,14 @@ import { roomMeta } from "@/util/meta";
 
 export const metadata = roomMeta("desk");
 
-/* The desk: the trading room. */
+/*
+ * The desk: the trading room.
+ *
+ * It opens on the desk itself. Where a device can show it, the desk is built in 3D and lit, and scrolling brings
+ * the view up to it, stop by stop; each stop is ordinary page content with a door further down this room.
+ * Everywhere else (Low heat, less motion, saving data, no 3D) the same desk is a drawing in chalk and the stops
+ * are not shown, since the room below holds the same doors.
+ */
 export default function Desk() {
   const streams = uploads.filter((u) => u.kind === "stream");
   const count = (k: string) => uploads.filter((u) => u.kind === k).length;
@@ -21,19 +31,50 @@ export default function Desk() {
   const first = streams[streams.length - 1];
   const latest = streams[0];
   const c = desk.clock;
+  const r = room("desk");
+  const scene = desk.scene;
 
   return (
     <>
-      <RoomHead id="desk">
-        <Line s={desk.lede} />
-        <div className="prose">
-          {desk.intro.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-      </RoomHead>
+      <section className="scene frame">
+        <header className="scene-head">
+          <h1>{r.name}</h1>
+          <Line s={desk.lede} />
+          <div className="prose">
+            {desk.intro.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+          <p className="note scene-note">{scene.note}</p>
+          <p className="scene-hint">{scene.hint}</p>
+        </header>
 
-      <section className="band frame">
+        <MapLink id="desk" name={r.name} />
+
+        <Fire kind="desk" name={r.name}>
+          <DeskDrawing
+            label={`${scene.title}. ${scene.note}`}
+            names={{ screens: scene.stops[0].name, live: scene.stops[1].name, clock: scene.stops[2].name }}
+          />
+        </Fire>
+
+        <ol className="scene-stops" aria-label={scene.title}>
+          {scene.stops.map((s) => (
+            <li key={s.id} className="scene-stop">
+              <div className="scene-card">
+                <h2>{s.name}</h2>
+                <p className="scene-line">{s.line}</p>
+                {/* A plain link on purpose: the last one opens the plan over this page (see PlanWindow). */}
+                <a className="link" href={s.link.href} {...("plan" in s.link ? { "data-plan": "" } : {})}>
+                  {s.link.label}
+                </a>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="band frame" id="clock">
         <h2>{c.title}</h2>
         <p className="lead">{c.lead}</p>
         <SessionClock
@@ -46,7 +87,7 @@ export default function Desk() {
         </div>
       </section>
 
-      <section className="band frame">
+      <section className="band frame" id="watch">
         <h2>{desk.watch.title}</h2>
         <div className="sets">
           {desk.watch.ways.map((w) => (
@@ -124,7 +165,7 @@ export default function Desk() {
         </details>
       </section>
 
-      <section className="band frame">
+      <section className="band frame" id="words">
         <h2>{desk.words.title}</h2>
         <p className="lead">{desk.words.lead}</p>
         <div className="sets">
