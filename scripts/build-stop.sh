@@ -20,8 +20,14 @@
 #   STOP_INSTALL   how packages are installed (default: npm ci)
 #   STOP_SAYS      the strip's words (default: An earlier version, kept as it was on <day>.)
 #   STOP_MORE      a second link on the strip, written "Label|/address" (for example the list of every version)
-#   STOP_FIX       one more perl substitution for an old commit's source (see step 2)
+#   STOP_FIX       more perl substitutions for an old commit's source, ending in ";" (see step 2)
 #   STOP_TRAILERS  lines for the end of the commit message (an AI helper's two attribution lines)
+#   STRIP_GROUND, STRIP_INK   the strip's two colours, when the home has its own
+# A site in two languages also sets, for the pages of its second language:
+#   STRIP_TWIN       that language's folder (es)
+#   STOP_SAYS_TWIN   the strip's words in it
+#   STRIP_BACK_TWIN  "Back to today" in it
+#   STOP_MORE_TWIN   the second link in it, written "Label|/address"
 set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 TOP="$(git -C "$HERE" rev-parse --show-toplevel)"
@@ -57,7 +63,7 @@ else
   grep -q 'basePath: ""' "$BUILD/next.config.ts" || stop "next.config.ts has no basePath line to set."
   perl -pi -e "s{basePath: \"\"}{basePath: \"$BASE\"}" "$BUILD/next.config.ts"
   find "$BUILD/src" -type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.js' -o -name '*.jsx' -o -name '*.mjs' -o -name '*.css' \) -print0 |
-    xargs -0 perl -pi -e "s{([\"'\`(])/(assets/|favicon\\.ico|apple-touch-icon\\.png|#)}{\$1$BASE/\$2}g; ${STOP_FIX:-}"
+    xargs -0 perl -pi -e "s{([\"'\`(])/(assets/|gallery/|social/|icon[-.]|favicon\\.ico|apple-touch-icon\\.png|#)}{\$1$BASE/\$2}g; ${STOP_FIX:-}"
   git -C "$BUILD" --no-pager diff --stat | sed 's/^/   /'
 fi
 
@@ -66,6 +72,15 @@ echo "3. Install and build"
 [ -f "$BUILD/out/index.html" ] || stop "The build wrote no pages."
 
 echo "4. The strip"
+TWIN="${STRIP_TWIN:-}"
+if [ -n "$TWIN" ] && [ -d "$BUILD/out/$TWIN" ]; then
+  # The second language's pages first, in their own words. The run after it leaves them alone.
+  if [ -n "${STOP_MORE_TWIN:-}" ]; then
+    python3 -I "$HERE/add-strip.py" "$BUILD/out/$TWIN" "${STOP_SAYS_TWIN:-$SAYS}" --back "${STRIP_BACK_TWIN:-Back to today}" --home "/$TWIN/" --more "${STOP_MORE_TWIN%%|*}" "${STOP_MORE_TWIN#*|}"
+  else
+    python3 -I "$HERE/add-strip.py" "$BUILD/out/$TWIN" "${STOP_SAYS_TWIN:-$SAYS}" --back "${STRIP_BACK_TWIN:-Back to today}" --home "/$TWIN/"
+  fi
+fi
 if [ -n "${STOP_MORE:-}" ]; then
   python3 -I "$HERE/add-strip.py" "$BUILD/out" "$SAYS" --more "${STOP_MORE%%|*}" "${STOP_MORE#*|}"
 else
@@ -75,13 +90,18 @@ fi
 echo "5. Every link, with the version standing where it will be served"
 mkdir -p "$STAGE$BASE"
 cp -R "$BUILD/out/." "$STAGE$BASE/"
-# The strip leads out of the version, to today and to the list. Stand-ins for those two, so only they may leave.
-printf '<!doctype html><title>today</title>\n' > "$STAGE/index.html"
-if [ -n "${STOP_MORE:-}" ]; then
-  more="${STOP_MORE#*|}"; page="${more%%#*}"; part=""
-  case "$more" in *"#"*) part="${more#*#}" ;; esac
+# The strip leads out of the version, to today and to the list. Stand-ins for those, so only they may leave.
+standin() { # an address, with or without a #part
+  page="${1%%#*}"; part=""
+  case "$1" in *"#"*) part="${1#*#}" ;; esac
   mkdir -p "$STAGE$page"
-  printf '<!doctype html><title>the list</title><p id="%s"></p>\n' "$part" > "$STAGE${page%/}/index.html"
+  printf '<!doctype html><title>a stand-in</title><p id="%s"></p>\n' "$part" > "$STAGE${page%/}/index.html"
+}
+standin "/"
+if [ -n "${STOP_MORE:-}" ]; then standin "${STOP_MORE#*|}"; fi
+if [ -n "$TWIN" ]; then
+  standin "/$TWIN/"
+  if [ -n "${STOP_MORE_TWIN:-}" ]; then standin "${STOP_MORE_TWIN#*|}"; fi
 fi
 python3 -I "$HERE/check-links.py" "$STAGE" || stop "A link in this version does not hold. Nothing was kept."
 

@@ -19,6 +19,11 @@
 #   PREVIEW_DIR       the throwaway folder it is built in (default: a folder in the system's temporary place)
 #   PREVIEW_INSTALL   how its packages are installed (default: npm ci)
 #   PREVIEW_SAYS      the strip's words (default: A preview: not live yet.)
+#   STRIP_GROUND, STRIP_INK   the strip's two colours, when the home has its own
+# A site in two languages also sets, for the pages of its second language:
+#   STRIP_TWIN         that language's folder (es)
+#   PREVIEW_SAYS_TWIN  the strip's words in it
+#   STRIP_BACK_TWIN    "Back to today" in it
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
 BRANCH="${PREVIEW_BRANCH:-preview}"
@@ -47,6 +52,12 @@ fi
 ( cd "$DIR" && $INSTALL && NEXT_PUBLIC_BASE_PATH=/preview NEXT_PUBLIC_PREVIEW= npm run build ) ||
   failed "its build stopped (the lines above say where)."
 [ -f "$DIR/out/index.html" ] || failed "its build wrote no pages."
+TWIN="${STRIP_TWIN:-}"
+if [ -n "$TWIN" ] && [ -d "$DIR/out/$TWIN" ]; then
+  # The second language's pages first, in their own words. The run after it leaves them alone.
+  python3 -I "$HERE/add-strip.py" "$DIR/out/$TWIN" "${PREVIEW_SAYS_TWIN:-$SAYS}" --back "${STRIP_BACK_TWIN:-Back to today}" --home "/$TWIN/" ||
+    failed "the strip could not be added."
+fi
 python3 -I "$HERE/add-strip.py" "$DIR/out" "$SAYS" || failed "the strip could not be added."
 
 # Every link in the preview, with it standing where it will be served. Today's site and the earlier versions are
@@ -55,11 +66,19 @@ STAGE="$DIR/stage"
 mkdir -p "$STAGE/preview"
 cp -R "$DIR/out/." "$STAGE/preview/"
 printf '<!doctype html><title>today</title>\n' > "$STAGE/index.html"
+if [ -n "$TWIN" ]; then
+  mkdir -p "$STAGE/$TWIN"
+  printf '<!doctype html><title>today</title>\n' > "$STAGE/$TWIN/index.html"
+fi
 if [ -f "$DIR/out/earlier/stops.txt" ]; then
   while IFS= read -r name || [ -n "$name" ]; do
     case "$name" in "" | *[!a-z0-9-]*) continue ;; esac
     mkdir -p "$STAGE/earlier/$name"
     printf '<!doctype html><title>earlier</title>\n' > "$STAGE/earlier/$name/index.html"
+    if [ -n "$TWIN" ]; then
+      mkdir -p "$STAGE/earlier/$name/$TWIN"
+      printf '<!doctype html><title>earlier</title>\n' > "$STAGE/earlier/$name/$TWIN/index.html"
+    fi
   done < "$DIR/out/earlier/stops.txt"
 fi
 python3 -I "$HERE/check-links.py" "$STAGE" >/dev/null ||

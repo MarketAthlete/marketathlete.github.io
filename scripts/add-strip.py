@@ -11,9 +11,13 @@ site's own address. The strip says which one a visitor is in and leads back to t
 
 Options:
     --back LABEL          the words on the link to the site as it is today (default: Back to today)
+    --home ADDRESS        where that link leads (default: /). A second language's pages lead to their own, /es/
     --more LABEL ADDRESS  a second link, for example to the list of every version
-    --ground COLOUR       the strip's ground (default: #15120f)
-    --ink COLOUR          the strip's words (default: #efe9df)
+    --ground COLOUR       the strip's ground (default: STRIP_GROUND if it is set, else #15120f)
+    --ink COLOUR          the strip's words (default: STRIP_INK if it is set, else #efe9df)
+
+A site in two languages runs it twice: first on the second language's folder with that language's words, then on
+the whole folder. The second run leaves the pages that already have a strip alone.
 
 The strip is plain HTML with its style written on it: no script, and nothing loaded. It is one element with a name
 of its own (<version-strip>), placed first in the page's body. The page's own code does not know that name, so it
@@ -23,6 +27,7 @@ It uses only Python's standard library and never goes online.
 """
 import argparse
 import html
+import os
 import re
 import sys
 from pathlib import Path
@@ -35,9 +40,10 @@ def main():
     ap.add_argument("folder")
     ap.add_argument("says")
     ap.add_argument("--back", default="Back to today")
+    ap.add_argument("--home", default="/")
     ap.add_argument("--more", nargs=2, metavar=("LABEL", "ADDRESS"))
-    ap.add_argument("--ground", default="#15120f")
-    ap.add_argument("--ink", default="#efe9df")
+    ap.add_argument("--ground", default=os.environ.get("STRIP_GROUND") or "#15120f")
+    ap.add_argument("--ink", default=os.environ.get("STRIP_INK") or "#efe9df")
     a = ap.parse_args()
 
     for colour in (a.ground, a.ink):
@@ -48,7 +54,7 @@ def main():
         sys.exit(f"add-strip: there is no {root}/ folder. Build first.")
 
     link = "color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:0.15em;white-space:nowrap"
-    words = html.escape(a.says) + f' <a href="/" style="{link}">{html.escape(a.back)}</a>'
+    words = html.escape(a.says) + f' <a href="{html.escape(a.home, quote=True)}" style="{link}">{html.escape(a.back)}</a>'
     if a.more:
         words += f' <a href="{html.escape(a.more[1], quote=True)}" style="{link};margin-left:0.75em">{html.escape(a.more[0])}</a>'
     style = (

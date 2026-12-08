@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import Heat from "@/components/Heat";
 import Sill from "@/components/Sill";
 import { site } from "@/data/site";
-import { at } from "@/util/base";
+import { at, base } from "@/util/base";
 import "./globals.css";
 
 /* Both typefaces are downloaded once, when the house is built, and then served
@@ -36,8 +36,9 @@ export const metadata: Metadata = {
   title: { default: `${site.name}: the house of ${site.person}`, template: `%s | ${site.name}` },
   description: site.description,
   alternates: { canonical: "/" },
-  /* Search engines: the switch is `indexable` in src/data/site.ts. */
-  robots: site.indexable && site.ready ? { index: true, follow: true } : { index: false, follow: false },
+  /* Search engines: the switch is `indexable` in src/data/site.ts. A build served from a folder (the preview, an
+     earlier version) is never for listing, whatever the switch says. */
+  robots: site.indexable && site.ready && !base ? { index: true, follow: true } : { index: false, follow: false },
   icons: {
     icon: [
       { url: at("/favicon.ico"), sizes: "48x48" },
