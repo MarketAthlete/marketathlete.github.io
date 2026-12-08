@@ -2080,6 +2080,95 @@ a.jar:hover::before {
   border-style: dashed;
 }
 
+/* ---------- the house as it was: one jar for each version, standing on one board, oldest first ---------- */
+
+.shelf {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  max-width: 62rem;
+}
+
+/* Each jar stands on its own length of the board. The lengths meet, so a row of jars stands on one shelf. */
+.put-up {
+  flex: 1 1 14.5rem;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.9rem 0.5rem 0;
+  border-bottom: 3px solid var(--ink-soft);
+}
+
+.put-up .jar {
+  width: 100%;
+  max-width: 19rem;
+  gap: 0.3rem;
+}
+
+/* The day a jar was put up, written on it by hand. */
+.put-up-day,
+.put-up-here {
+  font-family: var(--hand);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--ink-note);
+}
+
+.put-up-here {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+}
+
+.put-up .jar-name a {
+  color: var(--flame);
+  border-bottom: 1px solid currentColor;
+}
+
+.put-up .jar-name a:hover {
+  border-bottom-width: 2px;
+}
+
+.put-up-changed {
+  justify-self: start;
+  margin-top: 0.35rem;
+  font-stretch: 80%;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule);
+}
+
+.put-up-changed:hover {
+  color: var(--ink);
+  border-bottom-color: currentColor;
+}
+
+/* The house as it stands today: the jar in the firmest line. */
+.put-up[data-now] .jar,
+.put-up[data-now] .jar::before {
+  border-color: var(--ink);
+}
+
+/* Put away: still on the shelf, in the faintest line, and not to be opened. */
+.put-up[data-away] .jar,
+.put-up[data-away] .jar::before {
+  border-color: var(--rule);
+}
+
+.put-up-away {
+  color: var(--ink-note);
+  font-size: 0.9375rem;
+}
+
+/* The preview is not live yet, so its jar is drawn the way the plan draws a room that is not furnished. */
+.put-up[data-coming] .jar,
+.put-up[data-coming] .jar::before {
+  border-style: dashed;
+}
+
 /* ---------- the drill ---------- */
 
 .drill {

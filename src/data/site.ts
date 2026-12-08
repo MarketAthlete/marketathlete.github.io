@@ -90,6 +90,8 @@ export const site = {
       "The house asks this device to remember two choices, the scheme and the heat, and nothing else. No cookies, no trackers, no forms.",
     source: { label: "How this house is built", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
     changelog: { label: "What changed, and when", href: "https://marketathlete.github.io/changelog-astro-public/" },
+    /* The shelf in the pantry that holds every earlier version of the house (src/data/earlier.ts). */
+    earlier: { label: "The house as it was", href: "/pantry/#as-it-was" },
     rights: "Market Athlete\u2122 and Erkan's words, pictures and mark are Erkan's.",
   },
 
