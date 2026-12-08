@@ -11,6 +11,7 @@ import { site } from "@/data/site";
 import { uploads } from "@/data/uploads";
 import { longDate } from "@/util/dates";
 import { roomMeta } from "@/util/meta";
+import { at } from "@/util/base";
 
 export const metadata = roomMeta("desk");
 
@@ -65,7 +66,7 @@ export default function Desk() {
                 <h2>{s.name}</h2>
                 <p className="scene-line">{s.line}</p>
                 {/* A plain link on purpose: the last one opens the plan over this page (see PlanWindow). */}
-                <a className="link" href={s.link.href} {...("plan" in s.link ? { "data-plan": "" } : {})}>
+                <a className="link" href={s.link.href.startsWith("/") ? at(s.link.href) : s.link.href} {...("plan" in s.link ? { "data-plan": "" } : {})}>
                   {s.link.label}
                 </a>
               </div>

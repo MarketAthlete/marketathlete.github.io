@@ -1,3 +1,5 @@
+import { at } from "@/util/base";
+
 /*
  * Erkan's mark, small, beside the name (its file is named in src/data/site.ts, as markPicture). It is the
  * picture as it is: whole, on its own black square, in Erkan's own colours. It is never recoloured, cropped or
@@ -8,7 +10,7 @@ export default function Mark({ src, size, className }: { src: string; size: numb
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={src}
+      src={at(src)}
       alt=""
       width={size}
       height={size}

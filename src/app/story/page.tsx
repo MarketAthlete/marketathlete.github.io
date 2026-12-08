@@ -2,6 +2,7 @@ import Kept from "@/components/Kept";
 import RoomHead from "@/components/RoomHead";
 import { site } from "@/data/site";
 import { story } from "@/data/story";
+import { at } from "@/util/base";
 import { roomMeta } from "@/util/meta";
 
 export const metadata = roomMeta("story");
@@ -22,7 +23,7 @@ export default function TheStory() {
             <figure key={p.src}>
               {/* A plain picture: a static site has no image server, and the file is this house's own. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.src} alt={p.alt} width={400} height={400} loading="lazy" decoding="async" />
+              <img src={at(p.src)} alt={p.alt} width={400} height={400} loading="lazy" decoding="async" />
               <figcaption className="note">
                 <a href={p.href} rel="noopener noreferrer" className="link">
                   {p.credit}

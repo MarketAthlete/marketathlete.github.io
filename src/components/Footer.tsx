@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/data/site";
 import Mark from "./Mark";
 
@@ -16,6 +17,8 @@ export default function Footer() {
           <p>{site.footer.remembers}</p>
           <p>
             <a href={site.footer.changelog.href}>{site.footer.changelog.label}</a>
+            {". "}
+            <Link href={site.footer.earlier.href}>{site.footer.earlier.label}</Link>
             {". "}
             <a href={site.footer.source.href} rel="noopener noreferrer">
               {site.footer.source.label}

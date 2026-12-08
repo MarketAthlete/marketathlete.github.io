@@ -91,6 +91,35 @@ If you change it, keep these true:
 - `src/fires/iron.ts` holds a first writing of the kettlebells and the stove, in the same way, for the training
   floor and the table. They are on no page yet, and nobody has looked at them: look before you use them.
 
+## The house as it was, and the preview
+
+Nothing made for this house is thrown away. Every earlier version of it can still be opened, as it was on its day,
+and the next version can be looked at before it goes live. Both are served from a folder at the house's own address.
+
+- **An earlier version** is called a stop. It is built once, from one commit, for the folder `/earlier/<name>/`, and
+  its built pages are kept on a branch of their own, `stop/<name>`. The deploy copies that branch into the site. It
+  never builds a stop again. Each page of a stop carries one thin strip: "An earlier version, kept as it was on
+  <day>. Back to today".
+- **The list** is `src/data/earlier.ts`, oldest first, and the pantry shows it as a shelf ("The house as it was").
+  The foot of every page leads there.
+- **To keep a new one:** when a change a visitor would notice is about to go live, keep the version it replaces.
+  `sh scripts/build-stop.sh <name> <commit> "<day>"` (the commit is `main` as it stands). Then, in
+  `src/data/earlier.ts`, take `now: true` off that version and add the new one with `now: true`. The owner pushes
+  the branch (`git push origin stop/<name>`) before the change is merged.
+- **Choose the moment with care.** A stop shows that day's words again. Never keep a version that says something the
+  house later took back or corrected: keep the version after the correction, or leave that moment out.
+- **To put one away:** change its `open` to `false` in `src/data/earlier.ts`. That is the whole change. Its jar stays
+  on the shelf with no link, its pages are no longer served, and its branch stays where it is. Nothing is deleted.
+- **A stop is never built over.** A change to an earlier version is a new stop with a new name.
+- **The preview.** If a branch named `preview` holds something `main` does not, the deploy also builds it and serves
+  it at `/preview/`, with the strip "A preview: not live yet. Back to today", and the shelf shows it last, as
+  "Coming". Merging `preview` into `main` is the publish. A preview that does not build never holds the live site
+  back. Only the owner creates or pushes that branch.
+- Search engines are asked not to list `/earlier/` or `/preview/` (`src/app/robots.ts`), and the sitemap leaves both
+  out.
+- To see the whole site on your own computer, earlier versions included: `npm run build`, then
+  `sh scripts/bring-earlier.sh`, then the two checks.
+
 ## Never ask for a secret
 
 - Never ask anyone for a password, a sign-in code, a recovery code, a private key or a seed phrase. Not to help, not
@@ -105,11 +134,12 @@ If you change it, keep these true:
 npm ci
 npm run lint
 npm run build
+sh scripts/bring-earlier.sh
 python3 -I scripts/check-links.py
 python3 -I scripts/check-contrast.py
 ```
 
-All five must pass. Say what you ran and what it printed. If something fails, say so: do not hide it and do not
+All six must pass. Say what you ran and what it printed. If something fails, say so: do not hide it and do not
 switch a check off to make it pass. Stop a preview server when you are done with it.
 
 ## How a change is offered

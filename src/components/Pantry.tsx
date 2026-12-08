@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AsItWas from "@/components/AsItWas";
 import Line from "@/components/Line";
 import { MapLink } from "@/components/RoomHead";
 import { pantry } from "@/data/pantry";
@@ -7,7 +8,8 @@ import { site } from "@/data/site";
 
 /*
  * The pantry. A wrong address lands here, and so does anyone who presses
- * "Lost?" on the plan. Every room is a jar on the shelf, one step away.
+ * "Lost?" on the plan. Every room is a jar on the shelf, one step away. A second shelf holds the house as it
+ * was: every earlier version, each still as it was on its day.
  */
 export default function Pantry() {
   return (
@@ -49,6 +51,8 @@ export default function Pantry() {
             )}
         </div>
       </section>
+
+      <AsItWas />
 
       <section className="band frame">
         <h2>{pantry.takeTitle}</h2>

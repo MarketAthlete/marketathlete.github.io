@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { room, type RoomId } from "@/data/rooms";
 import { site } from "@/data/site";
+import { at } from "@/util/base";
 import Plan from "./Plan";
 
 /*
@@ -27,8 +28,7 @@ export function MapLink({ id, name }: { id: RoomId; name: string }) {
   const where = `${site.ui.youAreHere}: ${name.replace(/^The /, "the ")}`;
   return (
     /* A plain link on purpose: with JavaScript, pressing it opens the plan over this page and goes nowhere. */
-    // eslint-disable-next-line @next/next/no-html-link-for-pages
-    <a className="room-map" href="/#house" data-plan="" aria-label={`${site.ui.openPlan}. ${where}`}>
+    <a className="room-map" href={at("/#house")} data-plan="" aria-label={`${site.ui.openPlan}. ${where}`}>
       <Plan here={id} size="mini" uid={`mini-${id}`} still />
       <span className="room-map-note" aria-hidden="true">
         <span className="here-dot" /> {where}

@@ -1,4 +1,5 @@
 import type { Upload } from "@/data/uploads";
+import { at } from "@/util/base";
 import { longDate, length } from "@/util/dates";
 
 const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
@@ -8,7 +9,7 @@ export function UploadCard({ u }: { u: Upload }) {
   return (
     <a className={`upload upload-${u.kind}`} href={watch(u.id)} rel="noopener noreferrer">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/assets/thumbs/${u.id}.jpg`} width={320} height={180} alt="" loading="lazy" decoding="async" />
+      <img src={at(`/assets/thumbs/${u.id}.jpg`)} width={320} height={180} alt="" loading="lazy" decoding="async" />
       <span className="upload-title">{u.title}</span>
       <span className="upload-meta">
         {longDate(u.date)}
