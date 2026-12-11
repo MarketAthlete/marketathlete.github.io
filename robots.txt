@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /earlier/
+Disallow: /preview/
+
+Sitemap: https://marketathlete.github.io/sitemap.xml

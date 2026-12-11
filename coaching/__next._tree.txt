@@ -1,0 +1,7 @@
+:HL["/earlier/a-desk-you-could-touch/_next/static/chunks/0n3gz49-dl815.css","style"]
+:HL["/earlier/a-desk-you-could-touch/_next/static/media/46d0df14f6745574-s.p.36zx4i55rnqp7.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/earlier/a-desk-you-could-touch/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/earlier/a-desk-you-could-touch/assets/erkan/mark.svg","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"coaching","h":64,"c":"$Q2"}]]
+0:{"b":"8VYPfDOREdLDdeDa6dCko","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

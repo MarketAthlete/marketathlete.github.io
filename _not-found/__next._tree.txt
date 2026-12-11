@@ -1,0 +1,5 @@
+:HL["/earlier/a-desk-you-could-touch/_next/static/chunks/0n3gz49-dl815.css","style"]
+:HL["/earlier/a-desk-you-could-touch/assets/erkan/mark.svg","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
+0:{"b":"8VYPfDOREdLDdeDa6dCko","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
