@@ -51,6 +51,8 @@ export default function TheTable() {
       </section>
 
       <section className="band frame">
+        {/* One sentence, shown only while src/data/table.ts holds it. */}
+        {table.family.text ? <p className="family-line">{table.family.text}</p> : null}
         <Kept>{table.kept}</Kept>
       </section>
     </>
