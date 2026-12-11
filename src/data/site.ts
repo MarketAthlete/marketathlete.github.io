@@ -8,6 +8,8 @@
  *   rooms.ts     the rooms: their names, their addresses, and which are kept
  *   home.ts, training.ts, desk.ts, film.ts, coaching.ts, table.ts, story.ts,
  *   contact.ts, support.ts, pantry.ts    one file for each room
+ *   shoutouts.ts the people Erkan works beside, each by that person's own page
+ *   remembers.ts everything the house keeps on a visitor's device, and the cookie's words
  *   uploads.ts   the list of uploads on YouTube (written by a script)
  *
  * The rule of this house: Erkan by name, never a pronoun, and only what Erkan
@@ -98,8 +100,9 @@ export const site = {
   risk: "Trading futures carries a real risk of loss. Nothing in this house is financial advice, and a past result promises nothing about the next one.",
 
   footer: {
+    /* What the device is asked to keep. The whole list, and the button that clears it: src/data/remembers.ts. */
     remembers:
-      "The house asks this device to remember two choices, the scheme and the heat, and nothing else. No cookies, no trackers, no forms.",
+      "The house asks this device to remember two choices, the scheme and the heat, and nothing else. Ask it not to, and it keeps only that answer. No cookies are set, and there are no trackers and no forms: the cookie in the corner is a drawing, and it shows everything that is kept.",
     source: { label: "How this house is built", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
     changelog: { label: "What changed, and when", href: "https://marketathlete.github.io/changelog-astro-public/" },
     /* The shelf in the pantry that holds every earlier version of the house (src/data/earlier.ts). */
@@ -132,6 +135,7 @@ export const site = {
     ],
     enter: "Come in",
     small: "The house asks this device to remember these two choices, and nothing else.",
+    smallForgets: "The house has been asked not to remember, so these two choices last for this visit.",
   },
 
   /* The sill: a thin strip that stays at the foot of the screen, for what should never be far away. */

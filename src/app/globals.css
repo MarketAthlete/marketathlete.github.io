@@ -2543,9 +2543,130 @@ a.jar:hover::before {
   margin-left: auto;
 }
 
+/* ---------- the cookie in the corner, and its card: what this house remembers ---------- */
+
+/* A chocolate-chip cookie with a bite missing, drawn in chalk. It is a drawing: the house sets no cookies. */
+.cookie {
+  display: block;
+  width: 1.375rem;
+  height: 1.375rem;
+  overflow: visible;
+}
+
+.cookie-edge {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.cookie-chips {
+  fill: currentColor;
+}
+
+/* In the sill the cookie stands first, at the bottom left of the screen, with room round it for a finger. */
+.sill-inner > .sill-cookie {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-right: -0.35rem;
+  padding: 0;
+  border-radius: 3px;
+}
+
+.cookie-card {
+  width: min(40rem, calc(100vw - 1.5rem));
+  /* The card's button lives in the sill, so the card sets its own type again. */
+  white-space: normal;
+  font-stretch: 100%;
+  font-weight: 400;
+  font-size: 1.0625rem;
+}
+
+.cookie-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.cookie-big {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--ink-soft);
+}
+
+.cookie-list {
+  display: grid;
+  margin-block: 0.4rem 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+.cookie-list li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem 0 0.65rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* A name in the browser's storage is a fact, so it is set the way facts are: narrow. Never a monospace face. */
+.cookie-key {
+  font-stretch: 78%;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.cookie-what {
+  color: var(--ink-soft);
+}
+
+.cookie-what i {
+  font-style: normal;
+  color: var(--ink);
+}
+
+.cookie-now {
+  font-family: var(--hand);
+  font-size: 0.9375rem;
+  color: var(--ink-note);
+}
+
+.cookie-sent {
+  max-width: 36rem;
+  margin-block: 1.4rem 0.4rem;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 3px;
+  color: var(--ink-soft);
+}
+
+.cookie-actions {
+  margin-top: 1.1rem;
+}
+
+.cookie-state {
+  max-width: 36rem;
+  margin-top: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.cookie-state:empty {
+  display: none;
+}
+
 @media (max-width: 30rem) {
   .sill-wide {
     display: none;
+  }
+
+  /* On a phone the sill is full: its doors stand a little closer, so the cookie fits beside them. */
+  .sill-inner {
+    gap: 0.75rem;
   }
 }
 

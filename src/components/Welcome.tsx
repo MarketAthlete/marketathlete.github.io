@@ -13,6 +13,9 @@ import Mark from "./Mark";
  * they stand, and the small script in the layout reads those two words on the
  * next page: if either is there, this visitor has been in before. It opens
  * again from its button, or with ?welcome=again on any address.
+ *
+ * If the house has been asked not to remember, closing it keeps nothing: the
+ * two choices show for this visit, and the board's small line says so.
  */
 
 interface Words {
@@ -26,6 +29,8 @@ interface Words {
   doors: { name: string; line: string; href: string }[];
   enter: string;
   small: string;
+  /** The small line when the house has been asked not to remember. */
+  smallForgets: string;
 }
 
 type Names = Record<string, { name: string; note: string }>;
@@ -56,6 +61,7 @@ export default function Welcome({
   const id = useId();
   const scheme = useSyncExternalStore(subscribe, () => root().dataset.scheme ?? "asia", () => "asia");
   const heat = useSyncExternalStore(subscribe, () => root().dataset.heat ?? "medium", () => "medium");
+  const forgets = useSyncExternalStore(subscribe, () => root().dataset.remember === "no", () => false);
 
   useEffect(() => {
     if (!("arrived" in root().dataset) && !ref.current?.open) ref.current?.showModal();
@@ -148,7 +154,7 @@ export default function Welcome({
             <button type="button" className="button" onClick={close}>
               {words.enter}
             </button>
-            <span className="note">{words.small}</span>
+            <span className="note">{forgets ? words.smallForgets : words.small}</span>
           </p>
         </div>
       </dialog>
