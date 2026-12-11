@@ -234,7 +234,7 @@ h3 {
  * --glow is how far the light spreads; each place the mark stands sets it to suit its size.
  */
 .mark {
-  --glow: 3px;
+  --glow: 2.5px;
   position: relative;
   display: block;
   flex: none;
@@ -250,29 +250,36 @@ h3 {
   background: #000;
 }
 
-/* The clear file is framed closer than the black square: 730.55 of its 900 units, from 71.99 across and 110.89 down. */
-.mark .mark-glow {
+/*
+ * The clear file is framed closer than the black square: 730.55 of its 900 units, from 71.99 across and 110.89
+ * down. Laid at those numbers it sits exactly over the mark on black. By night two copies of it lie there: a soft
+ * one (the glow) and, over it, a sharp one, so the sign is lit and its edges stay crisp at every size.
+ */
+.mark .mark-glow,
+.mark .mark-day {
   position: absolute;
-  left: 8%;
-  top: 12.32%;
-  width: 81.17%;
-  height: 81.17%;
-  filter: blur(var(--glow)) brightness(1.25) saturate(1.35);
-  opacity: 0.9;
+  left: 7.999%;
+  top: 12.321%;
+  width: 81.172%;
+  height: 81.172%;
   pointer-events: none;
 }
 
-.mark .mark-day {
-  display: none;
+.mark .mark-glow {
+  filter: blur(var(--glow)) brightness(1.25) saturate(1.35);
+  opacity: 0.9;
 }
 
+/* By morning the clear mark stands alone, on the steel. */
 :root[data-scheme="newyork"] .mark .mark-night,
 :root[data-scheme="newyork"] .mark .mark-glow {
   display: none;
 }
 
 :root[data-scheme="newyork"] .mark .mark-day {
-  display: block;
+  position: static;
+  width: 100%;
+  height: 100%;
 }
 
 /* On paper nothing glows. */
@@ -533,7 +540,8 @@ a.plan-room:focus-visible .plan-light {
   fill: var(--ink);
 }
 
-.plan-name.is-small {
+.plan-name.is-small,
+.plan-here .is-small {
   font-size: 21px;
 }
 
@@ -2015,6 +2023,15 @@ details.more > summary {
   background: #000;
 }
 
+.pictures .mark .mark-glow,
+.pictures .mark .mark-day {
+  height: 81.172%;
+}
+
+:root[data-scheme="newyork"] .pictures .mark .mark-day {
+  height: 100%;
+}
+
 .pictures figcaption {
   margin-top: 0.4rem;
 }
@@ -2606,8 +2623,8 @@ a.jar:hover::before {
 
 .cookie-list li {
   display: grid;
-  gap: 0.1rem;
-  padding: 0.6rem 0 0.65rem;
+  gap: 0.05rem;
+  padding: 0.5rem 0 0.55rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -2657,6 +2674,21 @@ a.jar:hover::before {
 
 .cookie-state:empty {
   display: none;
+}
+
+@media (max-width: 34rem) {
+  .cookie-card .window-inner {
+    padding: 1.1rem 1.1rem 1.4rem;
+  }
+
+  .cookie-card .window-head h2 {
+    font-size: 1.375rem;
+  }
+
+  .cookie-big {
+    width: 1.875rem;
+    height: 1.875rem;
+  }
 }
 
 @media (max-width: 30rem) {

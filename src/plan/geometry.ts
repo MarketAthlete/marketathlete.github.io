@@ -69,14 +69,15 @@ export const doors: Door[] = [
 ];
 
 /** Where a room's name is written, and where "You are here" sits in it. */
-export const labels: Record<PlanRoom, { x: number; y: number; here: [number, number] }> = {
+export const labels: Record<PlanRoom, { x: number; y: number; here: [number, number]; left?: boolean }> = {
   training: { x: 62, y: 82, here: [300, 150] },
   desk: { x: 462, y: 82, here: [690, 240] },
   film: { x: 822, y: 82, here: [980, 290] },
   coaching: { x: 62, y: 372, here: [270, 400] },
   table: { x: 492, y: 640, here: [550, 610] },
   pantry: { x: 800, y: 458, here: [892, 426] },
-  shoutouts: { x: 778, y: 528, here: [836, 652] },
+  /* The hall is narrow: "You are here" is written to the left, through the open archway. */
+  shoutouts: { x: 778, y: 528, here: [836, 598], left: true },
   story: { x: 942, y: 372, here: [1010, 470] },
   spare: { x: 942, y: 562, here: [1040, 640] },
 };
@@ -88,7 +89,7 @@ export const labels: Record<PlanRoom, { x: number; y: number; here: [number, num
  * The numbers are on the plan as drawn (before the turn).
  */
 const corner = (id: PlanRoom): [number, number] => [boxes[id].x + 42, boxes[id].y + boxes[id].h - 22];
-export const turned: Record<PlanRoom, { name: [number, number]; note?: [number, number]; small?: boolean }> = {
+export const turned: Record<PlanRoom, { name: [number, number]; note?: [number, number]; small?: boolean; here?: [number, number] }> = {
   training: { name: corner("training") },
   desk: { name: corner("desk") },
   film: { name: corner("film") },
@@ -97,7 +98,8 @@ export const turned: Record<PlanRoom, { name: [number, number]; note?: [number, 
   table: { name: corner("table") },
   /* "Lost?" goes under the name here, where the shelves leave room. */
   pantry: { name: [802, 448], note: [828, 448] },
-  shoutouts: { name: corner("shoutouts") },
+  /* Turned, "You are here" starts by the hall's own wall, so it ends before the frames. */
+  shoutouts: { name: corner("shoutouts"), here: [836, 676] },
   /* Turned, these two stand side by side and are narrow: their names are written smaller. */
   story: { name: corner("story"), small: true },
   spare: { name: corner("spare"), small: true },

@@ -125,14 +125,14 @@ function DoorLeaf({ d }: { d: Door }) {
   );
 }
 
-function Here({ at, label, left = false, turn }: { at: [number, number]; label: boolean; left?: boolean; turn: boolean }) {
+function Here({ at, label, left = false, small = false, turn }: { at: [number, number]; label: boolean; left?: boolean; small?: boolean; turn: boolean }) {
   return (
     <g className="plan-here" transform={`translate(${at[0]} ${at[1]})`}>
       <circle className="plan-here-ring" r={label ? 15 : 40} />
       <circle className="plan-here-dot" r={label ? 6.5 : 18} />
       {label ? (
         <g transform={turn ? "rotate(-90)" : undefined}>
-          <text className="plan-hand" x={left && !turn ? -24 : 24} y="9" textAnchor={left && !turn ? "end" : "start"}>
+          <text className={`plan-hand${small ? " is-small" : ""}`} x={left && !turn ? -24 : 24} y={small ? 7 : 9} textAnchor={left && !turn ? "end" : "start"}>
             {site.ui.youAreHere}
           </text>
         </g>
@@ -252,7 +252,10 @@ export default function Plan({
                   {site.ui.lost}
                 </text>
               ) : null}
-              {here === id ? <Here at={lab.here} label={full} turn={turn} /> : null}
+              {here === id ? (
+                /* A room with a place of its own for "You are here" when turned is a narrow one: the words are written smaller there. */
+                <Here at={turn && side.here ? side.here : lab.here} label={full} left={lab.left} small={turn && !!side.here} turn={turn} />
+              ) : null}
               <rect className="plan-hit" x={b.x} y={b.y} width={b.w} height={b.h} />
             </RoomShape>
           );

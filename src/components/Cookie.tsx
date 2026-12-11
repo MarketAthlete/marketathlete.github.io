@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { prefix, remembers, type Kept } from "@/data/remembers";
 import { setChoice } from "./Controls";
 
@@ -57,15 +57,15 @@ function clear() {
 export function CookieDrawing({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
-      <path className="cookie-edge" d="M14.81 3.95 A9 9 0 1 0 20.55 9.69 A2.9 2.9 0 0 1 15.95 8.55 A2.9 2.9 0 0 1 14.81 3.95 Z" />
+      <path className="cookie-edge" d="M13.5 3.63 A9 9 0 1 0 20.87 11 A3.2 3.2 0 0 1 15.5 9 A3.2 3.2 0 0 1 13.5 3.63 Z" />
       <g className="cookie-chips">
-        <circle cx="8.6" cy="9.4" r="1.15" />
-        <circle cx="12.6" cy="13.1" r="1.25" />
-        <circle cx="7.9" cy="15.4" r="1" />
-        <circle cx="13.6" cy="17.9" r="1.1" />
-        <circle cx="17" cy="13.6" r="0.95" />
-        <circle cx="19.4" cy="4.6" r="0.55" />
-        <circle cx="21.6" cy="7" r="0.45" />
+        <circle cx="8.4" cy="9.6" r="1.15" />
+        <circle cx="12.2" cy="13.4" r="1.25" />
+        <circle cx="7.7" cy="15.6" r="1" />
+        <circle cx="13.4" cy="18.1" r="1.1" />
+        <circle cx="16.9" cy="14.4" r="0.95" />
+        <circle cx="19.2" cy="4.4" r="0.6" />
+        <circle cx="21.7" cy="7.2" r="0.5" />
       </g>
     </svg>
   );
@@ -76,6 +76,12 @@ export default function Cookie({ close }: { close: string }) {
   const id = useId();
   const [now, setNow] = useState<Now | null>(null);
   const [said, setSaid] = useState("");
+  const state = useRef<HTMLParagraphElement>(null);
+
+  /* What the button did is said under it: bring that line into view, at once and without any movement to watch. */
+  useEffect(() => {
+    if (said) state.current?.scrollIntoView({ block: "nearest" });
+  }, [said]);
 
   function open() {
     setNow(read());
@@ -173,7 +179,7 @@ export default function Cookie({ close }: { close: string }) {
               </button>
             </p>
           ) : null}
-          <p className="cookie-state" role="status">
+          <p className="cookie-state" role="status" ref={state}>
             {said || (mode === "asked" ? remembers.standing : "")}
           </p>
         </div>
