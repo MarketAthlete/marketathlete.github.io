@@ -5,7 +5,7 @@ visitor's browser asks this site for its files and no other. All rights in them 
 licence this repository may one day carry, and Erkan can have any of them taken down by saying so.
 
 All were fetched on **2 December 2026**, except Erkan's mark, which was restored sharp from the channel picture on
-**3 December 2026** (below).
+**3 December 2026**, and its clear form, made from that drawing on **8 December 2026** (both below).
 
 ## Erkan's banner and photograph
 
@@ -21,11 +21,13 @@ the specks a compressed picture carries. On 3 December 2026 an AI helper (Alfred
 [Opus-5.5]), at the request of the friend who looks after this house, restored it as a sharp drawing. Nothing was
 added, moved or recoloured: every shape and colour was measured from the channel picture, and the frame is the
 picture's own black square. The same files are on the shelf in Erkan's `brand-assets` repository, with how they were
-made. The day Erkan has an original file, it replaces these. The mark and all rights in it are Erkan's.
+made. The house shows the mark in both of its forms, and changes neither: on its black square by night, clear by
+morning. The day Erkan has an original file, it replaces these. The mark and all rights in it are Erkan's.
 
 | File | Made from | What it is | Where the house shows it |
 | --- | --- | --- | --- |
-| `public/assets/erkan/mark.svg` | the avatar of <https://www.youtube.com/@marketathlete>, restored as a drawing | the Market Athlete mark: a cyan ring holding rising bars, two red and one cyan, with a tick that is also an arrow, on black | beside the name in the bar; on the board by the door; at the foot; in the story; the tab icon |
+| `public/assets/erkan/mark.svg` | the avatar of <https://www.youtube.com/@marketathlete>, restored as a drawing | the Market Athlete mark: a cyan ring holding rising bars, two red and one cyan, with a tick that is also an arrow, on black | in the Asia scheme (night), lit like a neon sign: beside the name in the bar; on the board by the door; at the foot; in the story. Also the tab icon, in both schemes |
+| `public/assets/erkan/mark-clear.svg` | `logo/clear/market-athlete-mark-clear.svg` in Erkan's `brand-assets` repository (its branch `alfred/a-clear-mark`, commit `377fc7c`), copied as it is on 11 December 2026. That file is the drawing above with one line removed (the black square) and the frame drawn closer round the mark, made on 8 December 2026 | the same mark with a clear ground: no shape and no colour changed | in the New York scheme (morning), standing on the steel: beside the name in the bar; on the board by the door; at the foot; in the story. In the Asia scheme a soft copy of it lies over the mark on black, as the sign's glow |
 | `public/assets/erkan/mark-1024.png` | the drawing above, 1024 × 1024 | the same mark | what a search engine is told is the logo of Market Athlete |
 | `public/favicon.ico` | the drawing above, at 16, 32 and 48 px | the same mark | the tab icon, where a browser does not take a drawing |
 | `public/apple-touch-icon.png` | the drawing above, at 180 px | the same mark | the icon when the house is added to a phone's home screen |

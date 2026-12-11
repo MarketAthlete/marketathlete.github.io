@@ -32,11 +32,15 @@ export const site = {
   mark: "\u2122",
   /*
    * Erkan's mark, the picture: a cyan ring holding rising bars, with a tick that is also an arrow. It is
-   * Erkan's channel picture, restored sharp. It is always shown whole, on its own black square, in Erkan's
-   * own colours, and never moves. The bar, the board by the door and the foot show it beside the name.
+   * Erkan's channel picture, restored sharp, and the house shows both of its forms, whole and in Erkan's own
+   * colours:
+   *   src    on its own black square. In the Asia scheme (night) it is lit like a neon sign on a dark wall.
+   *   clear  the same mark with the square taken away. In the New York scheme (morning) it stands on the steel.
+   * It never moves. The bar, the board by the door, the foot and the story show it.
    */
   markPicture: {
     src: "/assets/erkan/mark.svg",
+    clear: "/assets/erkan/mark-clear.svg",
     png: "/assets/erkan/mark-1024.png",
     alt: "Erkan's mark: a cyan ring holding rising bars, two red and one cyan, with a tick that is also an arrow.",
   },

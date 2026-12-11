@@ -223,15 +223,63 @@ h3 {
 }
 
 /*
- * Erkan's mark: Erkan's own colours on its own black square, the same in both schemes and at every heat. The
- * black is the mark's: on iron it melts into the page, on steel it stands as a black tile, and it is never
- * taken away (without it, the pale band of the ring is lost on a light ground). Square corners, never a circle
- * (a circle cuts off the tail of the tick), never smaller than 24px, never recoloured, never moved.
+ * Erkan's mark, in both of its forms, each whole and in Erkan's own colours (see Mark.tsx).
+ *
+ * Asia (night): the mark on its own black square, lit like a neon sign on a dark wall. Over the sharp picture
+ * lies a soft copy of the same shapes (the clear file, laid exactly over the mark and blurred), so the ring
+ * glows cyan and the bars glow red, each in its own colour. Nothing is recoloured and nothing moves.
+ * New York (morning): the clear mark, with no square behind it, standing on the steel.
+ *
+ * Square corners, never a circle (a circle cuts off the tail of the tick), never smaller than 24px.
+ * --glow is how far the light spreads; each place the mark stands sets it to suit its size.
  */
-.mark-picture {
+.mark {
+  --glow: 3px;
+  position: relative;
   display: block;
   flex: none;
+}
+
+.mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mark-night {
   background: #000;
+}
+
+/* The clear file is framed closer than the black square: 730.55 of its 900 units, from 71.99 across and 110.89 down. */
+.mark .mark-glow {
+  position: absolute;
+  left: 8%;
+  top: 12.32%;
+  width: 81.17%;
+  height: 81.17%;
+  filter: blur(var(--glow)) brightness(1.25) saturate(1.35);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.mark .mark-day {
+  display: none;
+}
+
+:root[data-scheme="newyork"] .mark .mark-night,
+:root[data-scheme="newyork"] .mark .mark-glow {
+  display: none;
+}
+
+:root[data-scheme="newyork"] .mark .mark-day {
+  display: block;
+}
+
+/* On paper nothing glows. */
+@media print {
+  .mark .mark-glow {
+    display: none;
+  }
 }
 
 .bar-mark {
@@ -1851,6 +1899,28 @@ details.more > summary {
   background: #000;
 }
 
+/* The mark in the story, large: by night the sign is lit, by morning it stands clear in its frame. */
+.pictures .mark {
+  --glow: 9px;
+  aspect-ratio: 1;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+:root[data-scheme="newyork"] .pictures .mark {
+  padding: 9%;
+}
+
+.pictures .mark img {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.pictures .mark .mark-night {
+  background: #000;
+}
+
 .pictures figcaption {
   margin-top: 0.4rem;
 }
@@ -2285,6 +2355,7 @@ a.jar:hover::before {
 }
 
 .foot-mark {
+  --glow: 3.5px;
   width: 2.5rem;
   height: 2.5rem;
   margin-top: 0.5rem;
@@ -2413,6 +2484,7 @@ a.jar:hover::before {
 }
 
 .welcome-mark {
+  --glow: 4.5px;
   width: clamp(2.25rem, 7vw, 3.5rem);
   height: clamp(2.25rem, 7vw, 3.5rem);
 }

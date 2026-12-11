@@ -1,4 +1,5 @@
 import Kept from "@/components/Kept";
+import Mark from "@/components/Mark";
 import RoomHead from "@/components/RoomHead";
 import { site } from "@/data/site";
 import { story } from "@/data/story";
@@ -19,18 +20,25 @@ export default function TheStory() {
 
       <section className="band frame">
         <div className="pictures">
-          {[story.portrait, story.mark].map((p) => (
-            <figure key={p.src}>
-              {/* A plain picture: a static site has no image server, and the file is this house's own. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={at(p.src)} alt={p.alt} width={400} height={400} loading="lazy" decoding="async" />
-              <figcaption className="note">
-                <a href={p.href} rel="noopener noreferrer" className="link">
-                  {p.credit}
-                </a>
-              </figcaption>
-            </figure>
-          ))}
+          <figure>
+            {/* A plain picture: a static site has no image server, and the file is this house's own. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={at(story.portrait.src)} alt={story.portrait.alt} width={400} height={400} loading="lazy" decoding="async" />
+            <figcaption className="note">
+              <a href={story.portrait.href} rel="noopener noreferrer" className="link">
+                {story.portrait.credit}
+              </a>
+            </figcaption>
+          </figure>
+          <figure>
+            <Mark size={400} alt={site.markPicture.alt} />
+            <figcaption className="note">
+              <a href={story.mark.href} rel="noopener noreferrer" className="link">
+                {story.mark.credit}
+              </a>{" "}
+              {story.mark.both}
+            </figcaption>
+          </figure>
         </div>
       </section>
 

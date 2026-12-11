@@ -47,13 +47,10 @@ export default function Welcome({
   words,
   schemes,
   heats,
-  mark,
 }: {
   words: Words;
   schemes: Names;
   heats: Names;
-  /** The file of Erkan's mark, shown beside the title: the house's sign by the door. */
-  mark: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
@@ -83,7 +80,7 @@ export default function Welcome({
         <div className="window-inner welcome-inner">
           {/* The board opens at its top: the title takes the first focus, so nothing scrolls away on a phone. */}
           <div className="welcome-head">
-            <Mark src={mark} size={56} className="welcome-mark" />
+            <Mark size={56} className="welcome-mark" />
             <h2 id={id} className="welcome-title" tabIndex={-1} autoFocus>
               {words.title}
             </h2>

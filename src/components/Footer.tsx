@@ -10,7 +10,7 @@ export default function Footer() {
   return (
     <footer className="foot">
       <div className="frame foot-inner">
-        <Mark src={site.markPicture.src} size={40} className="foot-mark" />
+        <Mark size={40} className="foot-mark" />
         <div className="foot-words">
           <p className="foot-gift">{site.gift}</p>
           <p>{site.risk}</p>

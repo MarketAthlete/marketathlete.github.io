@@ -12,7 +12,7 @@ export default function Bar() {
     <div className="bar">
       <div className="frame bar-inner">
         <Link href="/" className="bar-name">
-          <Mark src={site.markPicture.src} size={32} className="bar-mark" />
+          <Mark size={32} className="bar-mark" />
           {site.name}
         </Link>
         <PlanWindow />
