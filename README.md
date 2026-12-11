@@ -33,7 +33,9 @@ Every word and every setting lives in one folder, [`src/data`](./src/data). Noth
 | The name, the gift line, the risk line, the colours, the switches, the welcome on a first visit, the strip at the foot of the screen, the small words on buttons | [`site.ts`](./src/data/site.ts) |
 | Erkan's own lines, each with where it was said and when | [`said.ts`](./src/data/said.ts) |
 | The rooms: their names, their addresses, and which are kept | [`rooms.ts`](./src/data/rooms.ts) |
-| What each room says | [`home.ts`](./src/data/home.ts), [`desk.ts`](./src/data/desk.ts), [`training.ts`](./src/data/training.ts), [`film.ts`](./src/data/film.ts), [`coaching.ts`](./src/data/coaching.ts), [`table.ts`](./src/data/table.ts), [`story.ts`](./src/data/story.ts), [`contact.ts`](./src/data/contact.ts), [`pantry.ts`](./src/data/pantry.ts) |
+| What each room says | [`home.ts`](./src/data/home.ts), [`desk.ts`](./src/data/desk.ts), [`training.ts`](./src/data/training.ts), [`film.ts`](./src/data/film.ts), [`coaching.ts`](./src/data/coaching.ts), [`table.ts`](./src/data/table.ts), [`shoutouts.ts`](./src/data/shoutouts.ts), [`story.ts`](./src/data/story.ts), [`contact.ts`](./src/data/contact.ts), [`pantry.ts`](./src/data/pantry.ts) |
+| The people in Shout-outs: another entry is another frame on the wall | [`shoutouts.ts`](./src/data/shoutouts.ts) |
+| Everything the house keeps on a visitor's device, and the words on the cookie's card | [`remembers.ts`](./src/data/remembers.ts) |
 | The Support window | [`support.ts`](./src/data/support.ts) |
 | The list of uploads on YouTube (written by a script from the channel's own pages; not edited by hand) | [`uploads.ts`](./src/data/uploads.ts) |
 
@@ -118,14 +120,15 @@ node scripts/serve-out.mjs              # to look at it on this computer only; s
 | Path | What it holds |
 | --- | --- |
 | [`src/data/`](./src/data) | Every word and setting |
-| [`src/app/`](./src/app) | The rooms: `/`, `/desk/`, `/training/`, `/film/`, `/coaching/`, `/table/`, `/story/`, `/contact/`, `/pantry/`, and the page for a wrong address, which is the pantry |
+| [`src/app/`](./src/app) | The rooms: `/`, `/desk/`, `/training/`, `/film/`, `/coaching/`, `/table/`, `/shout-outs/`, `/story/`, `/contact/`, `/pantry/`, and the page for a wrong address, which is the pantry |
 | [`src/plan/geometry.ts`](./src/plan/geometry.ts) | The plan of the house, as numbers: walls, doors, where each name is written, and the way the walk goes through the house |
 | [`src/walk/`](./src/walk) | The house in 3D: the plan stood up (`model.ts`) and drawn (`scene.ts`) |
 | [`src/fires/`](./src/fires) | A room's real thing, built in code at full size and lit: the workshop (`kit.ts`), the desk (`desk.ts`), what is drawn on it (`drawings.ts`) and the stage it stands on (`stage.ts`). With `src/walk/`, the only places three.js is used |
-| [`src/components/`](./src/components) | The plan, the walk, the plan's window (it opens from "Rooms" and from the small plan in every room), the bar, the welcome board, the sill (the strip at the foot of the screen), the session clock, the drill, the Support window |
+| [`src/components/`](./src/components) | The plan, the walk, the plan's window (it opens from "Rooms" and from the small plan in every room), the bar, the welcome board, the sill (the strip at the foot of the screen), the cookie and its card, the card on the way out of Shout-outs, Erkan's mark in both of its forms, the session clock, the drill, the Support window |
 | [`src/app/globals.css`](./src/app/globals.css) | The look: two schemes (Asia, New York) and the heat (Low, Medium, High) |
 | [`public/assets/`](./public/assets) | Erkan's own pictures and thumbnails, copied here |
 | [`retired/`](./retired) | The small site this began as, kept and not built |
+| [`docs/THE-COOKIE.md`](./docs/THE-COOKIE.md) | The cookie, written down so another site can copy it: the words, the list, the two rules |
 | [`AGENTS.md`](./AGENTS.md) | How any AI helper behaves here |
 
 ## <img src="assets/icons/git-pull-request.svg" width="24" height="24" alt=""> Suggest a change
