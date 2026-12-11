@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode, SVGProps } from "react";
 import Link from "next/link";
 import { room as roomOf, type RoomId } from "@/data/rooms";
 import { site } from "@/data/site";
-import { VIEW, boxes, doors, frontStep, labels, letterbox, turned, walls, type Door, type PlanRoom } from "@/plan/geometry";
+import { VIEW, boxes, doors, frameKept, frames, frontStep, labels, letterbox, turned, walls, type Door, type PlanRoom } from "@/plan/geometry";
 
 /*
  * The plan of the house. One drawing serves every place it appears: the first
@@ -19,7 +19,7 @@ import { VIEW, boxes, doors, frontStep, labels, letterbox, turned, walls, type D
  * place where the whole plan is one button.
  */
 
-const ORDER: PlanRoom[] = ["training", "desk", "film", "coaching", "table", "pantry", "story", "spare"];
+const ORDER: PlanRoom[] = ["training", "desk", "film", "coaching", "table", "pantry", "shoutouts", "story", "spare"];
 
 /* What is drawn in each room. Plain shapes: a plan shows things from above. */
 const furniture: Record<PlanRoom, ReactNode> = {
@@ -84,6 +84,15 @@ const furniture: Record<PlanRoom, ReactNode> = {
       {[832, 852, 884].map((x) => (
         <rect key={x} x={x} y="388" width="13" height="12" />
       ))}
+    </>
+  ),
+  /* The hall: frames on the wall, seen from above, and one more drawn dashed, for whoever comes next. */
+  shoutouts: (
+    <>
+      {frames.map(([x, y, w, d]) => (
+        <rect key={x} x={x} y={y} width={w} height={d} />
+      ))}
+      <rect className="plan-more" x={frameKept[0]} y={frameKept[1]} width={frameKept[2]} height={frameKept[3]} />
     </>
   ),
   story: (
@@ -229,7 +238,7 @@ export default function Plan({
               ) : null}
               {door ? <DoorLeaf d={door} /> : null}
               {full ? (
-                <text className={`plan-hand plan-name${id === "pantry" || (turn && side.small) ? " is-small" : ""}`} {...place(turn, [lab.x, lab.y], side.name)}>
+                <text className={`plan-hand plan-name${id === "pantry" || (id === "shoutouts" && !turn) || (turn && side.small) ? " is-small" : ""}`} {...place(turn, [lab.x, lab.y], side.name)}>
                   {r.name}
                 </text>
               ) : null}

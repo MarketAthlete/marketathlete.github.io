@@ -56,6 +56,14 @@ export const site = {
   description:
     "The house of Erkan, who publishes as Market Athlete: a futures trader who streams live, a trading coach, and someone who trains. Precision. Patience. Execution.",
 
+  /* The share card: the picture a link to the house, or to any room of it, shows when it is shared. */
+  share: {
+    src: "/assets/share/house.png",
+    width: 1200,
+    height: 630,
+    alt: "The plan of a house, drawn in chalk on iron.",
+  },
+
   /* The colour family. The flame in this house is mixed from these six values. */
   tone: {
     primary: "#d63c1a",
@@ -147,6 +155,18 @@ export const site = {
     low: { name: "Low", note: "the pilot light alone, and still" },
     medium: { name: "Medium", note: "the house as it arrives" },
     high: { name: "High", note: "embers, and chalk dust under the pointer" },
+  },
+
+  /*
+   * The card on the way out: it opens when a door in Shout-outs (the room, or its small list on the desk) leads
+   * out of the house. "Go" is the link itself; "Stay" closes the card.
+   */
+  leave: {
+    title: "Leaving the house",
+    line: "This door leads out of the house, to",
+    note: "The house sends nothing with you and keeps nothing about where you go.",
+    go: "Go",
+    stay: "Stay",
   },
 
   /* The small words on buttons and for screen readers. */

@@ -457,6 +457,12 @@ h3 {
   stroke-linejoin: round;
 }
 
+/* A frame with nothing in it yet: drawn the way the plan draws anything that is kept. */
+.plan-furniture .plan-more {
+  stroke: var(--ink-note);
+  stroke-dasharray: 3 5;
+}
+
 .plan-light {
   fill: var(--flame);
   opacity: 0;
@@ -1465,6 +1471,94 @@ a.plan-room:focus-visible .plan-light {
 
 .set .line {
   margin-top: 0.4rem;
+}
+
+/* ---------- Shout-outs: the hall, a frame for each person; and the card on the way out ---------- */
+
+.shouts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  max-width: 62rem;
+}
+
+.shout h3 {
+  font-size: 1.375rem;
+}
+
+.shout-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  margin-block: 0.2rem 0.3rem;
+}
+
+/* The same people, small, on the desk: one row each. */
+.shouts-small ul {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 44rem;
+  margin-bottom: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.shouts-small li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.9rem;
+  padding: 0.55rem 0 0.05rem;
+}
+
+.shouts-small li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.shouts-small b {
+  font-stretch: 125%;
+  font-weight: 800;
+}
+
+.shouts-small .what {
+  font-family: var(--hand);
+  color: var(--ink-note);
+  margin-right: auto;
+}
+
+/* The card on the way out. */
+.leave {
+  width: min(30rem, calc(100vw - 2rem));
+}
+
+.leave-title {
+  font-size: 1.75rem;
+  margin-bottom: 0.8rem;
+}
+
+.leave-line {
+  color: var(--ink-soft);
+  margin-bottom: 0.6rem;
+}
+
+.leave-line b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.leave-host {
+  font-stretch: 80%;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.leave-actions .quiet {
+  padding: 0.7rem 0.4rem;
+}
+
+/* The one sentence above the table's kept place. */
+.family-line {
+  max-width: 38rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.1875rem;
+  color: var(--ink-soft);
 }
 
 /* ---------- uploads, the tape, the record ---------- */

@@ -35,7 +35,7 @@ function floorWords(): FloorWord[] {
     }
     if (!(r.id in labels)) continue;
     const l = labels[r.id as PlanRoom];
-    out.push({ text: r.name, x: l.x, y: l.y, size: r.id === "pantry" ? 21 : 28, tone: "ink" });
+    out.push({ text: r.name, x: l.x, y: l.y, size: r.id === "pantry" || r.id === "shoutouts" ? 21 : 28, tone: "ink" });
     if (r.kept) out.push({ text: site.ui.kept, x: l.x, y: l.y + 28, size: 21, tone: "note" });
     if (r.id === "pantry") out.push({ text: site.ui.lost, x: l.x, y: l.y - 22, size: 21, tone: "flame" });
   }

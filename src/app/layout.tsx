@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     title: `${site.name}: the house of ${site.person}`,
     description: site.description,
     url: "/",
-    images: [{ url: at("/assets/share/house.png"), width: 1200, height: 630, alt: "The plan of a house, drawn in chalk on iron." }],
+    images: [{ url: at(site.share.src), width: site.share.width, height: site.share.height, alt: site.share.alt }],
   },
   twitter: { card: "summary_large_image" },
   referrer: "no-referrer",

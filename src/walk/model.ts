@@ -14,6 +14,7 @@ import type { RoomId } from "@/data/rooms";
 import {
   boxes,
   doors,
+  frames,
   frontStep,
   labels,
   letterbox,
@@ -312,6 +313,9 @@ export function raise(kept: Partial<Record<PlanRoom, boolean>>): House {
     block(822, y, 84, 8, 2, h);
     for (const [i, x] of [828, 846, 864, 886].entries()) stool(x + 5, y + 4, 4.5, h + 2 + 8 + (i % 2) * 4, h + 2);
   }
+
+  /* The hall: two frames hung on the wall, one for each person in Shout-outs. */
+  for (const [x, y, w, d] of frames) block(x, y - 4, w, d - 3, 24, 30);
 
   /* The story: a chair and a small table, set aside for Erkan. */
   block(1068, 420, 52, 52, 22);

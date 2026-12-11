@@ -15,6 +15,7 @@ export type RoomId =
   | "coaching"
   | "table"
   | "pantry"
+  | "shoutouts"
   | "story"
   | "spare"
   | "letterbox";
@@ -57,6 +58,13 @@ export const rooms: Room[] = [
     line: "The Liquidity Lab, and who Erkan works beside.",
   },
   { id: "film", name: "The film room", href: "/film/", line: "Every stream, short and video on the channel, by date." },
+  /* The hall off the table. "Shout-outs" is a plain word for the room: it is not a quotation of anyone. */
+  {
+    id: "shoutouts",
+    name: "Shout-outs",
+    href: "/shout-outs/",
+    line: "The people Erkan works beside, each on a page of their own.",
+  },
   {
     id: "story",
     name: "The story",
