@@ -1,12 +1,15 @@
+import Link from "next/link";
 import ChalkChart from "@/components/ChalkChart";
 import DeskDrawing from "@/components/DeskDrawing";
 import Fire from "@/components/Fire";
+import Leave from "@/components/Leave";
 import Line from "@/components/Line";
 import { MapLink } from "@/components/RoomHead";
 import SessionClock from "@/components/SessionClock";
 import { TapeRow } from "@/components/Uploads";
 import { desk } from "@/data/desk";
 import { room } from "@/data/rooms";
+import { shoutouts } from "@/data/shoutouts";
 import { site } from "@/data/site";
 import { uploads } from "@/data/uploads";
 import { longDate } from "@/util/dates";
@@ -109,6 +112,30 @@ export default function Desk() {
         <div className="stack" style={{ marginTop: "2rem" }}>
           <Line s={desk.watch.sevenDays} />
         </div>
+      </section>
+
+      {/* The same two people as in Shout-outs, small. Each link leads out of the house, past the card on the way out. */}
+      <section className="band frame shouts-small" id="shout-outs" aria-labelledby="desk-shouts">
+        <h2 id="desk-shouts">{shoutouts.small.title}</h2>
+        <p className="lead">{shoutouts.small.lead}</p>
+        <Leave words={site.leave}>
+          <ul>
+            {shoutouts.people.map((p) => (
+              <li key={p.id}>
+                <b>{p.name}</b>
+                <span className="what">{p.what}</span>
+                <a href={p.links[0].href} rel="noopener noreferrer" className="link" data-leave={p.links[0].label}>
+                  {p.links[0].label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Leave>
+        <p>
+          <Link href={shoutouts.small.more.href} className="link">
+            {shoutouts.small.more.label}
+          </Link>
+        </p>
       </section>
 
       <section className="band frame">

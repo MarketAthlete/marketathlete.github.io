@@ -13,6 +13,9 @@ import Mark from "./Mark";
  * they stand, and the small script in the layout reads those two words on the
  * next page: if either is there, this visitor has been in before. It opens
  * again from its button, or with ?welcome=again on any address.
+ *
+ * If the house has been asked not to remember, closing it keeps nothing: the
+ * two choices show for this visit, and the board's small line says so.
  */
 
 interface Words {
@@ -26,6 +29,8 @@ interface Words {
   doors: { name: string; line: string; href: string }[];
   enter: string;
   small: string;
+  /** The small line when the house has been asked not to remember. */
+  smallForgets: string;
 }
 
 type Names = Record<string, { name: string; note: string }>;
@@ -47,18 +52,16 @@ export default function Welcome({
   words,
   schemes,
   heats,
-  mark,
 }: {
   words: Words;
   schemes: Names;
   heats: Names;
-  /** The file of Erkan's mark, shown beside the title: the house's sign by the door. */
-  mark: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   const scheme = useSyncExternalStore(subscribe, () => root().dataset.scheme ?? "asia", () => "asia");
   const heat = useSyncExternalStore(subscribe, () => root().dataset.heat ?? "medium", () => "medium");
+  const forgets = useSyncExternalStore(subscribe, () => root().dataset.remember === "no", () => false);
 
   useEffect(() => {
     if (!("arrived" in root().dataset) && !ref.current?.open) ref.current?.showModal();
@@ -83,7 +86,7 @@ export default function Welcome({
         <div className="window-inner welcome-inner">
           {/* The board opens at its top: the title takes the first focus, so nothing scrolls away on a phone. */}
           <div className="welcome-head">
-            <Mark src={mark} size={56} className="welcome-mark" />
+            <Mark size={56} className="welcome-mark" />
             <h2 id={id} className="welcome-title" tabIndex={-1} autoFocus>
               {words.title}
             </h2>
@@ -151,7 +154,7 @@ export default function Welcome({
             <button type="button" className="button" onClick={close}>
               {words.enter}
             </button>
-            <span className="note">{words.small}</span>
+            <span className="note">{forgets ? words.smallForgets : words.small}</span>
           </p>
         </div>
       </dialog>

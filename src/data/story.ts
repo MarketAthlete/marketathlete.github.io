@@ -7,11 +7,11 @@ export const story = {
     credit: "Erkan's profile photograph, from X. All rights are Erkan's.",
     href: "https://x.com/market_athlete",
   },
+  /* The mark's two files are named in site.ts (markPicture). The house shows both: one by night, one by morning. */
   mark: {
-    src: "/assets/erkan/mark.svg",
-    alt: "Erkan's mark: a cyan ring holding rising bars, two red and one cyan, with a tick that is also an arrow.",
     credit: "The Market Athlete mark: the channel's picture, restored sharp. All rights are Erkan's.",
     href: "https://www.youtube.com/@marketathlete",
+    both: "The house shows both forms of it. By night it is lit on its black square; by morning it stands clear on the steel.",
   },
   recordTitle: "The record",
   record: [

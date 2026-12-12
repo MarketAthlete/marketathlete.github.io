@@ -22,6 +22,8 @@ export const boxes: Record<PlanRoom, Box> = {
   coaching: { x: 40, y: 330, w: 300, h: 370 },
   table: { x: 340, y: 330, w: 420, h: 370 },
   pantry: { x: 760, y: 330, w: 160, h: 140 },
+  /* The hall off the table: through the open archway, between the pantry and the two kept rooms. */
+  shoutouts: { x: 760, y: 470, w: 160, h: 230 },
   story: { x: 920, y: 330, w: 240, h: 190 },
   spare: { x: 920, y: 520, w: 240, h: 180 },
 };
@@ -67,13 +69,15 @@ export const doors: Door[] = [
 ];
 
 /** Where a room's name is written, and where "You are here" sits in it. */
-export const labels: Record<PlanRoom, { x: number; y: number; here: [number, number] }> = {
+export const labels: Record<PlanRoom, { x: number; y: number; here: [number, number]; left?: boolean }> = {
   training: { x: 62, y: 82, here: [300, 150] },
   desk: { x: 462, y: 82, here: [690, 240] },
   film: { x: 822, y: 82, here: [980, 290] },
   coaching: { x: 62, y: 372, here: [270, 400] },
   table: { x: 492, y: 640, here: [550, 610] },
   pantry: { x: 800, y: 458, here: [892, 426] },
+  /* The hall is narrow: "You are here" is written to the left, through the open archway. */
+  shoutouts: { x: 778, y: 528, here: [836, 598], left: true },
   story: { x: 942, y: 372, here: [1010, 470] },
   spare: { x: 942, y: 562, here: [1040, 640] },
 };
@@ -85,7 +89,7 @@ export const labels: Record<PlanRoom, { x: number; y: number; here: [number, num
  * The numbers are on the plan as drawn (before the turn).
  */
 const corner = (id: PlanRoom): [number, number] => [boxes[id].x + 42, boxes[id].y + boxes[id].h - 22];
-export const turned: Record<PlanRoom, { name: [number, number]; note?: [number, number]; small?: boolean }> = {
+export const turned: Record<PlanRoom, { name: [number, number]; note?: [number, number]; small?: boolean; here?: [number, number] }> = {
   training: { name: corner("training") },
   desk: { name: corner("desk") },
   film: { name: corner("film") },
@@ -94,10 +98,22 @@ export const turned: Record<PlanRoom, { name: [number, number]; note?: [number, 
   table: { name: corner("table") },
   /* "Lost?" goes under the name here, where the shelves leave room. */
   pantry: { name: [802, 448], note: [828, 448] },
+  /* Turned, "You are here" starts by the hall's own wall, so it ends before the frames. */
+  shoutouts: { name: corner("shoutouts"), here: [836, 676] },
   /* Turned, these two stand side by side and are narrow: their names are written smaller. */
   story: { name: corner("story"), small: true },
   spare: { name: corner("spare"), small: true },
 };
+
+/*
+ * The frames on the hall's wall, one for each person in Shout-outs and one more, empty, for whoever comes next:
+ * x, y, width and depth on the plan. The plan and the walk both draw them from here.
+ */
+export const frames: [number, number, number, number][] = [
+  [778, 478, 38, 7],
+  [826, 478, 38, 7],
+];
+export const frameKept: [number, number, number, number] = [874, 478, 30, 7];
 
 /** Outside the front door: where a visitor stands on arriving, and the letterbox beside it. */
 export const frontStep: [number, number] = [550, 730];
@@ -108,7 +124,7 @@ export const letterbox: Box = { x: 690, y: 716, w: 34, h: 20 };
  * door, round the house room by room, and out past the letterbox. Each room is
  * next to the one before it, so the walk never jumps across the house.
  */
-export const route: RoomId[] = ["door", "table", "coaching", "training", "desk", "film", "story", "spare", "pantry", "letterbox"];
+export const route: RoomId[] = ["door", "table", "coaching", "training", "desk", "film", "story", "spare", "shoutouts", "pantry", "letterbox"];
 
 /*
  * How the walk looks at each room: from which side (degrees round from the
@@ -128,6 +144,7 @@ export const views: Record<RoomId, { side: number; steep: number; tall?: number;
   film: { side: -26, steep: 54 },
   story: { side: -22, steep: 60 },
   spare: { side: -22, steep: 60 },
+  shoutouts: { side: -20, steep: 64 },
   pantry: { side: -18, steep: 64 },
   letterbox: { side: 10, steep: 44 },
 };

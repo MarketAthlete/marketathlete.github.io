@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode, SVGProps } from "react";
 import Link from "next/link";
 import { room as roomOf, type RoomId } from "@/data/rooms";
 import { site } from "@/data/site";
-import { VIEW, boxes, doors, frontStep, labels, letterbox, turned, walls, type Door, type PlanRoom } from "@/plan/geometry";
+import { VIEW, boxes, doors, frameKept, frames, frontStep, labels, letterbox, turned, walls, type Door, type PlanRoom } from "@/plan/geometry";
 
 /*
  * The plan of the house. One drawing serves every place it appears: the first
@@ -19,7 +19,7 @@ import { VIEW, boxes, doors, frontStep, labels, letterbox, turned, walls, type D
  * place where the whole plan is one button.
  */
 
-const ORDER: PlanRoom[] = ["training", "desk", "film", "coaching", "table", "pantry", "story", "spare"];
+const ORDER: PlanRoom[] = ["training", "desk", "film", "coaching", "table", "pantry", "shoutouts", "story", "spare"];
 
 /* What is drawn in each room. Plain shapes: a plan shows things from above. */
 const furniture: Record<PlanRoom, ReactNode> = {
@@ -86,6 +86,15 @@ const furniture: Record<PlanRoom, ReactNode> = {
       ))}
     </>
   ),
+  /* The hall: frames on the wall, seen from above, and one more drawn dashed, for whoever comes next. */
+  shoutouts: (
+    <>
+      {frames.map(([x, y, w, d]) => (
+        <rect key={x} x={x} y={y} width={w} height={d} />
+      ))}
+      <rect className="plan-more" x={frameKept[0]} y={frameKept[1]} width={frameKept[2]} height={frameKept[3]} />
+    </>
+  ),
   story: (
     <>
       <rect x="1068" y="420" width="52" height="52" rx="8" />
@@ -116,14 +125,14 @@ function DoorLeaf({ d }: { d: Door }) {
   );
 }
 
-function Here({ at, label, left = false, turn }: { at: [number, number]; label: boolean; left?: boolean; turn: boolean }) {
+function Here({ at, label, left = false, small = false, turn }: { at: [number, number]; label: boolean; left?: boolean; small?: boolean; turn: boolean }) {
   return (
     <g className="plan-here" transform={`translate(${at[0]} ${at[1]})`}>
       <circle className="plan-here-ring" r={label ? 15 : 40} />
       <circle className="plan-here-dot" r={label ? 6.5 : 18} />
       {label ? (
         <g transform={turn ? "rotate(-90)" : undefined}>
-          <text className="plan-hand" x={left && !turn ? -24 : 24} y="9" textAnchor={left && !turn ? "end" : "start"}>
+          <text className={`plan-hand${small ? " is-small" : ""}`} x={left && !turn ? -24 : 24} y={small ? 7 : 9} textAnchor={left && !turn ? "end" : "start"}>
             {site.ui.youAreHere}
           </text>
         </g>
@@ -229,7 +238,7 @@ export default function Plan({
               ) : null}
               {door ? <DoorLeaf d={door} /> : null}
               {full ? (
-                <text className={`plan-hand plan-name${id === "pantry" || (turn && side.small) ? " is-small" : ""}`} {...place(turn, [lab.x, lab.y], side.name)}>
+                <text className={`plan-hand plan-name${id === "pantry" || (id === "shoutouts" && !turn) || (turn && side.small) ? " is-small" : ""}`} {...place(turn, [lab.x, lab.y], side.name)}>
                   {r.name}
                 </text>
               ) : null}
@@ -243,7 +252,10 @@ export default function Plan({
                   {site.ui.lost}
                 </text>
               ) : null}
-              {here === id ? <Here at={lab.here} label={full} turn={turn} /> : null}
+              {here === id ? (
+                /* A room with a place of its own for "You are here" when turned is a narrow one: the words are written smaller there. */
+                <Here at={turn && side.here ? side.here : lab.here} label={full} left={lab.left} small={turn && !!side.here} turn={turn} />
+              ) : null}
               <rect className="plan-hit" x={b.x} y={b.y} width={b.w} height={b.h} />
             </RoomShape>
           );

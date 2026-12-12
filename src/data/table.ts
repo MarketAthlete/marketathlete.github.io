@@ -10,6 +10,14 @@ export interface Seat {
   note?: string;
 }
 
+/** One sentence, with who decided it and when. Without `text` the page shows nothing in its place. */
+export interface FamilyLine {
+  text?: string;
+  decidedBy: string;
+  decidedOn: string;
+  erkansOwnWord: boolean;
+}
+
 export const table = {
   lede: "Every house has a table. This one is where Erkan hosts.",
   intro: [
@@ -41,5 +49,26 @@ export const table = {
   cooked: said.cooked,
   cookedNote: "The word is Erkan's own, from the day itself.",
 
+  /*
+   * One sentence about Erkan's family, and only one.
+   *
+   * It is here by the decision of the friend who looks after this house, made on 11 December 2026. It is NOT
+   * yet Erkan's own word: no page of Erkan's says it. So one word from Erkan takes it out.
+   *
+   * TO TAKE IT OUT: delete the one line below that begins with `text:` and save. That is the whole change. The
+   * table's page then shows nothing in its place, and the kept place under it stays as it is.
+   * IF ERKAN SAYS IT STAYS: change `erkansOwnWord` to true and write the day beside it.
+   *
+   * It names no restaurant, no person, no place and no menu, and it tells no story. Add nothing to it, and write
+   * about the family nowhere else in this house.
+   */
+  family: <FamilyLine>{
+    text: "Erkan helps at the family's restaurant.",
+    decidedBy: "the friend who looks after this house",
+    decidedOn: "2026-12-11",
+    erkansOwnWord: false,
+  },
+
+  /* The kept place: for the link to that restaurant, and for whatever else Erkan wants on this table. */
   kept: "One more chair, and whatever Erkan wants to set on this table.",
 };

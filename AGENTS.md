@@ -15,6 +15,10 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
   One line rests on Erkan's public streams themselves and not on a written page: that Erkan hosts the Asia session
   with TraderMade, the seat the table calls "The Sushi Box", after a name heard on that session's streams. The friend who looks after the house has watched it. Add
   no other line of that kind.
+  One sentence is here on a third footing: the table says that Erkan helps at the family's restaurant. No page of
+  Erkan's says it. It is the decision of the friend who looks after the house, made on 11 December 2026 and marked
+  so in `src/data/table.ts`, where a comment says which one line to delete: one word from Erkan takes it out. It
+  names no restaurant, no person, no place and no menu. Add nothing to it, and write about the family nowhere else.
 - **Erkan by name, and no pronoun.** The house speaks about Erkan in the third person and never uses a pronoun for
   Erkan. A quotation keeps Erkan's own words exactly; emoji and hashtags may be left off, and no word is changed.
 - **A kept room stays kept.** A room marked "Kept for Erkan" waits for Erkan's own words. Do not fill it, and do not
@@ -23,7 +27,10 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
   risk line beside them. Promise no result. What Erkan trades by is named and pointed to where Erkan teaches it; how
   it works is never written up here.
 - **Other people.** Erkan's partners are linked to pages they run themselves (TMade Alex's own site among them, since
-  2 December 2026). None of their figures is repeated, and nobody else is written about.
+  2 December 2026). None of their figures is repeated, and nobody else is written about. Since 11 December 2026
+  they have a room, Shout-outs (a plain word for the room, not a quotation of anyone): `src/data/shoutouts.ts`.
+  Each person there has one line from a page that person runs, word for word, with the page and the day it was
+  read. Add someone only if Erkan's own pages name them, and read the line on their page yourself first.
 - `ready` and `indexable` in `src/data/site.ts` were set on Erkan's word on 2 December 2026. Change either only when
   Erkan asks.
 - If you are unsure what Erkan wants, say so and stop. Do not guess, and do not fill the gap.
@@ -39,9 +46,15 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
 
 ## Never add these
 
-- No tracking of any kind: no analytics, no pixels, no fingerprinting, no cookies.
+- No tracking of any kind: no analytics, no pixels, no fingerprinting, no cookies. (The cookie in the corner of
+  every page is a drawing. It opens the list of what the house keeps.)
 - The device is asked to remember two choices, the scheme and the heat, and nothing else. Add nothing to that. The
   welcome on a first visit knows a returning visitor by those two choices alone.
+- **The list is the truth.** Everything kept on a device is listed in `src/data/remembers.ts` by its real name, and
+  the cookie's card shows that list. If a change would keep anything new, put it on the list first, and say so.
+  When a visitor asks the house not to remember, or the browser sends the Global Privacy Control signal, the
+  house clears the list and keeps nothing again but that one answer. Only three files touch the browser's
+  storage. The whole pattern: [`docs/THE-COOKIE.md`](./docs/THE-COOKIE.md).
 - No forms. The letterbox is a list of links.
 - No third-party scripts, fonts, pictures or frames. A visitor's browser asks this site for files and no other.
   Fonts are built in when the site is built.
@@ -137,9 +150,10 @@ npm run build
 sh scripts/bring-earlier.sh
 python3 -I scripts/check-links.py
 python3 -I scripts/check-contrast.py
+python3 -I scripts/check-remembers.py
 ```
 
-All six must pass. Say what you ran and what it printed. If something fails, say so: do not hide it and do not
+All seven must pass. Say what you ran and what it printed. If something fails, say so: do not hide it and do not
 switch a check off to make it pass. Stop a preview server when you are done with it.
 
 ## How a change is offered

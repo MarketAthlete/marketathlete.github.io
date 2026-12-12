@@ -223,15 +223,70 @@ h3 {
 }
 
 /*
- * Erkan's mark: Erkan's own colours on its own black square, the same in both schemes and at every heat. The
- * black is the mark's: on iron it melts into the page, on steel it stands as a black tile, and it is never
- * taken away (without it, the pale band of the ring is lost on a light ground). Square corners, never a circle
- * (a circle cuts off the tail of the tick), never smaller than 24px, never recoloured, never moved.
+ * Erkan's mark, in both of its forms, each whole and in Erkan's own colours (see Mark.tsx).
+ *
+ * Asia (night): the mark on its own black square, lit like a neon sign on a dark wall. Over the sharp picture
+ * lies a soft copy of the same shapes (the clear file, laid exactly over the mark and blurred), so the ring
+ * glows cyan and the bars glow red, each in its own colour. Nothing is recoloured and nothing moves.
+ * New York (morning): the clear mark, with no square behind it, standing on the steel.
+ *
+ * Square corners, never a circle (a circle cuts off the tail of the tick), never smaller than 24px.
+ * --glow is how far the light spreads; each place the mark stands sets it to suit its size.
  */
-.mark-picture {
+.mark {
+  --glow: 2.5px;
+  position: relative;
   display: block;
   flex: none;
+}
+
+.mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mark-night {
   background: #000;
+}
+
+/*
+ * The clear file is framed closer than the black square: 730.55 of its 900 units, from 71.99 across and 110.89
+ * down. Laid at those numbers it sits exactly over the mark on black. By night two copies of it lie there: a soft
+ * one (the glow) and, over it, a sharp one, so the sign is lit and its edges stay crisp at every size.
+ */
+.mark .mark-glow,
+.mark .mark-day {
+  position: absolute;
+  left: 7.999%;
+  top: 12.321%;
+  width: 81.172%;
+  height: 81.172%;
+  pointer-events: none;
+}
+
+.mark .mark-glow {
+  filter: blur(var(--glow)) brightness(1.25) saturate(1.35);
+  opacity: 0.9;
+}
+
+/* By morning the clear mark stands alone, on the steel. */
+:root[data-scheme="newyork"] .mark .mark-night,
+:root[data-scheme="newyork"] .mark .mark-glow {
+  display: none;
+}
+
+:root[data-scheme="newyork"] .mark .mark-day {
+  position: static;
+  width: 100%;
+  height: 100%;
+}
+
+/* On paper nothing glows. */
+@media print {
+  .mark .mark-glow {
+    display: none;
+  }
 }
 
 .bar-mark {
@@ -409,6 +464,12 @@ h3 {
   stroke-linejoin: round;
 }
 
+/* A frame with nothing in it yet: drawn the way the plan draws anything that is kept. */
+.plan-furniture .plan-more {
+  stroke: var(--ink-note);
+  stroke-dasharray: 3 5;
+}
+
 .plan-light {
   fill: var(--flame);
   opacity: 0;
@@ -479,7 +540,8 @@ a.plan-room:focus-visible .plan-light {
   fill: var(--ink);
 }
 
-.plan-name.is-small {
+.plan-name.is-small,
+.plan-here .is-small {
   font-size: 21px;
 }
 
@@ -1419,6 +1481,94 @@ a.plan-room:focus-visible .plan-light {
   margin-top: 0.4rem;
 }
 
+/* ---------- Shout-outs: the hall, a frame for each person; and the card on the way out ---------- */
+
+.shouts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  max-width: 62rem;
+}
+
+.shout h3 {
+  font-size: 1.375rem;
+}
+
+.shout-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  margin-block: 0.2rem 0.3rem;
+}
+
+/* The same people, small, on the desk: one row each. */
+.shouts-small ul {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 44rem;
+  margin-bottom: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.shouts-small li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.9rem;
+  padding: 0.55rem 0 0.05rem;
+}
+
+.shouts-small li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.shouts-small b {
+  font-stretch: 125%;
+  font-weight: 800;
+}
+
+.shouts-small .what {
+  font-family: var(--hand);
+  color: var(--ink-note);
+  margin-right: auto;
+}
+
+/* The card on the way out. */
+.leave {
+  width: min(30rem, calc(100vw - 2rem));
+}
+
+.leave-title {
+  font-size: 1.75rem;
+  margin-bottom: 0.8rem;
+}
+
+.leave-line {
+  color: var(--ink-soft);
+  margin-bottom: 0.6rem;
+}
+
+.leave-line b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.leave-host {
+  font-stretch: 80%;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.leave-actions .quiet {
+  padding: 0.7rem 0.4rem;
+}
+
+/* The one sentence above the table's kept place. */
+.family-line {
+  max-width: 38rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.1875rem;
+  color: var(--ink-soft);
+}
+
 /* ---------- uploads, the tape, the record ---------- */
 
 .uploads {
@@ -1849,6 +1999,37 @@ details.more > summary {
   border: 1px solid var(--rule);
   border-radius: 3px;
   background: #000;
+}
+
+/* The mark in the story, large: by night the sign is lit, by morning it stands clear in its frame. */
+.pictures .mark {
+  --glow: 9px;
+  aspect-ratio: 1;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+:root[data-scheme="newyork"] .pictures .mark {
+  padding: 9%;
+}
+
+.pictures .mark img {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.pictures .mark .mark-night {
+  background: #000;
+}
+
+.pictures .mark .mark-glow,
+.pictures .mark .mark-day {
+  height: 81.172%;
+}
+
+:root[data-scheme="newyork"] .pictures .mark .mark-day {
+  height: 100%;
 }
 
 .pictures figcaption {
@@ -2285,6 +2466,7 @@ a.jar:hover::before {
 }
 
 .foot-mark {
+  --glow: 3.5px;
   width: 2.5rem;
   height: 2.5rem;
   margin-top: 0.5rem;
@@ -2378,9 +2560,145 @@ a.jar:hover::before {
   margin-left: auto;
 }
 
+/* ---------- the cookie in the corner, and its card: what this house remembers ---------- */
+
+/* A chocolate-chip cookie with a bite missing, drawn in chalk. It is a drawing: the house sets no cookies. */
+.cookie {
+  display: block;
+  width: 1.375rem;
+  height: 1.375rem;
+  overflow: visible;
+}
+
+.cookie-edge {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.cookie-chips {
+  fill: currentColor;
+}
+
+/* In the sill the cookie stands first, at the bottom left of the screen, with room round it for a finger. */
+.sill-inner > .sill-cookie {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-right: -0.35rem;
+  padding: 0;
+  border-radius: 3px;
+}
+
+.cookie-card {
+  width: min(40rem, calc(100vw - 1.5rem));
+  /* The card's button lives in the sill, so the card sets its own type again. */
+  white-space: normal;
+  font-stretch: 100%;
+  font-weight: 400;
+  font-size: 1.0625rem;
+}
+
+.cookie-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.cookie-big {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--ink-soft);
+}
+
+.cookie-list {
+  display: grid;
+  margin-block: 0.4rem 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+.cookie-list li {
+  display: grid;
+  gap: 0.05rem;
+  padding: 0.5rem 0 0.55rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* A name in the browser's storage is a fact, so it is set the way facts are: narrow. Never a monospace face. */
+.cookie-key {
+  font-stretch: 78%;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.cookie-what {
+  color: var(--ink-soft);
+}
+
+.cookie-what i {
+  font-style: normal;
+  color: var(--ink);
+}
+
+.cookie-now {
+  font-family: var(--hand);
+  font-size: 0.9375rem;
+  color: var(--ink-note);
+}
+
+.cookie-sent {
+  max-width: 36rem;
+  margin-block: 1.4rem 0.4rem;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 3px;
+  color: var(--ink-soft);
+}
+
+.cookie-actions {
+  margin-top: 1.1rem;
+}
+
+.cookie-state {
+  max-width: 36rem;
+  margin-top: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.cookie-state:empty {
+  display: none;
+}
+
+@media (max-width: 34rem) {
+  .cookie-card .window-inner {
+    padding: 1.1rem 1.1rem 1.4rem;
+  }
+
+  .cookie-card .window-head h2 {
+    font-size: 1.375rem;
+  }
+
+  .cookie-big {
+    width: 1.875rem;
+    height: 1.875rem;
+  }
+}
+
 @media (max-width: 30rem) {
   .sill-wide {
     display: none;
+  }
+
+  /* On a phone the sill is full: its doors stand a little closer, so the cookie fits beside them. */
+  .sill-inner {
+    gap: 0.75rem;
   }
 }
 
@@ -2413,6 +2731,7 @@ a.jar:hover::before {
 }
 
 .welcome-mark {
+  --glow: 4.5px;
   width: clamp(2.25rem, 7vw, 3.5rem);
   height: clamp(2.25rem, 7vw, 3.5rem);
 }

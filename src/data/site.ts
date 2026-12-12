@@ -8,6 +8,8 @@
  *   rooms.ts     the rooms: their names, their addresses, and which are kept
  *   home.ts, training.ts, desk.ts, film.ts, coaching.ts, table.ts, story.ts,
  *   contact.ts, support.ts, pantry.ts    one file for each room
+ *   shoutouts.ts the people Erkan works beside, each by that person's own page
+ *   remembers.ts everything the house keeps on a visitor's device, and the cookie's words
  *   uploads.ts   the list of uploads on YouTube (written by a script)
  *
  * The rule of this house: Erkan by name, never a pronoun, and only what Erkan
@@ -32,11 +34,15 @@ export const site = {
   mark: "\u2122",
   /*
    * Erkan's mark, the picture: a cyan ring holding rising bars, with a tick that is also an arrow. It is
-   * Erkan's channel picture, restored sharp. It is always shown whole, on its own black square, in Erkan's
-   * own colours, and never moves. The bar, the board by the door and the foot show it beside the name.
+   * Erkan's channel picture, restored sharp, and the house shows both of its forms, whole and in Erkan's own
+   * colours:
+   *   src    on its own black square. In the Asia scheme (night) it is lit like a neon sign on a dark wall.
+   *   clear  the same mark with the square taken away. In the New York scheme (morning) it stands on the steel.
+   * It never moves. The bar, the board by the door, the foot and the story show it.
    */
   markPicture: {
     src: "/assets/erkan/mark.svg",
+    clear: "/assets/erkan/mark-clear.svg",
     png: "/assets/erkan/mark-1024.png",
     alt: "Erkan's mark: a cyan ring holding rising bars, two red and one cyan, with a tick that is also an arrow.",
   },
@@ -51,6 +57,14 @@ export const site = {
   /* The line search engines and link previews show. */
   description:
     "The house of Erkan, who publishes as Market Athlete: a futures trader who streams live, a trading coach, and someone who trains. Precision. Patience. Execution.",
+
+  /* The share card: the picture a link to the house, or to any room of it, shows when it is shared. */
+  share: {
+    src: "/assets/share/house.png",
+    width: 1200,
+    height: 630,
+    alt: "The plan of a house, drawn in chalk on iron.",
+  },
 
   /* The colour family. The flame in this house is mixed from these six values. */
   tone: {
@@ -86,8 +100,9 @@ export const site = {
   risk: "Trading futures carries a real risk of loss. Nothing in this house is financial advice, and a past result promises nothing about the next one.",
 
   footer: {
+    /* What the device is asked to keep. The whole list, and the button that clears it: src/data/remembers.ts. */
     remembers:
-      "The house asks this device to remember two choices, the scheme and the heat, and nothing else. No cookies, no trackers, no forms.",
+      "The house asks this device to remember two choices, the scheme and the heat, and nothing else. Ask it not to, and it keeps only that answer. No cookies are set, and there are no trackers and no forms: the cookie in the corner is a drawing, and it shows everything that is kept.",
     source: { label: "How this house is built", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
     changelog: { label: "What changed, and when", href: "https://marketathlete.github.io/changelog-astro-public/" },
     /* The shelf in the pantry that holds every earlier version of the house (src/data/earlier.ts). */
@@ -120,6 +135,7 @@ export const site = {
     ],
     enter: "Come in",
     small: "The house asks this device to remember these two choices, and nothing else.",
+    smallForgets: "The house has been asked not to remember, so these two choices last for this visit.",
   },
 
   /* The sill: a thin strip that stays at the foot of the screen, for what should never be far away. */
@@ -143,6 +159,18 @@ export const site = {
     low: { name: "Low", note: "the pilot light alone, and still" },
     medium: { name: "Medium", note: "the house as it arrives" },
     high: { name: "High", note: "embers, and chalk dust under the pointer" },
+  },
+
+  /*
+   * The card on the way out: it opens when a door in Shout-outs (the room, or its small list on the desk) leads
+   * out of the house. "Go" is the link itself; "Stay" closes the card.
+   */
+  leave: {
+    title: "Leaving the house",
+    line: "This door leads out of the house, to",
+    note: "The house sends nothing with you and keeps nothing about where you go.",
+    go: "Go",
+    stay: "Stay",
   },
 
   /* The small words on buttons and for screen readers. */

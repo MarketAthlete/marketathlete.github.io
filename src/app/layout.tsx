@@ -5,6 +5,7 @@ import Bar from "@/components/Bar";
 import Footer from "@/components/Footer";
 import Heat from "@/components/Heat";
 import Sill from "@/components/Sill";
+import { prefix, remembers } from "@/data/remembers";
 import { site } from "@/data/site";
 import { at, base } from "@/util/base";
 import "./globals.css";
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
     title: `${site.name}: the house of ${site.person}`,
     description: site.description,
     url: "/",
-    images: [{ url: at("/assets/share/house.png"), width: 1200, height: 630, alt: "The plan of a house, drawn in chalk on iron." }],
+    images: [{ url: at(site.share.src), width: site.share.width, height: site.share.height, alt: site.share.alt }],
   },
   twitter: { card: "summary_large_image" },
   referrer: "no-referrer",
@@ -78,14 +79,28 @@ const tone = {
    this device last chose, with no flash. It reads two words and nothing else.
    If either word is there, this visitor has been in before: the page is marked
    "arrived", and the board by the door stays shut. ?welcome=again opens it.
+
+   First it asks whether the house may remember at all (src/data/remembers.ts).
+   If this device keeps the answer "no", or the browser sends the Global Privacy
+   Control signal, the house reads nothing: it clears everything kept under its
+   name except that answer, marks the page data-remember="no" so nothing is kept
+   again, and arrives in its own light and heat. The board stays shut then too,
+   since the house cannot know a first visit from a later one.
+
    Last, it says whether this device can take the walk on the first screen
    (data-walk): not at Low heat, not when the visitor asks for less motion or
    to save data, and only where the browser can draw in 3D. It keeps nothing. */
+const [schemeKey, heatKey] = remembers.items.map((k) => k.key);
 const arrive =
-  `(function(){var d=document.documentElement;try{var s=localStorage.getItem("marketathlete-scheme"),` +
-  `h=localStorage.getItem("marketathlete-heat");if(s==="asia"||s==="newyork")d.dataset.scheme=s;` +
+  `(function(){var d=document.documentElement,A=${JSON.stringify(remembers.answer.key)},P=${JSON.stringify(prefix)},` +
+  `again=/[?&]welcome=again/.test(location.search);` +
+  `try{if(localStorage.getItem(A)==="no"||navigator.globalPrivacyControl===true){d.dataset.remember="no";` +
+  `if(!again)d.dataset.arrived="";[localStorage,sessionStorage].forEach(function(S){for(var i=S.length-1;i>=0;i--){` +
+  `var k=S.key(i);if(k&&k.indexOf(P)===0&&k!==A)S.removeItem(k)}})}else{` +
+  `var s=localStorage.getItem(${JSON.stringify(schemeKey)}),h=localStorage.getItem(${JSON.stringify(heatKey)});` +
+  `if(s==="asia"||s==="newyork")d.dataset.scheme=s;` +
   `if(h==="low"||h==="medium"||h==="high")d.dataset.heat=h;` +
-  `if((s||h)&&!/[?&]welcome=again/.test(location.search))d.dataset.arrived=""}catch(e){d.dataset.arrived=""}` +
+  `if((s||h)&&!again)d.dataset.arrived=""}}catch(e){d.dataset.arrived=""}` +
   `try{var c=navigator.connection;if(d.dataset.heat!=="low"&&!matchMedia("(prefers-reduced-motion: reduce)").matches` +
   `&&!(c&&c.saveData)&&window.WebGLRenderingContext)d.dataset.walk=""}catch(e){}})();`;
 

@@ -1,11 +1,17 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { prefix } from "@/data/remembers";
 
 /*
  * The two things a visitor can set: the scheme (Asia or New York) and the heat
  * (Low, Medium, High). Each choice is written on the page's root element, and
  * kept on this device so the next page arrives the same way. Nothing else is kept.
+ *
+ * Once the house has been asked not to remember (the cookie in the corner, or a
+ * browser's Global Privacy Control signal), the root is marked data-remember="no":
+ * a choice then shows for this visit and is not kept. The names of the two items
+ * are in src/data/remembers.ts, with everything else the house keeps.
  */
 
 type Names = Record<string, { name: string; note: string }>;
@@ -14,14 +20,15 @@ const root = () => document.documentElement;
 
 export function subscribe(change: () => void) {
   const watch = new MutationObserver(change);
-  watch.observe(root(), { attributes: true, attributeFilter: ["data-scheme", "data-heat"] });
+  watch.observe(root(), { attributes: true, attributeFilter: ["data-scheme", "data-heat", "data-remember"] });
   return () => watch.disconnect();
 }
 
 export function setChoice(key: "scheme" | "heat", value: string) {
   root().dataset[key] = value;
+  if (root().dataset.remember === "no") return;
   try {
-    localStorage.setItem(`marketathlete-${key}`, value);
+    localStorage.setItem(`${prefix}${key}`, value);
   } catch {
     /* A browser that will not keep it still shows it for this visit. */
   }

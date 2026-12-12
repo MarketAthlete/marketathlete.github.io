@@ -134,6 +134,13 @@ export const said = {
     href: x("2108253516624167388"),
     when: "2026-10-08",
   },
+  /* The end of the post above, with the two people it names. */
+  namesBoth: {
+    text: "All trades called out live in the discord and on stream 7 days a week! @iamzarb @TMadeAlex",
+    where: "X",
+    href: x("2108253516624167388"),
+    when: "2026-10-08",
+  },
   psychology: {
     text: "Most traders aren't fighting the market. They're fighting their relationship with money and survival. Until you fix that, your psychology will keep sabotaging your performance.",
     where: "X",
