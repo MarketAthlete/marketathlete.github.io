@@ -4,6 +4,7 @@ import { useEffect, useId, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { rooms, type RoomId } from "@/data/rooms";
 import { site } from "@/data/site";
+import Icon from "./Icon";
 import Plan from "./Plan";
 import RoomList from "./RoomList";
 
@@ -44,7 +45,8 @@ export default function PlanWindow() {
   return (
     <>
       <button type="button" className="bar-button bar-rooms" onClick={() => ref.current?.showModal()}>
-        {site.ui.rooms}
+        <Icon name="door" />
+        <span>{site.ui.rooms}</span>
       </button>
       <dialog
         ref={ref}

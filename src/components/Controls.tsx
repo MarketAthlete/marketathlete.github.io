@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { prefix } from "@/data/remembers";
+import Icon from "./Icon";
 
 /*
  * The two things a visitor can set: the scheme (Asia or New York) and the heat
@@ -64,7 +65,10 @@ function Choice({
             checked={value === id}
             onChange={() => setChoice(group, id)}
           />
-          <span>{o.name}</span>
+          <span>
+            {group === "scheme" ? <Icon name={id === "newyork" ? "sun" : "moon"} /> : null}
+            {o.name}
+          </span>
         </label>
       ))}
     </fieldset>

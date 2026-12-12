@@ -31,7 +31,7 @@ export default function TheStory() {
             </figcaption>
           </figure>
           <figure>
-            <Mark size={400} alt={site.markPicture.alt} />
+            <Mark size={400} alt={site.markPicture.alt} sign />
             <figcaption className="note">
               <a href={story.mark.href} rel="noopener noreferrer" className="link">
                 {story.mark.credit}

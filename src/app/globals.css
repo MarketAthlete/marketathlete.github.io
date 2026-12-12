@@ -205,7 +205,7 @@ h3 {
 
 .bar-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto auto auto;
   align-items: center;
   gap: 0.45rem clamp(0.6rem, 1.8vw, 1.25rem);
   min-height: var(--bar-h);
@@ -223,14 +223,15 @@ h3 {
 }
 
 /*
- * Erkan's mark, in both of its forms, each whole and in Erkan's own colours (see Mark.tsx).
+ * Erkan's mark, whole and in Erkan's own colours (see Mark.tsx). Nothing is recoloured and nothing moves.
  *
- * Asia (night): the mark on its own black square, lit like a neon sign on a dark wall. Over the sharp picture
- * lies a soft copy of the same shapes (the clear file, laid exactly over the mark and blurred), so the ring
- * glows cyan and the bars glow red, each in its own colour. Nothing is recoloured and nothing moves.
- * New York (morning): the clear mark, with no square behind it, standing on the steel.
+ * Small (the bar, the board, the foot, the clock): the clear mark, with no square behind it, in both schemes.
+ * By night it keeps its light: a soft copy of the same picture lies under the sharp one, so the ring glows cyan
+ * and the bars glow red, each in its own colour.
+ * The sign (the story): by night the mark on its own black square, lit like a neon sign on a dark wall; by
+ * morning the clear mark, standing in its frame.
  *
- * Square corners, never a circle (a circle cuts off the tail of the tick), never smaller than 24px.
+ * Never a circle (a circle cuts off the tail of the tick), never smaller than 24px.
  * --glow is how far the light spreads; each place the mark stands sets it to suit its size.
  */
 .mark {
@@ -246,18 +247,36 @@ h3 {
   height: 100%;
 }
 
-.mark-night {
-  background: #000;
+/* The soft copy: under the sharp one, and only by night. */
+.mark .mark-glow {
+  position: absolute;
+  inset: 0;
+  filter: blur(var(--glow)) brightness(1.25) saturate(1.35);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.mark .mark-day {
+  position: relative;
+}
+
+:root[data-scheme="newyork"] .mark .mark-glow {
+  display: none;
 }
 
 /*
- * The clear file is framed closer than the black square: 730.55 of its 900 units, from 71.99 across and 110.89
- * down. Laid at those numbers it sits exactly over the mark on black. By night two copies of it lie there: a soft
- * one (the glow) and, over it, a sharp one, so the sign is lit and its edges stay crisp at every size.
+ * The sign. The clear file is framed closer than the black square: 730.55 of its 900 units, from 71.99 across
+ * and 110.89 down. Laid at those numbers it sits exactly over the mark on black, so the sign is lit and its edges
+ * stay crisp.
  */
-.mark .mark-glow,
-.mark .mark-day {
+.mark-sign .mark-night {
+  background: #000;
+}
+
+.mark-sign .mark-glow,
+.mark-sign .mark-day {
   position: absolute;
+  inset: auto;
   left: 7.999%;
   top: 12.321%;
   width: 81.172%;
@@ -265,18 +284,11 @@ h3 {
   pointer-events: none;
 }
 
-.mark .mark-glow {
-  filter: blur(var(--glow)) brightness(1.25) saturate(1.35);
-  opacity: 0.9;
-}
-
-/* By morning the clear mark stands alone, on the steel. */
-:root[data-scheme="newyork"] .mark .mark-night,
-:root[data-scheme="newyork"] .mark .mark-glow {
+:root[data-scheme="newyork"] .mark-sign .mark-night {
   display: none;
 }
 
-:root[data-scheme="newyork"] .mark .mark-day {
+:root[data-scheme="newyork"] .mark-sign .mark-day {
   position: static;
   width: 100%;
   height: 100%;
@@ -287,6 +299,17 @@ h3 {
   .mark .mark-glow {
     display: none;
   }
+}
+
+/* A small picture beside a word in the bar: a file used as a stencil, in the colour of the word. */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
 
 .bar-mark {
@@ -308,11 +331,21 @@ h3 {
 }
 
 .bar-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-stretch: 80%;
   font-weight: 600;
   padding: 0.35rem 0.1rem;
   border-bottom: 1px solid var(--ink-note);
   cursor: pointer;
+}
+
+/* The picture beside a button's word is a little quieter than the word. */
+.bar-button .icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  opacity: 0.85;
 }
 
 .bar-button:hover {
@@ -354,7 +387,9 @@ h3 {
 }
 
 .choice span {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
   padding: 0.22rem 0.5rem;
   font-stretch: 75%;
   font-weight: 600;
@@ -411,10 +446,10 @@ h3 {
 }
 
 @media (max-width: 52rem) {
-  /* On a phone: the name, Rooms and Support on one line; the scheme and the heat on the next. */
+  /* On a phone: the name, Rooms, Support and Contact on one line; the scheme and the heat on the next. */
   .bar-inner {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-areas: "name rooms support" "controls controls controls";
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "name rooms support contact" "controls controls controls controls";
     padding-block: 0.55rem;
   }
 
@@ -426,8 +461,17 @@ h3 {
     grid-area: rooms;
   }
 
+  .bar-contact {
+    grid-area: contact;
+  }
+
   .bar-support {
     grid-area: support;
+  }
+
+  /* The scheme's two small pictures are for a wide bar: here the words stand alone, so both choices fit. */
+  .choice .icon {
+    display: none;
   }
 
   .controls {
@@ -438,6 +482,33 @@ h3 {
   .choice span {
     padding-inline: 0.36rem;
     font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 34rem) {
+  /* On a narrow phone each button is its picture with its word under it, so three of them fit beside the name. */
+  .bar-inner {
+    column-gap: 0.75rem;
+  }
+
+  .bar-name {
+    gap: 0.45rem;
+    font-size: 1rem;
+  }
+
+  .bar-button {
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.05rem 0;
+    border-bottom: 0;
+    font-size: 0.75rem;
+    line-height: 1.15;
+  }
+
+  .bar-button .icon {
+    width: 1.3rem;
+    height: 1.3rem;
+    opacity: 1;
   }
 }
 
@@ -462,12 +533,6 @@ h3 {
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-/* A frame with nothing in it yet: drawn the way the plan draws anything that is kept. */
-.plan-furniture .plan-more {
-  stroke: var(--ink-note);
-  stroke-dasharray: 3 5;
 }
 
 .plan-light {
@@ -1481,22 +1546,78 @@ a.plan-room:focus-visible .plan-light {
   margin-top: 0.4rem;
 }
 
-/* ---------- Shout-outs: the hall, a frame for each person; and the card on the way out ---------- */
+/* ---------- the people Erkan works beside, each set apart; and the card on the way out ---------- */
 
-.shouts {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  max-width: 62rem;
+.besides {
+  display: grid;
+  gap: 1rem;
+  max-width: 68rem;
 }
 
-.shout h3 {
+/* One person: a still of that person's own page beside the words, on a wide screen; above them on a narrow one. */
+.beside.has-still {
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  gap: 1rem clamp(1.25rem, 3vw, 2.25rem);
+  align-items: start;
+}
+
+.beside-words {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.beside h3 {
   font-size: 1.375rem;
 }
 
-.shout-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 1.25rem;
+/* The still is that person's page, shown as a picture of it: a hairline round it, and nothing of its look borrowed. */
+.beside-still > a {
+  display: block;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.beside-still > a:hover {
+  border-color: var(--ink-soft);
+}
+
+.beside-still img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.beside-still figcaption {
+  margin-top: 0.45rem;
+}
+
+.beside-links {
+  display: grid;
+  gap: 0.25rem;
   margin-block: 0.2rem 0.3rem;
+}
+
+.beside-from {
+  font-stretch: 80%;
+  font-size: 0.9375rem;
+  color: var(--ink-note);
+}
+
+.beside .line + .line {
+  margin-top: 0.7rem;
+}
+
+@media (max-width: 54rem) {
+  .beside.has-still {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .beside-still {
+    max-width: 26rem;
+  }
 }
 
 /* The same people, small, on the desk: one row each. */
@@ -2001,7 +2122,7 @@ details.more > summary {
   background: #000;
 }
 
-/* The mark in the story, large: by night the sign is lit, by morning it stands clear in its frame. */
+/* The sign in the story, large: by night it is lit on its black square, by morning it stands clear in its frame. */
 .pictures .mark {
   --glow: 9px;
   aspect-ratio: 1;
@@ -2453,8 +2574,24 @@ a.jar:hover::before {
 }
 
 .foot p {
-  max-width: 48rem;
   margin-block: 0.45rem;
+}
+
+/*
+ * The foot's words use the width: the gift line runs across, and under it the risk line, what the device keeps,
+ * and where the house is built stand side by side, so the page is shorter at its foot. On a narrow screen they
+ * stand one under the other, as before.
+ */
+.foot-words {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0 clamp(1.5rem, 3.5vw, 3rem);
+  align-items: start;
+}
+
+.foot-words .foot-gift {
+  grid-column: 1 / -1;
+  max-width: 48rem;
 }
 
 /* The mark at the foot, beside the foot's words: a maker's mark on the last page. */
@@ -2602,6 +2739,53 @@ a.jar:hover::before {
   font-size: 1.0625rem;
 }
 
+/*
+ * The card is three parts: its head, the list (which scrolls when the screen is short), and its foot, which holds
+ * the one button. The foot never scrolls away, so the button is in reach on any screen without scrolling.
+ */
+.cookie-card[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cookie-head {
+  flex: none;
+  padding: 1.2rem 1.5rem 0;
+}
+
+.cookie-head .window-head {
+  margin-bottom: 0.6rem;
+}
+
+.cookie-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 1.5rem 0.9rem;
+}
+
+.cookie-foot {
+  flex: none;
+  padding: 0.8rem 1.5rem 1rem;
+  border-top: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.cookie-foot .cookie-actions,
+.cookie-foot .cookie-state {
+  margin-top: 0;
+}
+
+.cookie-foot .cookie-actions + .cookie-state,
+.cookie-foot .cookie-state + .cookie-state {
+  margin-top: 0.55rem;
+}
+
+.cookie-foot .cookie-state {
+  font-size: 0.9375rem;
+}
+
 .cookie-title {
   display: flex;
   align-items: center;
@@ -2677,8 +2861,21 @@ a.jar:hover::before {
 }
 
 @media (max-width: 34rem) {
-  .cookie-card .window-inner {
-    padding: 1.1rem 1.1rem 1.4rem;
+  .cookie-head {
+    padding: 1rem 1.1rem 0;
+  }
+
+  .cookie-body {
+    padding: 0 1.1rem 0.8rem;
+  }
+
+  .cookie-foot {
+    padding: 0.7rem 1.1rem 0.9rem;
+  }
+
+  .cookie-foot .button {
+    width: 100%;
+    text-align: center;
   }
 
   .cookie-card .window-head h2 {
