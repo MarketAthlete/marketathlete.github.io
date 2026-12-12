@@ -3,13 +3,17 @@
  * board: the frame, the three screens, the microphone on its arm (it rises
  * over the right screen), the camera with its small light, the key light on
  * the left, the chair pulled out, and the clock on the wall at half past
- * nine, when New York opens. The stops' names are
- * written beside what they name.
+ * nine, when New York opens. Under the clock hangs the sign: Erkan's mark,
+ * the picture itself and not a drawing of it, lit by night. The stops' names
+ * are written beside what they name.
  *
  * It is the still form of the desk at the top of the room: what a visitor
  * sees at Low heat, with less motion, saving data, without 3D, or before the
  * 3D desk is ready. It is the same desk, and it is a drawing.
  */
+
+import { site } from "@/data/site";
+import { at } from "@/util/base";
 
 /* One centimetre is three units; the floor is at 660 and the desk's middle at 500. */
 const X = (cm: number) => 500 + cm * 3;
@@ -40,7 +44,11 @@ function candles(x0: number, y0: number, w: number, h: number, seed: number, n: 
   return out;
 }
 
+/* The sign on the wall: 36 cm across, its middle 144.5 cm up, as on the desk built in 3D. */
+const SIGN = { x: X(-18), y: Y(162.5), size: 108 };
+
 export default function DeskDrawing({ label, names }: { label: string; names: { screens: string; live: string; clock: string } }) {
+  const mark = at(site.markPicture.clear);
   const monitors: [number, number][] = [
     [243, 406],
     [408, 592],
@@ -56,6 +64,9 @@ export default function DeskDrawing({ label, names }: { label: string; names: { 
           <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </defs>
+      {/* The sign on the wall, under the clock: Erkan's mark as it is, never roughened into chalk. By night a soft copy lies under it, as its light. */}
+      <image className="sketch-sign-glow" href={mark} x={SIGN.x} y={SIGN.y} width={SIGN.size} height={SIGN.size} aria-hidden="true" />
+      <image className="sketch-sign" href={mark} x={SIGN.x} y={SIGN.y} width={SIGN.size} height={SIGN.size} />
       <g filter="url(#sketch-chalk)">
         {/* The floor. */}
         <path className="sketch-soft" d="M40 660 H960" />

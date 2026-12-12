@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode, SVGProps } from "react";
 import Link from "next/link";
 import { room as roomOf, type RoomId } from "@/data/rooms";
 import { site } from "@/data/site";
-import { VIEW, boxes, doors, frameKept, frames, frontStep, labels, letterbox, turned, walls, type Door, type PlanRoom } from "@/plan/geometry";
+import { VIEW, boxes, doors, frames, frontStep, labels, letterbox, turned, walls, type Door, type PlanRoom } from "@/plan/geometry";
 
 /*
  * The plan of the house. One drawing serves every place it appears: the first
@@ -86,13 +86,12 @@ const furniture: Record<PlanRoom, ReactNode> = {
       ))}
     </>
   ),
-  /* The hall: frames on the wall, seen from above, and one more drawn dashed, for whoever comes next. */
+  /* The hall: frames on the wall, seen from above. They hang empty, kept for whoever Erkan names. */
   shoutouts: (
     <>
       {frames.map(([x, y, w, d]) => (
         <rect key={x} x={x} y={y} width={w} height={d} />
       ))}
-      <rect className="plan-more" x={frameKept[0]} y={frameKept[1]} width={frameKept[2]} height={frameKept[3]} />
     </>
   ),
   story: (

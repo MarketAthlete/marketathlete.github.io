@@ -98,22 +98,23 @@ export const turned: Record<PlanRoom, { name: [number, number]; note?: [number, 
   table: { name: corner("table") },
   /* "Lost?" goes under the name here, where the shelves leave room. */
   pantry: { name: [802, 448], note: [828, 448] },
-  /* Turned, "You are here" starts by the hall's own wall, so it ends before the frames. */
-  shoutouts: { name: corner("shoutouts"), here: [836, 676] },
+  /* Turned, "You are here" starts by the hall's own wall, under the name and its note, and ends before the frames. */
+  shoutouts: { name: corner("shoutouts"), here: [876, 676] },
   /* Turned, these two stand side by side and are narrow: their names are written smaller. */
   story: { name: corner("story"), small: true },
   spare: { name: corner("spare"), small: true },
 };
 
 /*
- * The frames on the hall's wall, one for each person in Shout-outs and one more, empty, for whoever comes next:
- * x, y, width and depth on the plan. The plan and the walk both draw them from here.
+ * The frames on the hall's wall: x, y, width and depth on the plan. They hang empty: the hall is Shout-outs, a
+ * room kept for Erkan, and a frame is filled when Erkan names someone. The plan and the walk both draw them
+ * from here.
  */
 export const frames: [number, number, number, number][] = [
-  [778, 478, 38, 7],
-  [826, 478, 38, 7],
+  [778, 478, 36, 7],
+  [822, 478, 36, 7],
+  [866, 478, 36, 7],
 ];
-export const frameKept: [number, number, number, number] = [874, 478, 30, 7];
 
 /** Outside the front door: where a visitor stands on arriving, and the letterbox beside it. */
 export const frontStep: [number, number] = [550, 730];

@@ -55,15 +55,19 @@ export const rooms: Room[] = [
     id: "coaching",
     name: "The coach's corner",
     href: "/coaching/",
-    line: "The Liquidity Lab, and who Erkan works beside.",
+    line: "Who Erkan works beside: Zarb and the Liquidity Lab, and TMade Alex.",
   },
   { id: "film", name: "The film room", href: "/film/", line: "Every stream, short and video on the channel, by date." },
-  /* The hall off the table. "Shout-outs" is a plain word for the room: it is not a quotation of anyone. */
+  /*
+   * The hall off the table. "Shout-outs" is a plain word for the room: it is not a quotation of anyone. It is kept
+   * for Erkan, to use as Erkan likes (src/data/shoutouts.ts).
+   */
   {
     id: "shoutouts",
     name: "Shout-outs",
     href: "/shout-outs/",
-    line: "The people Erkan works beside, each on a page of their own.",
+    line: "A wall of empty frames, for Erkan to use as Erkan likes.",
+    kept: true,
   },
   {
     id: "story",

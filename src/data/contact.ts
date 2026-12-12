@@ -1,5 +1,12 @@
 /* The letterbox: where to find Erkan. Links to Erkan's own pages, and no address copied. */
 export const contact = {
+  /* The quick way in: "Contact" in the bar opens the letterbox as a window over the page. */
+  quick: {
+    button: "Contact",
+    title: "The letterbox",
+    room: { label: "Go to the letterbox", href: "/contact/" },
+  },
+
   lede: "Erkan is found on three pages of Erkan's own.",
   note: "No address is copied into this house. To reach Erkan, write on a page Erkan runs.",
   links: [

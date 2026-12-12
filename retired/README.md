@@ -12,3 +12,9 @@ Retired on 3 December 2026, when Erkan's mark, restored sharp, took their places
   story showed it. It is Erkan's, all rights reserved, like the sharp copy.
 - `src/app/tab-icon-door.svg`: the tab icon before Erkan's mark, a door standing open with the pilot light on. It was
   drawn inside `src/app/layout.tsx`; it is kept here as a file.
+
+Retired on 12 December 2026, when the tab icon became the mark with a clear ground:
+
+- `public/favicon-on-black.ico` (was `public/favicon.ico`) and `public/apple-touch-icon-on-black.png` (was
+  `public/apple-touch-icon.png`): the tab icons that showed Erkan's mark on its black square. They are Erkan's, all
+  rights reserved, like the mark itself.

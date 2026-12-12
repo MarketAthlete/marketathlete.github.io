@@ -52,6 +52,9 @@ export const DESK = {
   /** The clock on the wall. */
   clock: [0, 182, -88.3] as XYZ,
   clockR: 15,
+  /** The sign on the wall, under the clock and over the screens: its middle, and how wide and tall it is. */
+  sign: [0, 144.5, -88.6] as XYZ,
+  signSize: 38,
   /** The chair, pulled out and turned. */
   chair: [2, 0, 97] as XYZ,
   chairTurn: -150,
@@ -436,8 +439,8 @@ function buildChair(b: Bench, shades: Shade[]) {
   }
 }
 
-/* What only the desk has: the drawings on its screens, the clock's face and hands, and its own small lights. */
-function deskExtras(build: DeskBuild, { scene, thing, keep, disc, at, anisotropy }: Ctx): Extras {
+/* What only the desk has: the drawings on its screens, the clock's face and hands, the sign on the wall, and its own small lights. */
+function deskExtras(build: DeskBuild, { scene, thing, keep, disc, at, anisotropy, sign }: Ctx): Extras {
   /* The screens: each a drawing in chalk, lit from behind, under a sheet of glass that catches the room. */
   const screens = build.screens.map((s) => {
     const [c, g] = drawingBoard(1024, 576);
@@ -479,6 +482,67 @@ function deskExtras(build: DeskBuild, { scene, thing, keep, disc, at, anisotropy
     thing.add(cap);
   }
   const nyTime = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "numeric", hourCycle: "h23" });
+
+  /*
+   * The sign on the wall the desk stands against: Erkan's mark, lit by night the way a neon sign is, under the
+   * clock and over the screens. It is the site's own picture of the mark (the clear one), handed in by the page,
+   * so nothing of the mark is redrawn here and nothing is fetched from anywhere else. Its colours are shown as
+   * they are, whatever the room's light.
+   *
+   * Three flat pieces on the wall: a wide, faint round light in the mark's own cyan (the light the sign throws on
+   * the wall); the mark made soft, close round it; and the mark itself, sharp. The first two are seen only by
+   * night. Nothing moves: the light is still.
+   */
+  const signLights: MeshBasicMaterial[] = [];
+  if (sign) {
+    const S = 512;
+    const [sharpCanvas, sharpG] = drawingBoard(S);
+    sharpG.clearRect(0, 0, S, S);
+    sharpG.drawImage(sign, 0, 0, S, S);
+    /*
+     * The soft one: the mark drawn many times, each a little to one side and very faint, so its edges spread
+     * the way light does. It is done twice over, so the spread is even. The mark takes three fifths of this
+     * canvas, which leaves room all round for the light.
+     */
+    const B = 256;
+    const inset = B * 0.2;
+    const [once, onceG] = drawingBoard(B);
+    const [softCanvas, softG] = drawingBoard(B);
+    const spread = (g: CanvasRenderingContext2D, from: CanvasImageSource, x: number, y: number, w: number, r: number) => {
+      const n = 16;
+      g.clearRect(0, 0, B, B);
+      g.globalAlpha = 1 / (n + 1);
+      g.drawImage(from, x, y, w, w);
+      for (let i = 0; i < n; i += 1) {
+        const a = (i / n) * Math.PI * 2;
+        const k = i % 2 ? r : r * 0.5;
+        g.drawImage(from, x + Math.cos(a) * k, y + Math.sin(a) * k, w, w);
+      }
+      g.globalAlpha = 1;
+    };
+    spread(onceG, sign, inset, inset, B - inset * 2, B * 0.045);
+    spread(softG, once, 0, 0, B, B * 0.035);
+    const tex = (c: HTMLCanvasElement) => {
+      const t = keep(new CanvasTexture(c));
+      t.colorSpace = SRGBColorSpace;
+      t.anisotropy = anisotropy;
+      return t;
+    };
+    const [sx, sy, sz] = DESK.sign;
+    const piece = (size: number, z: number, m: MeshBasicMaterial, order: number) => {
+      const mesh = new Mesh(keep(new PlaneGeometry(size, size)), m);
+      mesh.position.set(sx, sy, z);
+      mesh.renderOrder = order;
+      thing.add(mesh);
+    };
+    const wide = keep(new MeshBasicMaterial({ map: disc, color: "#3bc0df", transparent: true, opacity: 0, depthWrite: false, blending: AdditiveBlending, toneMapped: false }));
+    const near = keep(new MeshBasicMaterial({ map: tex(softCanvas), color: "#fff", transparent: true, opacity: 0, depthWrite: false, blending: AdditiveBlending, toneMapped: false }));
+    const sharp = keep(new MeshBasicMaterial({ map: tex(sharpCanvas), transparent: true, depthWrite: false, toneMapped: false }));
+    piece(DESK.signSize * 2.6, sz - 0.3, wide, 1);
+    piece(DESK.signSize / 0.6, sz - 0.15, near, 2);
+    piece(DESK.signSize, sz, sharp, 3);
+    signLights.push(wide, near);
+  }
 
   /* The small lights: the camera's (the flame at the desk), the screen's (the pilot), and the glow behind the screens. */
   const tallyCore = new Mesh(keep(new BoxGeometry(0.62, 0.62, 0.2)), keep(new MeshBasicMaterial({ color: "#000" })));
@@ -533,6 +597,11 @@ function deskExtras(build: DeskBuild, { scene, thing, keep, disc, at, anisotropy
       biasMat.color.setStyle(p.flame);
       /* By morning the wall is in daylight, and the glow is not seen. */
       biasMat.opacity = p.night ? (p.high ? 0.5 : 0.28) : 0;
+      /* The sign is lit by night, a little brighter at High heat. By morning it hangs unlit, and is seen by daylight. */
+      if (signLights.length) {
+        signLights[0].opacity = p.night ? (p.high ? 0.3 : 0.2) : 0;
+        signLights[1].opacity = p.night ? (p.high ? 1 : 0.8) : 0;
+      }
 
       glowOfScreens.color.setStyle("#e9eef2");
       glowOfScreens.intensity = p.night ? 3 : 0.5;

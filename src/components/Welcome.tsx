@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useSyncExternalStore } from "react";
+import { site } from "@/data/site";
+import CardTop from "./CardTop";
 import { setChoice, subscribe } from "./Controls";
 import Mark from "./Mark";
 
@@ -156,6 +158,7 @@ export default function Welcome({
             </button>
             <span className="note">{forgets ? words.smallForgets : words.small}</span>
           </p>
+          <CardTop more={site.ui.moreBelow} top={site.ui.toTopOfCard} />
         </div>
       </dialog>
     </>
