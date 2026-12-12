@@ -27,6 +27,8 @@ export function subscribe(change: () => void) {
 
 export function setChoice(key: "scheme" | "heat", value: string) {
   root().dataset[key] = value;
+  /* The script that runs before the first paint may have told the browser "light" by hand: the stylesheet says it from here on. */
+  if (key === "scheme") root().style.colorScheme = "";
   if (root().dataset.remember === "no") return;
   try {
     localStorage.setItem(`${prefix}${key}`, value);

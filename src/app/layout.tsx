@@ -61,10 +61,16 @@ export const metadata: Metadata = {
   referrer: "no-referrer",
 };
 
+/*
+ * colorScheme tells the browser, before any style has arrived, that this page is dark: the house arrives in the
+ * Asia scheme for everyone. Without it a device set to light shows a white blank for a moment before the first
+ * paint. A visitor who chose New York is told apart by the small script below, which says "light" in time.
+ */
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#15120f",
+  colorScheme: "dark",
 };
 
 /* The six tone values, handed to the stylesheet. */
@@ -78,7 +84,8 @@ const tone = {
 } as CSSProperties;
 
 /* Runs before the first paint, so the page arrives in the scheme and at the heat
-   this device last chose, with no flash. It reads two words and nothing else.
+   this device last chose, with no flash (for New York it also tells the browser
+   the page is light, before the stylesheet can). It reads two words and nothing else.
    If either word is there, this visitor has been in before: the page is marked
    "arrived", and the board by the door stays shut. ?welcome=again opens it.
    (The record of changes shares this address but keeps its own word, so having
@@ -111,7 +118,7 @@ const arrive =
   `if(been()&&!again)d.dataset.arrived="";[localStorage,sessionStorage].forEach(function(S){for(var i=S.length-1;i>=0;i--){` +
   `var k=S.key(i);if(k&&k.indexOf(P)===0&&k!==A)S.removeItem(k)}})}else{` +
   `var s=localStorage.getItem(${JSON.stringify(schemeKey)}),h=localStorage.getItem(${JSON.stringify(heatKey)});` +
-  `if(s==="asia"||s==="newyork")d.dataset.scheme=s;` +
+  `if(s==="asia"||s==="newyork")d.dataset.scheme=s;if(s==="newyork")d.style.colorScheme="light";` +
   `if(h==="low"||h==="medium"||h==="high")d.dataset.heat=h;` +
   `if((s||h)&&!again)d.dataset.arrived=""}}catch(e){d.dataset.arrived=""}` +
   `try{var c=navigator.connection;if(d.dataset.heat!=="low"&&!matchMedia("(prefers-reduced-motion: reduce)").matches` +
