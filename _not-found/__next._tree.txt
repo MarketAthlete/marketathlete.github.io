@@ -1,0 +1,5 @@
+:HL["/earlier/the-sign-on-the-wall-and-a-tidier-house/_next/static/chunks/2albvenm35ytk.css","style"]
+:HL["/earlier/the-sign-on-the-wall-and-a-tidier-house/assets/erkan/mark-clear.svg","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
+0:{"b":"kNY-QXxDA3eNcBSXp4W5a","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
