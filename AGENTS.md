@@ -67,16 +67,38 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
 - No forms. The letterbox is a list of links.
 - No third-party scripts, fonts, pictures or frames. A visitor's browser asks this site for files and no other.
   Fonts are built in when the site is built.
-- No referral links, discount codes or affiliate links beyond the ones Erkan already publishes: those sit last in the
+- No referral links, discount codes or affiliate links beyond the ones Erkan already publishes: those sit in the
   Support window, exactly as published and said plainly to be referral links, and nowhere else. Nobody else's, ever.
   GitHub Pages is not for running a business, and this house is a portfolio first, never a marketing page.
-- No wallet connection, no custody, no checkout and no minting. The Support window lists pages Erkan runs. A row for
-  sending money appears only when Erkan supplies a handle, and no helper ever supplies one.
+- No wallet connection, no custody, no checkout and no minting. The Support window lists pages Erkan runs. Two
+  places in it are kept, and say so plainly: a way to give straight from one's own wallet, until Erkan gives an
+  address (it then goes in `supportHandle` in `src/data/site.ts`), and, last in the window, a code or a deal of
+  Erkan's own, until Erkan publishes one. **No helper ever supplies, invents or guesses an address, a handle or a
+  code.** The window takes no payment and holds nothing.
 - No new package without saying which one, why, and what it loads. The one beyond the framework is `three`, for the
   walk on the first screen and the desk at the top of the desk's page. It is built into the site's own files and
   loaded only there. No model, texture or font is ever fetched for it: the house is drawn from the plan's own
   numbers, and the desk is made in code. The one picture the desk uses is this site's own file of Erkan's mark,
   for the sign on its wall.
+
+## Where things are: the bar, the strip, and the way back up
+
+The house shares its bones with two sister sites, so a visitor who knows one finds the way in the others. Each
+keeps its own look. If you change any of this, keep the order.
+
+- **The bar:** the mark and the name, then a pipe and the room the visitor is in; Rooms (the plan, popped out);
+  Explore (Shout-outs and the pantry); GitHub (the home on GitHub, this site's source, what changed, the map, and
+  Preview, which shows only when the build has published a preview: `earlier.preview.there`); the scheme and the
+  heat; Support; and Contact straight after it. The words are in `src/data/site.ts` (`menus`). Each button has a
+  small picture, a file copied from Tabler Icons (never Phosphor, which a sister site uses).
+- **The strip that stays** at the foot of the screen, in this order: the cookie; the time of day, in the house's
+  voice (New York time, and which exchanges are open on their regular hours: `sill.time` in `site.ts`); Welcome;
+  the pantry; What changed; Map; "Not financial advice"; Source. Where it is wider than the screen it moves
+  sideways, and a small button at its end says so.
+- **How far down the page:** a line of flame along the bar's lower edge, and one word at the foot of the first
+  screen until the page is first moved. Both only answer the visitor's own scrolling.
+- **Back to the top:** a round button at the bottom right of the page, and one at the foot of every card or menu
+  that scrolls, once it has been scrolled. Before that, such a card says "More below".
 
 ## The walk on the first screen
 

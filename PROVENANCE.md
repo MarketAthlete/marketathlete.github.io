@@ -49,19 +49,23 @@ All rights in each page and its look are that person's, and either picture is ta
 | `public/assets/beside/zarb-page.jpg` | <https://iamzarb.com/>, Zarb's own page | 12 December 2026 | the top of the page: its name, its headline and the first lines under it. 640 by 310 |
 | `public/assets/beside/tmade-alex-page.jpg` | <https://tmadealex.github.io/>, TMade Alex's own site | 12 December 2026 | the top of the front page: the name, and the days and hours of the live streams. 640 by 310 |
 
-## The small pictures in the bar
+## The small pictures in the bar, the strip and the round buttons
 
-Five icons, copied as they are from [Tabler Icons](https://github.com/tabler/tabler-icons) (version 3.57.0, fetched
+Nine icons, copied as they are from [Tabler Icons](https://github.com/tabler/tabler-icons) (version 3.57.0, fetched
 on 12 December 2026). They are under the MIT licence, copyright Paweł Kuna: the licence is beside them, in
-`public/assets/icons/tabler/LICENSE`. Only the icons the bar uses are here.
+`public/assets/icons/tabler/LICENSE`. Only the icons the house uses are here.
 
 | File | Where the house shows it |
 | --- | --- |
 | `public/assets/icons/tabler/door.svg` | beside "Rooms" |
-| `public/assets/icons/tabler/mailbox.svg` | beside "Contact" |
+| `public/assets/icons/tabler/compass.svg` | beside "Explore" |
+| `public/assets/icons/tabler/brand-github.svg` | beside "GitHub" |
 | `public/assets/icons/tabler/heart-handshake.svg` | beside "Support" |
+| `public/assets/icons/tabler/mailbox.svg` | beside "Contact" |
 | `public/assets/icons/tabler/moon.svg` | beside "Asia", on a wide bar |
 | `public/assets/icons/tabler/sun.svg` | beside "New York", on a wide bar |
+| `public/assets/icons/tabler/arrow-up.svg` | on the round buttons that go back to the top: of the page, and of a card that scrolls |
+| `public/assets/icons/tabler/chevron-right.svg` | on the small button at the end of the strip at the foot of the screen, when the strip is wider than the screen |
 
 ## The share card
 

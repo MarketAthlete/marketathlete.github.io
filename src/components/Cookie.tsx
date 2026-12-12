@@ -2,6 +2,8 @@
 
 import { useId, useRef, useState } from "react";
 import { prefix, remembers, type Kept } from "@/data/remembers";
+import { site } from "@/data/site";
+import CardTop from "./CardTop";
 import { setChoice } from "./Controls";
 
 /*
@@ -167,6 +169,7 @@ export default function Cookie({ close }: { close: string }) {
           <p className="note">{remembers.beside.caveat}</p>
 
           <p className="cookie-sent">{remembers.sent}</p>
+          <CardTop within=".cookie-body" more={site.ui.moreBelow} top={site.ui.toTopOfCard} />
         </div>
 
         {/* The foot: the one button, and what it did. It stays in reach however short the screen is. */}

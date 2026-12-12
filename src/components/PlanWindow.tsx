@@ -4,6 +4,7 @@ import { useEffect, useId, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { rooms, type RoomId } from "@/data/rooms";
 import { site } from "@/data/site";
+import CardTop from "./CardTop";
 import Icon from "./Icon";
 import Plan from "./Plan";
 import RoomList from "./RoomList";
@@ -70,6 +71,7 @@ export default function PlanWindow() {
           </div>
           <p className="note plan-window-help">{site.ui.planHelp}</p>
           <RoomList here={here} />
+          <CardTop more={site.ui.moreBelow} top={site.ui.toTopOfCard} />
         </div>
       </dialog>
     </>

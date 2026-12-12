@@ -4,6 +4,7 @@ import { Archivo, Shantell_Sans } from "next/font/google";
 import Bar from "@/components/Bar";
 import Footer from "@/components/Footer";
 import Heat from "@/components/Heat";
+import Scroll from "@/components/Scroll";
 import Sill from "@/components/Sill";
 import { prefix, remembers } from "@/data/remembers";
 import { site } from "@/data/site";
@@ -157,6 +158,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             <Bar />
             <main id="main">{children}</main>
             <Footer />
+            <Scroll words={site.scroll} />
             <Sill />
             <Heat ember={site.tone.onDark} chalk="#efe9df" />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />

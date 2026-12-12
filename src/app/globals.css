@@ -60,11 +60,6 @@
   --lit: 0.2;
 }
 
-@media (max-width: 52rem) {
-  :root {
-    --bar-h: 6.5rem;
-  }
-}
 
 /* ---------- the page ---------- */
 
@@ -204,11 +199,67 @@ h3 {
 }
 
 .bar-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto auto auto;
+  display: flex;
   align-items: center;
-  gap: 0.45rem clamp(0.6rem, 1.8vw, 1.25rem);
+  gap: 0.45rem clamp(0.7rem, 1.4vw, 1.25rem);
   min-height: var(--bar-h);
+}
+
+/* The mark and the name, then a pipe and the room the visitor is in. It takes what room the bar has left. */
+.bar-left {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.bar-name {
+  align-self: center;
+}
+
+.bar-where {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-stretch: 80%;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.bar-pipe {
+  margin-right: 0.55rem;
+  font-weight: 400;
+  color: var(--ink-note);
+}
+
+/* Words for a screen reader only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * How far down the page the visitor is: a line of flame along the bar's lower edge. It grows as the page is
+ * read, and only as the visitor scrolls (Scroll.tsx sets --read from 0 to 1).
+ */
+.bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--flame);
+  transform: scaleX(var(--read, 0));
+  transform-origin: left;
+  pointer-events: none;
 }
 
 .bar-name {
@@ -445,57 +496,67 @@ h3 {
   transform: rotate(52deg);
 }
 
-@media (max-width: 52rem) {
-  /* On a phone: the name, Rooms, Support and Contact on one line; the scheme and the heat on the next. */
-  .bar-inner {
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
-    grid-template-areas: "name rooms support contact" "controls controls controls controls";
-    padding-block: 0.55rem;
+/* A bar that is not wide enough for every word: the two menus are their pictures alone, and the scheme has no pictures. */
+@media (max-width: 88rem) {
+  .bar-menu > span:not(.icon) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
-  .bar-name {
-    grid-area: name;
+  .bar-menu .icon {
+    width: 1.35rem;
+    height: 1.35rem;
+    opacity: 1;
   }
 
-  .bar-rooms {
-    grid-area: rooms;
-  }
-
-  .bar-contact {
-    grid-area: contact;
-  }
-
-  .bar-support {
-    grid-area: support;
-  }
-
-  /* The scheme's two small pictures are for a wide bar: here the words stand alone, so both choices fit. */
   .choice .icon {
     display: none;
   }
+}
+
+/* Narrower still: two lines. The name, the room and the five buttons on the first; the scheme and the heat on the next. */
+@media (max-width: 68rem) {
+  :root {
+    --bar-h: 6.5rem;
+  }
+
+  .bar-inner {
+    flex-wrap: wrap;
+    padding-block: 0.55rem;
+  }
 
   .controls {
-    grid-area: controls;
+    order: 10;
+    flex: 1 0 100%;
     justify-content: space-between;
   }
 
-  .choice span {
-    padding-inline: 0.36rem;
-    font-size: 0.875rem;
+  .bar-menu > span:not(.icon) {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .bar-menu .icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    opacity: 0.85;
   }
 }
 
-@media (max-width: 34rem) {
-  /* On a narrow phone each button is its picture with its word under it, so three of them fit beside the name. */
-  .bar-inner {
-    column-gap: 0.75rem;
+@media (max-width: 60rem) {
+  .bar-where {
+    display: none;
   }
+}
 
-  .bar-name {
-    gap: 0.45rem;
-    font-size: 1rem;
-  }
-
+/* A phone: each button is its picture with its word under it, so five fit beside the name. */
+@media (max-width: 52rem) {
   .bar-button {
     flex-direction: column;
     gap: 0.1rem;
@@ -505,10 +566,60 @@ h3 {
     line-height: 1.15;
   }
 
-  .bar-button .icon {
+  .bar-button .icon,
+  .bar-menu .icon {
     width: 1.3rem;
     height: 1.3rem;
     opacity: 1;
+  }
+
+  .choice span {
+    padding-inline: 0.36rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* A narrow phone: the name stands on two lines, and the buttons' words are a size smaller. */
+@media (max-width: 34rem) {
+  .bar-inner {
+    column-gap: 0.5rem;
+    justify-content: space-between;
+  }
+
+  .bar-left {
+    flex: 0 1 auto;
+  }
+
+  .bar-name {
+    gap: 0.45rem;
+    font-size: 0.9375rem;
+    line-height: 1.02;
+  }
+
+  .bar-name-words {
+    width: min-content;
+    white-space: normal;
+  }
+
+  .bar-button {
+    font-size: 0.6875rem;
+  }
+}
+
+/* Narrower than most phones: the buttons are their pictures alone. Each still has its name for a screen reader. */
+@media (max-width: 24.3rem) {
+  .bar-button > span:not(.icon) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .bar-button .icon,
+  .bar-menu .icon {
+    width: 1.45rem;
+    height: 1.45rem;
   }
 }
 
@@ -2165,6 +2276,138 @@ details.more > summary {
   gap: 0.3rem;
 }
 
+/* A menu in the bar opens as a small window: a short list of doors, one under the other. */
+.menu-window {
+  width: min(30rem, calc(100vw - 2rem));
+}
+
+.welcome-doors.menu-doors {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* A place kept in the Support window: its heading, then the kept place, drawn as every kept place is. */
+.support-kept .kept {
+  font-size: 1rem;
+}
+
+/*
+ * The foot of a card that scrolls. It is the last thing inside the part that scrolls and stays at that part's
+ * foot: "More below" until the card is first moved, then a round button back to the card's top.
+ */
+.card-top {
+  position: sticky;
+  bottom: 0.4rem;
+  z-index: 2;
+  height: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.card-top > * {
+  pointer-events: auto;
+}
+
+.card-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem 0.25rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font-family: var(--hand);
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+/*
+ * Back to the top: a round button in the flame, with the words' own colour on it. The page's stands at the bottom
+ * right, above the strip, once the visitor is well down the page. A card's stands at the card's foot.
+ */
+.to-top {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--flame-fill);
+  color: var(--on-flame);
+  cursor: pointer;
+}
+
+.to-top .icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.to-top:hover {
+  filter: brightness(1.08);
+}
+
+.to-top-card {
+  width: 2.375rem;
+  height: 2.375rem;
+}
+
+.to-top-page {
+  position: fixed;
+  right: max(0.9rem, calc(var(--gutter) / 2));
+  bottom: calc(var(--sill-h) + env(safe-area-inset-bottom, 0px) + 0.9rem);
+  z-index: 18;
+  visibility: hidden;
+}
+
+:root[data-far] .to-top-page {
+  visibility: visible;
+}
+
+/*
+ * At the foot of the first screen: one word in the hand, with the pilot's dot, where a page has more below. It
+ * goes once the page is first moved. It is a note, not a button, and it never moves by itself.
+ */
+.scroll-cue {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--sill-h) + env(safe-area-inset-bottom, 0px) + 0.7rem);
+  z-index: 15;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0.7rem 0.3rem;
+  background: var(--ground);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font-family: var(--hand);
+  font-size: 1rem;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+:root[data-tall]:not([data-scrolled]) .scroll-cue {
+  display: inline-flex;
+}
+
+.scroll-cue-mark {
+  width: 0.95rem;
+  height: 0.7rem;
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media print {
+  .scroll-cue,
+  .to-top-page {
+    display: none;
+  }
+}
+
 /* ---------- the list of rooms ---------- */
 
 .room-list li {
@@ -2767,14 +3010,69 @@ a.jar:hover::before {
   font-size: 0.9375rem;
 }
 
+.sill-frame {
+  position: relative;
+}
+
 .sill-inner {
   height: var(--sill-h);
   display: flex;
   align-items: center;
-  gap: clamp(0.9rem, 2.6vw, 1.9rem);
+  gap: clamp(0.9rem, 2.2vw, 1.7rem);
   white-space: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+/* The time of day, in the house's voice. The time itself is in the ink of the page; the words round it are softer. */
+.sill-inner > .sill-time {
+  color: var(--ink-soft);
+}
+
+.sill-time time {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The small button at the strip's end, while there is more to the right: it stands on the page's own ground. */
+.sill-more {
+  position: absolute;
+  right: calc(var(--gutter) - 0.35rem);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: var(--ground);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sill-more[hidden] {
+  display: none;
+}
+
+/* The strip fades into the ground just before the button, so a word cut off there reads as "more". */
+.sill-more::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: -1px;
+  bottom: -1px;
+  width: 1.5rem;
+  background: linear-gradient(to right, transparent, var(--ground));
+  pointer-events: none;
+}
+
+/* A window that opens from the strip sets its own type again. */
+.sill-window {
+  white-space: normal;
+  font-stretch: 100%;
+  font-weight: 400;
+  font-size: 1.0625rem;
 }
 
 .sill-inner::-webkit-scrollbar {
@@ -3009,9 +3307,13 @@ a.jar:hover::before {
     display: none;
   }
 
-  /* On a phone the sill is full: its doors stand a little closer, so the cookie fits beside them. */
+  /* On a phone the sill is full: its doors stand a little closer, and the line about the time says less. */
   .sill-inner {
     gap: 0.75rem;
+  }
+
+  .sill-time-open {
+    display: none;
   }
 }
 

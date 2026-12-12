@@ -139,12 +139,67 @@ export const site = {
     smallForgets: "The house has been asked not to remember, so these two choices last for this visit.",
   },
 
-  /* The sill: a thin strip that stays at the foot of the screen, for what should never be far away. */
+  /*
+   * The sill: a thin strip that stays at the foot of the screen, for what should never be far away. In order:
+   * the cookie, the time of day, Welcome, the pantry ("Lost?"), What changed, Map, "Not financial advice", Source.
+   */
   sill: {
     label: "Always near",
+    /*
+     * The time of day, in the house's voice: the part of the day in New York, the time there, and which
+     * exchanges are open on their regular hours (the same clock as in the desk's room; it knows no holidays).
+     * {a}, {b} and {c} are the names of the exchanges that are open.
+     */
+    time: {
+      label: "The clock of the trading day, in the desk's room.",
+      parts: { night: "Night", morning: "Morning", afternoon: "Afternoon", evening: "Evening" },
+      place: "in New York",
+      one: "{a} is open.",
+      two: "{a} and {b} are open.",
+      three: "{a}, {b} and {c} are open.",
+      none: "The exchanges are closed.",
+      href: "/desk/#clock",
+    },
     changelog: { label: "What changed", href: "https://marketathlete.github.io/changelog-astro-public/" },
     map: { label: "Map", href: "https://marketathlete.github.io/changelog-astro-public/map/" },
+    /* Opens the risk line, with Erkan's own words on it. */
+    advice: { label: "Not financial advice", title: "Not financial advice" },
     source: { label: "Source", wide: " on GitHub", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
+    /* The small button at the strip's end, when the strip is wider than the screen. */
+    more: "More in this strip",
+  },
+
+  /*
+   * The two menus in the bar. Each opens as a window.
+   *   Explore  the two rooms that are easy to miss. They are named by their ids in rooms.ts.
+   *   GitHub   where the home is kept, and what was done to it. "Preview" is shown only when a preview of the
+   *            next version of the house has been published beside it (the build knows: src/data/earlier.ts).
+   */
+  menus: {
+    explore: {
+      label: "Explore",
+      title: "Explore",
+      lead: "Two rooms that are easy to miss.",
+      rooms: ["shoutouts", "pantry"],
+    },
+    github: {
+      label: "GitHub",
+      title: "On GitHub",
+      lead: "Where Erkan's home is kept, and the record of what was done to it.",
+      items: [
+        { name: "Erkan's home on GitHub", line: "The MarketAthlete organisation: every shelf of the home.", href: "https://github.com/MarketAthlete" },
+        { name: "The source of this house", line: "Every file the house is built from.", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
+        { name: "What changed, and when", line: "Everything done to the house, in plain words, newest first.", href: "https://marketathlete.github.io/changelog-astro-public/" },
+        { name: "The map", line: "Every place in the home, with a picture of each.", href: "https://marketathlete.github.io/changelog-astro-public/map/" },
+      ],
+      preview: { name: "Preview", line: "What is being made ready for the house. It is not live yet, and it may change.", href: "/preview/" },
+    },
+  },
+
+  /* The marks of the page's own scroll: the word at the foot of the first screen, and the round button. */
+  scroll: {
+    cue: "Scroll",
+    top: "Back to the top",
   },
 
   /* The two schemes, named for two sessions of the trading day: the two Erkan hosts. */
@@ -194,6 +249,11 @@ export const site = {
     /* The record in the story, when it is a hallway. */
     hallHint: "Scroll to walk along the record, to the door kept for Erkan.",
     lost: "Lost?",
+    /* After the name in the bar, for a screen reader: "You are in" and then the room. */
+    youAreIn: "You are in",
+    /* At the foot of a card that scrolls: before it has been scrolled, and the round button once it has. */
+    moreBelow: "More below",
+    toTopOfCard: "Back to the top of this card",
     read: "read",
     holding: "The house is being made ready.",
   },
