@@ -78,9 +78,18 @@ Only three files touch the browser's storage:
 - The drawing is made of the site's own materials. Here it is chalk: an outline and five chips, in the colour of
   the words beside it. A site that copies the pattern draws its own.
 
+## A welcome, when nothing may be kept
+
+A site that greets a first visit needs to know a visit that is already under way, or it greets every page. This
+house keeps nothing to know it. The small script that runs before the first paint asks the browser two things: was
+this page reloaded or come back to, and was an earlier page in this tab a page of the house. If either is so, the
+visit is under way and the welcome stays shut. Otherwise it opens, once. Where a browser cannot say, the welcome
+opens again, which is the gentler mistake.
+
 ## What is not solved yet
 
 The record of changes at this address is built from a kit that other homes share, and the kit does not read the
-answer or the browser's signal. So after a visitor asks this house not to remember, opening the record keeps its
-two items again, until the house is next opened and clears them. The card says so in plain words. The lasting fix
-is in the kit: read `<prefix>remember` and the signal before keeping anything.
+answer or the browser's signal: it keeps its two items while a visit is under way. Its own settings (`org.js`) clear
+them at the start of each new visit once the visitor has asked not to be remembered, and so does the house, so they
+do not outlast the next visit. The card says so in plain words. The lasting fix is in the kit: read
+`<prefix>remember` and the signal before keeping anything.

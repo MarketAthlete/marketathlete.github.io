@@ -97,6 +97,8 @@ export interface Ctx {
   /** Centimetres to the scene's own measure, for a light's place. */
   at(p: XYZ): Vector3;
   anisotropy: number;
+  /** Erkan's mark, as this site's own picture of it, when the page could hand it in: for the sign on the wall. */
+  sign: CanvasImageSource | null;
 }
 
 /** What a thing does when the colours change, and just before each picture. */
@@ -161,7 +163,7 @@ function studio(p: Paint) {
 
 const fires: Record<Kind, () => Fire> = { desk: deskFire };
 
-export function build(canvas: HTMLCanvasElement, kind: Kind, words: { name: string }, hand: string, first: Paint): Stage {
+export function build(canvas: HTMLCanvasElement, kind: Kind, words: { name: string; sign?: CanvasImageSource | null }, hand: string, first: Paint): Stage {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
   renderer.outputColorSpace = SRGBColorSpace;
   /* The tone a product is shown in: colours stay what they are, and only the brightest lights are eased. */
@@ -351,7 +353,7 @@ export function build(canvas: HTMLCanvasElement, kind: Kind, words: { name: stri
   sun.shadow.radius = 5;
   scene.add(over, over.target, fill, sun, sun.target);
 
-  const extras = fire.extras({ scene, thing, keep, disc: keep(glowDisc()), at, anisotropy });
+  const extras = fire.extras({ scene, thing, keep, disc: keep(glowDisc()), at, anisotropy, sign: words.sign ?? null });
 
   let width = 1;
   let height = 1;

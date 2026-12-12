@@ -1202,6 +1202,22 @@ a.plan-room:focus-visible .plan-light {
   fill: var(--pilot);
 }
 
+/* The sign on the wall of the drawing: Erkan's mark as it is. By night a soft copy lies under it, as its light. */
+.sketch-sign-glow {
+  filter: blur(7px) brightness(1.25) saturate(1.35);
+  opacity: 0.9;
+}
+
+:root[data-scheme="newyork"] .sketch-sign-glow {
+  display: none;
+}
+
+@media print {
+  .sketch-sign-glow {
+    display: none;
+  }
+}
+
 .sketch-glow {
   fill: var(--ink);
   opacity: 0.14;
