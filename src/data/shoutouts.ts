@@ -1,27 +1,53 @@
 /*
- * Shout-outs: the people Erkan works beside. ("Shout-outs" is a plain word for the room. It is not a quotation.)
+ * Shout-outs: a room kept for Erkan, to use as Erkan likes. ("Shout-outs" is a plain word for the room. It is not
+ * a quotation.) It is the hall off the table, with frames on its wall that hang empty until Erkan names someone.
  *
- * Each person is here by three things, and nothing else:
- *   own     one line from a page that person runs, word for word, with the page and the day it was read there
- *   beside  one plain line saying how Erkan's own pages join the two of them
- *   said    the line of Erkan's that says so (from said.ts)
- * and by links to pages that person runs. None of their figures is repeated, and their work is theirs to tell.
+ * The two people Erkan works beside, Zarb and TMade Alex, are in the coach's corner (coaching.ts), each in one
+ * place. This room points there.
  *
- * TO ADD SOMEONE: copy one entry in `people`, change the words, and save. The room, the small list on the desk
- * and the card that opens on the way out all read this list, so nothing else needs touching. Only add someone
- * Erkan's own pages name.
+ * WHEN ERKAN NAMES SOMEONE FOR THIS WALL: add an entry to `people` below, in the shape of the ones in
+ * coaching.ts, and save. The room shows it, and nothing else needs touching. Take `kept: true` off the room in
+ * rooms.ts when Erkan says the room is furnished.
+ *
+ * A person is here by a few things, and nothing else: one line from a page that person runs, word for word, with
+ * the page and the day it was read; one or two plain lines saying how Erkan's own pages join the two of them; the
+ * lines of Erkan's that say so (from said.ts); and links to pages that person runs. None of their figures is
+ * repeated, and their work is theirs to tell.
  */
-import { said, type Said } from "./said";
+import type { Said } from "./said";
 
-export interface OwnLine {
-  /** The words, exactly as they stand on that person's own page. A line may be cut at its own words. */
-  text: string;
+/** Where a thing was read: the page, its address, and the day. */
+export interface ReadOn {
   /** The page, in a word or two. */
   where: string;
   /** The address of that page. */
   href: string;
-  /** The day the line was read on that page, as YYYY-MM-DD. */
+  /** The day it was read there, as YYYY-MM-DD. */
   readOn: string;
+}
+
+export interface OwnLine extends ReadOn {
+  /** The words, exactly as they stand on that person's own page. A line may be cut at its own words. */
+  text: string;
+}
+
+/** A small still of a person's own page, as a preview. It is that person's page, and it is linked to it. */
+export interface PageStill extends ReadOn {
+  /** This site's own copy of the still (it is listed in PROVENANCE.md). */
+  src: string;
+  width: number;
+  height: number;
+  /** What the picture shows, for someone who cannot see it. */
+  alt: string;
+  /** The line under the picture. */
+  caption: string;
+}
+
+export interface PageLink {
+  label: string;
+  href: string;
+  /** Where the house read this address, when it is not plain from the address itself. */
+  from?: ReadOn;
 }
 
 export interface Friend {
@@ -30,64 +56,28 @@ export interface Friend {
   name: string;
   /** What that person runs, in a word or two. */
   what: string;
+  /** One or two plain lines: how Erkan's own pages join the two of them. */
+  beside: string[];
   own: OwnLine;
-  beside: string;
-  said: Said;
-  /** Pages that person runs. The first is the one the desk's small list points to. */
-  links: { label: string; href: string }[];
+  still?: PageStill;
+  /** Pages that person runs. The first is the one a small list points to. */
+  links: PageLink[];
+  /** The lines of Erkan's that say so. */
+  said: Said[];
+  /** A last small line, where one is needed. */
+  note?: string;
 }
 
 export const shoutouts = {
-  lede: "The people Erkan works beside, each on a page of their own. Their work is theirs to tell.",
-  /* Erkan's own post that names both of them. */
-  said: said.namesBoth,
+  lede: "A room kept for Erkan, to use as Erkan likes.",
+  kept: "This wall, and the frames on it, for whoever Erkan wants to name, in Erkan's own words.",
 
-  peopleTitle: "Who is in this room",
-  people: <Friend[]>[
-    {
-      id: "tmade-alex",
-      name: "TMade Alex",
-      what: "TraderMade",
-      own: {
-        text: "Futures trader, streamer and host of TMade.",
-        where: "TMade Alex's own site",
-        href: "https://tmadealex.github.io/",
-        readOn: "2026-12-11",
-      },
-      beside: "Erkan hosts the Asia session with TraderMade, TMade Alex's community.",
-      said: said.xBio,
-      links: [
-        { label: "TMade Alex's own site", href: "https://tmadealex.github.io/" },
-        { label: "TMade Alex on YouTube", href: "https://www.youtube.com/@TMadeAlex" },
-        { label: "TMade Alex on X", href: "https://x.com/TMadeAlex" },
-      ],
-    },
-    {
-      id: "zarb",
-      name: "Zarb",
-      what: "The Liquidity Lab",
-      own: {
-        text: "A group mentorship for serious prop firm traders",
-        where: "Zarb's own page",
-        href: "https://iamzarb.com/",
-        readOn: "2026-12-11",
-      },
-      beside: "Erkan's bio names Erkan as a trading coach for the Liquidity Lab.",
-      said: said.instagramBio,
-      links: [
-        { label: "Zarb's own page", href: "https://iamzarb.com/" },
-        { label: "Zarb on X", href: "https://x.com/iamzarb" },
-      ],
-    },
-  ],
-  note: "A line in quotation marks under a name is from that person's own page, read on the day shown. None of their figures is repeated in this house.",
+  /* Empty until Erkan names someone. */
+  people: <Friend[]>[],
 
-  /* The same people, small, on the desk. */
-  small: {
-    title: "Shout-outs",
-    lead: "The people Erkan works beside.",
-    more: { label: "The whole room", href: "/shout-outs/" },
+  /* Where the two people Erkan works beside are. */
+  elsewhere: {
+    text: "Zarb and TMade Alex, the people Erkan works beside, are in the coach's corner.",
+    link: { label: "Go to the coach's corner", href: "/coaching/#beside" },
   },
-
-  kept: "A frame on this wall for whoever Erkan names next.",
 };

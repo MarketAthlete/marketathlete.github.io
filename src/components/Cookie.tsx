@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { prefix, remembers, type Kept } from "@/data/remembers";
+import { site } from "@/data/site";
+import CardTop from "./CardTop";
 import { setChoice } from "./Controls";
 
 /*
@@ -76,12 +78,6 @@ export default function Cookie({ close }: { close: string }) {
   const id = useId();
   const [now, setNow] = useState<Now | null>(null);
   const [said, setSaid] = useState("");
-  const state = useRef<HTMLParagraphElement>(null);
-
-  /* What the button did is said under it: bring that line into view, at once and without any movement to watch. */
-  useEffect(() => {
-    if (said) state.current?.scrollIntoView({ block: "nearest" });
-  }, [said]);
 
   function open() {
     setNow(read());
@@ -146,7 +142,7 @@ export default function Cookie({ close }: { close: string }) {
           if (e.target === ref.current) ref.current?.close();
         }}
       >
-        <div className="window-inner">
+        <div className="cookie-head">
           <div className="window-head">
             <h2 id={id} className="cookie-title">
               <CookieDrawing className="cookie cookie-big" />
@@ -156,6 +152,10 @@ export default function Cookie({ close }: { close: string }) {
               {close}
             </button>
           </div>
+        </div>
+
+        {/* The list. It scrolls by itself when the screen is short; the keyboard can reach it. */}
+        <div className="cookie-body" tabIndex={0} role="group" aria-label={remembers.title}>
           <p className="window-lead">{remembers.lead}</p>
 
           <ul className="cookie-list">
@@ -169,7 +169,11 @@ export default function Cookie({ close }: { close: string }) {
           <p className="note">{remembers.beside.caveat}</p>
 
           <p className="cookie-sent">{remembers.sent}</p>
+          <CardTop within=".cookie-body" more={site.ui.moreBelow} top={site.ui.toTopOfCard} />
+        </div>
 
+        {/* The foot: the one button, and what it did. It stays in reach however short the screen is. */}
+        <div className="cookie-foot">
           {mode === "signal" ? <p className="cookie-state">{remembers.signal}</p> : null}
           {mode === "blocked" ? <p className="cookie-state">{remembers.blocked}</p> : null}
           {mode === "remembers" || mode === "asked" ? (
@@ -179,7 +183,7 @@ export default function Cookie({ close }: { close: string }) {
               </button>
             </p>
           ) : null}
-          <p className="cookie-state" role="status" ref={state}>
+          <p className="cookie-state" role="status">
             {said || (mode === "asked" ? remembers.standing : "")}
           </p>
         </div>

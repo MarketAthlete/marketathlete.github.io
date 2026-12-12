@@ -314,7 +314,7 @@ export function raise(kept: Partial<Record<PlanRoom, boolean>>): House {
     for (const [i, x] of [828, 846, 864, 886].entries()) stool(x + 5, y + 4, 4.5, h + 2 + 8 + (i % 2) * 4, h + 2);
   }
 
-  /* The hall: two frames hung on the wall, one for each person in Shout-outs. */
+  /* The hall: frames hung on the wall. They hang empty, kept for whoever Erkan names. */
   for (const [x, y, w, d] of frames) block(x, y - 4, w, d - 3, 24, 30);
 
   /* The story: a chair and a small table, set aside for Erkan. */

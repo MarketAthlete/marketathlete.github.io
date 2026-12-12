@@ -16,7 +16,7 @@ export const desk = {
   scene: {
     title: "The desk, up close",
     hint: "Scroll to come up to the desk.",
-    note: "A desk drawn for this house, in code. It is not a picture of Erkan's own desk, and its screens show no market.",
+    note: "A desk drawn for this house, in code. It is not a picture of Erkan's own desk, and its screens show no market. The sign on its wall is Erkan's own mark.",
     stops: [
       {
         id: "screens",

@@ -1,6 +1,7 @@
 # Provenance: where every picture in this house came from
 
-Every picture here is **Erkan's own**, fetched from a page Erkan runs and copied into this repository so that a
+Every picture here is **Erkan's own**, except the two stills and the five small icons that have sections of their
+own below. Erkan's pictures were fetched from a page Erkan runs and copied into this repository so that a
 visitor's browser asks this site for its files and no other. All rights in them are Erkan's. They are outside any
 licence this repository may one day carry, and Erkan can have any of them taken down by saying so.
 
@@ -26,13 +27,45 @@ morning. The day Erkan has an original file, it replaces these. The mark and all
 
 | File | Made from | What it is | Where the house shows it |
 | --- | --- | --- | --- |
-| `public/assets/erkan/mark.svg` | the avatar of <https://www.youtube.com/@marketathlete>, restored as a drawing | the Market Athlete mark: a cyan ring holding rising bars, two red and one cyan, with a tick that is also an arrow, on black | in the Asia scheme (night), lit like a neon sign: beside the name in the bar; on the board by the door; at the foot; in the story. Also the tab icon, in both schemes |
-| `public/assets/erkan/mark-clear.svg` | `logo/clear/market-athlete-mark-clear.svg` in Erkan's `brand-assets` repository (its branch `alfred/a-clear-mark`, commit `377fc7c`), copied as it is on 11 December 2026. That file is the drawing above with one line removed (the black square) and the frame drawn closer round the mark, made on 8 December 2026 | the same mark with a clear ground: no shape and no colour changed | in the New York scheme (morning), standing on the steel: beside the name in the bar; on the board by the door; at the foot; in the story. In the Asia scheme a soft copy of it lies over the mark on black, as the sign's glow |
+| `public/assets/erkan/mark.svg` | the avatar of <https://www.youtube.com/@marketathlete>, restored as a drawing | the Market Athlete mark: a cyan ring holding rising bars, two red and one cyan, with a tick that is also an arrow, on black | in the Asia scheme (night), as a sign lit on its black square: large, in the story |
+| `public/assets/erkan/mark-clear.svg` | `logo/clear/market-athlete-mark-clear.svg` in Erkan's `brand-assets` repository (commit `377fc7c`), copied as it is on 11 December 2026. That file is the drawing above with one line removed (the black square) and the frame drawn closer round the mark, made on 8 December 2026 | the same mark with a clear ground: no shape and no colour changed | every small mark in the house, in both schemes: beside the name in the bar, on the board by the door, at the foot, at the middle of the clock in the desk's room, and the tab icon. By night a soft copy of it lies under the sharp one, as its light. It is also the sign on the wall behind the desk, and, by morning, the sign in the story |
 | `public/assets/erkan/mark-1024.png` | the drawing above, 1024 × 1024 | the same mark | what a search engine is told is the logo of Market Athlete |
-| `public/favicon.ico` | the drawing above, at 16, 32 and 48 px | the same mark | the tab icon, where a browser does not take a drawing |
-| `public/apple-touch-icon.png` | the drawing above, at 180 px | the same mark | the icon when the house is added to a phone's home screen |
+| `public/favicon.ico` | `logo/clear/market-athlete-mark-clear-64.png` in Erkan's `brand-assets` repository (commit `c4a6f62`), made smaller to 16, 32 and 48 px on 12 December 2026 | the mark with a clear ground | the tab icon, where a browser does not take a drawing |
+| `public/apple-touch-icon.png` | `logo/clear/market-athlete-mark-clear-256.png` in the same repository, made smaller to 180 px on 12 December 2026 | the mark with a clear ground | the icon when the house is added to a phone's home screen (a phone fills the clear ground with its own colour) |
 
 The soft copy fetched on 2 December 2026, `public/assets/erkan/mark.jpg`, is kept in `retired/`.
+The tab icons that showed the mark on its black square until 12 December 2026 are kept there too
+(`retired/public/favicon-on-black.ico`, `retired/public/apple-touch-icon-on-black.png`).
+
+## Stills of two other people's pages
+
+These two pictures are **not Erkan's**. Each is a small still of the top of a page that the person named runs,
+taken by a helper on **12 December 2026** with nothing signed in, and shown in the coach's corner as a preview of
+that page, linked to it. Each is cut off above any figure the page gives, so none of their figures is repeated here.
+All rights in each page and its look are that person's, and either picture is taken down the day that person says so.
+
+| File | A still of | Taken | What it shows |
+| --- | --- | --- | --- |
+| `public/assets/beside/zarb-page.jpg` | <https://iamzarb.com/>, Zarb's own page | 12 December 2026 | the top of the page: its name, its headline and the first lines under it. 640 by 310 |
+| `public/assets/beside/tmade-alex-page.jpg` | <https://tmadealex.github.io/>, TMade Alex's own site | 12 December 2026 | the top of the front page: the name, and the days and hours of the live streams. 640 by 310 |
+
+## The small pictures in the bar, the strip and the round buttons
+
+Nine icons, copied as they are from [Tabler Icons](https://github.com/tabler/tabler-icons) (version 3.57.0, fetched
+on 12 December 2026). They are under the MIT licence, copyright Paweł Kuna: the licence is beside them, in
+`public/assets/icons/tabler/LICENSE`. Only the icons the house uses are here.
+
+| File | Where the house shows it |
+| --- | --- |
+| `public/assets/icons/tabler/door.svg` | beside "Rooms" |
+| `public/assets/icons/tabler/compass.svg` | beside "Explore" |
+| `public/assets/icons/tabler/brand-github.svg` | beside "GitHub" |
+| `public/assets/icons/tabler/heart-handshake.svg` | beside "Support" |
+| `public/assets/icons/tabler/mailbox.svg` | beside "Contact" |
+| `public/assets/icons/tabler/moon.svg` | beside "Asia", on a wide bar |
+| `public/assets/icons/tabler/sun.svg` | beside "New York", on a wide bar |
+| `public/assets/icons/tabler/arrow-up.svg` | on the round buttons that go back to the top: of the page, and of a card that scrolls |
+| `public/assets/icons/tabler/chevron-right.svg` | on the small button at the end of the strip at the foot of the screen, when the strip is wider than the screen |
 
 ## The share card
 

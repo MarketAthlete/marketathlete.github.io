@@ -1,5 +1,7 @@
+import Beside from "@/components/Beside";
 import Cite from "@/components/Cite";
 import Kept from "@/components/Kept";
+import Leave from "@/components/Leave";
 import Line from "@/components/Line";
 import RoomHead from "@/components/RoomHead";
 import { coaching } from "@/data/coaching";
@@ -10,7 +12,7 @@ export const metadata = roomMeta("coaching");
 
 /* The coach's corner. */
 export default function CoachsCorner() {
-  const { lab, beside, mind } = coaching;
+  const { beside, mind } = coaching;
   const cut = coaching.lede.text.indexOf(". ") + 1;
   const first = coaching.lede.text.slice(0, cut);
   const rest = coaching.lede.text.slice(cut + 1);
@@ -36,41 +38,22 @@ export default function CoachsCorner() {
             <p key={p}>{p}</p>
           ))}
         </div>
-        <div className="set" style={{ maxWidth: "44rem", marginTop: "1.25rem" }}>
-          <h3>{lab.title}</h3>
-          <p>{lab.text}</p>
-          <Line s={lab.said} size="small" />
-          <p>
-            <a href={lab.link.href} rel="noopener noreferrer" className="link">
-              {lab.link.label}
-            </a>
-          </p>
-          <p className="note">{lab.note}</p>
-        </div>
       </section>
 
-      <section className="band frame">
+      {/* One place for each person. Every link leads out of the house, past the card on the way out. */}
+      <section className="band frame" id="beside">
         <h2>{beside.title}</h2>
         <p className="lead">{beside.lead}</p>
-        <div className="sets">
-          {beside.people.map((p) => (
-            <div className="set" key={p.name}>
-              <h3>{p.name}</h3>
-              <p className="what">{p.what}</p>
-              <p>
-                {p.links.map((l, i) => (
-                  <span key={l.href}>
-                    {i ? ". " : ""}
-                    <a href={l.href} rel="noopener noreferrer" className="link">
-                      {l.label}
-                    </a>
-                  </span>
-                ))}
-              </p>
-              <Line s={p.said} size="small" />
-            </div>
-          ))}
-        </div>
+        <Leave words={site.leave}>
+          <div className="besides">
+            {beside.people.map((p) => (
+              <Beside key={p.id} p={p} />
+            ))}
+          </div>
+        </Leave>
+        <p className="note" style={{ marginTop: "1.25rem" }}>
+          {beside.note}
+        </p>
       </section>
 
       <section className="band frame">

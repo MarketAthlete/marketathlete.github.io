@@ -27,10 +27,12 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
   risk line beside them. Promise no result. What Erkan trades by is named and pointed to where Erkan teaches it; how
   it works is never written up here.
 - **Other people.** Erkan's partners are linked to pages they run themselves (TMade Alex's own site among them, since
-  2 December 2026). None of their figures is repeated, and nobody else is written about. Since 11 December 2026
-  they have a room, Shout-outs (a plain word for the room, not a quotation of anyone): `src/data/shoutouts.ts`.
-  Each person there has one line from a page that person runs, word for word, with the page and the day it was
-  read. Add someone only if Erkan's own pages name them, and read the line on their page yourself first.
+  2 December 2026). None of their figures is repeated, and nobody else is written about. Each has one place, in the
+  coach's corner (`src/data/coaching.ts`): one line from a page that person runs, word for word, with the page and
+  the day it was read; a small still of that page, cut off above any figure it gives; and links to pages that person
+  runs. An address (an Instagram, say) is added only if it is on a page of that person's own, and says which. Read
+  the line and the address on their page yourself first. Shout-outs (a plain word for the room, not a quotation of
+  anyone) is a room kept for Erkan, to use as Erkan likes: `src/data/shoutouts.ts`. Do not fill it.
 - `ready` and `indexable` in `src/data/site.ts` were set on Erkan's word on 2 December 2026. Change either only when
   Erkan asks.
 - If you are unsure what Erkan wants, say so and stop. Do not guess, and do not fill the gap.
@@ -42,14 +44,21 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
 - Leave the pages, the plan, the components, the styles, the workflow and the scripts alone unless you are asked to
   change them by name. If a request seems to need it, say what you would change and why, before you change it.
 - Pictures are files in `public/assets/`, and each is listed in `PROVENANCE.md` with the page it came from and the
-  day it was fetched. They are Erkan's own. Never link a picture from another website.
+  day it was fetched. They are Erkan's own, except two stills of other people's pages (in the coach's corner) and
+  the small icons in the bar (Tabler, MIT): `PROVENANCE.md` says so for each. Never link a picture from another
+  website.
+- Every small mark in the house, and the tab icon, is Erkan's mark with a clear ground. The mark on its black square
+  is the sign in the story, by night. Never recolour, crop or move the mark.
 
 ## Never add these
 
 - No tracking of any kind: no analytics, no pixels, no fingerprinting, no cookies. (The cookie in the corner of
   every page is a drawing. It opens the list of what the house keeps.)
 - The device is asked to remember two choices, the scheme and the heat, and nothing else. Add nothing to that. The
-  welcome on a first visit knows a returning visitor by those two choices alone.
+  welcome on a first visit knows a returning visitor by those two choices alone. (The record of changes shares
+  this address and keeps its own word, so each of the two shows its own welcome on a first visit there.) When the
+  house may not remember, the welcome greets each visit once: the small script in `src/app/layout.tsx` tells a
+  visit that is under way from what the browser itself knows, and keeps nothing to do it.
 - **The list is the truth.** Everything kept on a device is listed in `src/data/remembers.ts` by its real name, and
   the cookie's card shows that list. If a change would keep anything new, put it on the list first, and say so.
   When a visitor asks the house not to remember, or the browser sends the Global Privacy Control signal, the
@@ -58,15 +67,38 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
 - No forms. The letterbox is a list of links.
 - No third-party scripts, fonts, pictures or frames. A visitor's browser asks this site for files and no other.
   Fonts are built in when the site is built.
-- No referral links, discount codes or affiliate links beyond the ones Erkan already publishes: those sit last in the
+- No referral links, discount codes or affiliate links beyond the ones Erkan already publishes: those sit in the
   Support window, exactly as published and said plainly to be referral links, and nowhere else. Nobody else's, ever.
   GitHub Pages is not for running a business, and this house is a portfolio first, never a marketing page.
-- No wallet connection, no custody, no checkout and no minting. The Support window lists pages Erkan runs. A row for
-  sending money appears only when Erkan supplies a handle, and no helper ever supplies one.
+- No wallet connection, no custody, no checkout and no minting. The Support window lists pages Erkan runs. Two
+  places in it are kept, and say so plainly: a way to give straight from one's own wallet, until Erkan gives an
+  address (it then goes in `supportHandle` in `src/data/site.ts`), and, last in the window, a code or a deal of
+  Erkan's own, until Erkan publishes one. **No helper ever supplies, invents or guesses an address, a handle or a
+  code.** The window takes no payment and holds nothing.
 - No new package without saying which one, why, and what it loads. The one beyond the framework is `three`, for the
   walk on the first screen and the desk at the top of the desk's page. It is built into the site's own files and
   loaded only there. No model, texture or font is ever fetched for it: the house is drawn from the plan's own
-  numbers, and the desk is made in code.
+  numbers, and the desk is made in code. The one picture the desk uses is this site's own file of Erkan's mark,
+  for the sign on its wall.
+
+## Where things are: the bar, the strip, and the way back up
+
+The house shares its bones with two sister sites, so a visitor who knows one finds the way in the others. Each
+keeps its own look. If you change any of this, keep the order.
+
+- **The bar:** the mark and the name, then a pipe and the room the visitor is in; Rooms (the plan, popped out);
+  Explore (Shout-outs and the pantry); GitHub (the home on GitHub, this site's source, what changed, the map, and
+  Preview, which shows only when the build has published a preview: `earlier.preview.there`); the scheme and the
+  heat; Support; and Contact straight after it. The words are in `src/data/site.ts` (`menus`). Each button has a
+  small picture, a file copied from Tabler Icons (never Phosphor, which a sister site uses).
+- **The strip that stays** at the foot of the screen, in this order: the cookie; the time of day, in the house's
+  voice (New York time, and which exchanges are open on their regular hours: `sill.time` in `site.ts`); Welcome;
+  the pantry; What changed; Map; "Not financial advice"; Source. Where it is wider than the screen it moves
+  sideways, and a small button at its end says so.
+- **How far down the page:** a line of flame along the bar's lower edge, and one word at the foot of the first
+  screen until the page is first moved. Both only answer the visitor's own scrolling.
+- **Back to the top:** a round button at the bottom right of the page, and one at the foot of every card or menu
+  that scrolls, once it has been scrolled. Before that, such a card says "More below".
 
 ## The walk on the first screen
 
@@ -93,13 +125,22 @@ The desk's page opens on the desk itself, built in 3D at full size and lit (`src
 If you change it, keep these true:
 
 - **It is a desk drawn for this house, and the page says so.** It is not a picture of Erkan's own desk. Nothing on
-  it carries a name, a mark or a number. Its screens are drawings in chalk and show no market: no red, no green, no
-  figures. The line that says so (`scene.note` in `src/data/desk.ts`) stays on the page in every form.
+  the desk carries a name, a mark or a number. Its screens are drawings in chalk and show no market: no red, no
+  green, no figures. The line that says so (`scene.note` in `src/data/desk.ts`) stays on the page in every form.
+- **One thing hangs on the wall behind it: Erkan's mark, as a sign,** under the clock and over the screens, lit by
+  night and unlit by morning (asked for by the friend who looks after the house, 12 December 2026). It is the
+  site's own picture of the mark, used as it is: never redrawn, recoloured or moved, and its light is still. The
+  chalk drawing shows the same sign in the same place.
 - **The chalk drawing is its still form, and it always works** (`DeskDrawing.tsx`): at Low heat, with less motion,
   saving data, without WebGL, and the moment 3D fails or runs slow. Change the desk and the drawing together.
 - **The stops are page content.** Each is a heading, a line and a link further down the room. The 3D picture is
-  hidden from screen readers. Nothing moves unless the visitor scrolls or tabs to a stop.
-- **Everything is made in code.** No model, texture, picture or font is fetched. It keeps nothing.
+  hidden from screen readers. Nothing moves unless the visitor scrolls or tabs to a stop, except the hands of the
+  clock on the wall, which step once a minute so that it tells New York time.
+- **Everything is made in code.** No model, texture or font is fetched, and no picture but the site's own file of
+  Erkan's mark. It keeps nothing.
+- **The clock further down the room** (`SessionClock.tsx`) tells New York time to the second, with Erkan's mark at
+  its middle. Its numbers stand outside the ring so each is easy to read. Its second hand and its seconds are left
+  out at Low heat and where a visitor asks for less motion. Keep both clocks telling the real time.
 - **It stands on the plan.** The floor's chalk lines, the wall and "You are here" come from `src/plan/geometry.ts`.
 - `src/fires/iron.ts` holds a first writing of the kettlebells and the stove, in the same way, for the training
   floor and the table. They are on no page yet, and nobody has looked at them: look before you use them.

@@ -4,10 +4,19 @@
  * holds anything or connects to a wallet. A row for money appears only when
  * supportHandle in site.ts is filled in, and only Erkan supplies one.
  *
- * Erkan's own referral links are listed last, exactly as Erkan publishes
- * them, and said plainly to be referral links. They are not the point of the
+ * Erkan's own referral links are listed, exactly as Erkan publishes them,
+ * and said plainly to be referral links. They are not the point of the
  * house: this is a portfolio first. Nobody else's links or codes go here,
  * and none goes anywhere else in the house.
+ *
+ * Two places are kept, and each says so plainly:
+ *   wallet  a way to give straight from one's own wallet. It is kept until
+ *           Erkan gives an address. When Erkan does, it goes in site.ts
+ *           (supportHandle), and the window shows it in this place.
+ *   deals   last in the window: a code or a deal of Erkan's own. It is kept
+ *           until Erkan publishes one.
+ * NO HELPER EVER SUPPLIES, INVENTS OR GUESSES an address, a handle or a code.
+ * The window still takes no payment and holds nothing.
  */
 export const support = {
   title: "Support",
@@ -26,4 +35,12 @@ export const support = {
   linksSource: { label: "under a stream of 18 August 2026", href: "https://www.youtube.com/watch?v=GGeNWxoIOBQ" },
   moneyTitle: "Send something",
   none: "",
+  wallet: {
+    title: "Straight from your own wallet",
+    kept: "A way to give straight from your own wallet, with nobody in between. It is kept until Erkan gives an address.",
+  },
+  deals: {
+    title: "Erkan's own code or deals",
+    kept: "A code or a deal of Erkan's own. It is kept until Erkan publishes one.",
+  },
 };

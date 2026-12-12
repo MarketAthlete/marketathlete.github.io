@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { site } from "@/data/site";
 import type { Kind, Paint, Stage } from "@/fires/stage";
+import { at } from "@/util/base";
 
 /*
  * A room's real thing, at the top of its page: the desk, built in code and lit,
@@ -16,7 +18,8 @@ import type { Kind, Paint, Stage } from "@/fires/stage";
  * Otherwise, and the moment anything goes wrong or runs slow, the drawing in
  * chalk stays, still and complete.
  *
- * It keeps nothing. It reads the scheme and the heat from the page.
+ * It keeps nothing. It reads the scheme and the heat from the page. The one
+ * picture it asks for is this site's own: Erkan's mark, for the sign on the wall.
  */
 
 const root = () => document.documentElement;
@@ -145,9 +148,14 @@ export default function Fire({ kind, name, children }: { kind: Kind; name: strin
         const fonts = document.fonts
           ? Promise.race([document.fonts.load(`28px ${hand}`), new Promise((r) => setTimeout(r, 1500))])
           : Promise.resolve();
-        const [{ build }] = await Promise.all([import("@/fires/stage"), fonts]);
+        /* Erkan's mark, this site's own picture of it, for the sign on the wall. If it does not come, the wall is bare. */
+        const picture = new Image();
+        picture.decoding = "async";
+        picture.src = at(site.markPicture.clear);
+        const sign = Promise.race([picture.decode().then(() => picture), new Promise<null>((r) => setTimeout(() => r(null), 2500))]).catch(() => null);
+        const [{ build }, , mark] = await Promise.all([import("@/fires/stage"), fonts, sign]);
         if (!wants() || !cv) return;
-        thing = build(cv, kind, { name }, hand, readPaint());
+        thing = build(cv, kind, { name, sign: mark }, hand, readPaint());
       } catch {
         leave();
         return;
@@ -210,6 +218,18 @@ export default function Fire({ kind, name, children }: { kind: Kind; name: strin
       if (anchors[i] !== undefined && Math.abs(window.scrollY - anchors[i]) > 2) window.scrollTo({ top: anchors[i], behavior: "smooth" });
     };
 
+    /*
+     * The clock on the wall tells New York time, and a picture is drawn only when something asks for one. So,
+     * once a minute, while the thing is in sight, one picture is drawn: the minute hand steps, and nothing else moves.
+     */
+    let minute = Math.floor(Date.now() / 60000);
+    const clock = setInterval(() => {
+      const m = Math.floor(Date.now() / 60000);
+      if (m === minute) return;
+      minute = m;
+      if (thing && seen && !document.hidden && d.walk !== undefined && el.classList.contains("is-live")) thing.draw(t);
+    }, 5000);
+
     still.addEventListener("change", sync);
     narrow.addEventListener("change", sync);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -229,6 +249,7 @@ export default function Fire({ kind, name, children }: { kind: Kind; name: strin
       document.removeEventListener("visibilitychange", shown);
       document.removeEventListener("focusin", focus);
       cancelAnimationFrame(frame);
+      clearInterval(clock);
       thing?.dispose();
       thing = null;
     };

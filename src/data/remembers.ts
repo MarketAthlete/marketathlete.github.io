@@ -79,8 +79,11 @@ export const remembers = {
         shown: false,
       },
     ],
-    /* True today: those pages come from a kit shared by other homes, and the kit does not read the answer yet. */
-    caveat: "Those pages do not read your answer yet. If you open them, they keep these two again until you next open the house.",
+    /*
+     * True today: those pages come from a kit shared by other homes, and the kit does not read the answer. Their
+     * own settings clear what the kit kept at the start of each new visit there, and the house clears it too.
+     */
+    caveat: "Those pages keep these two while you visit them. Once you have asked the house not to remember, they are cleared the next time you come to this address.",
   },
 
   now: "On this device now:",
