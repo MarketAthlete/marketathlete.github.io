@@ -1,0 +1,8 @@
+:HL["/earlier/shout-outs-both-marks-and-the-cookie/_next/static/chunks/2k46pc4bdbpj5.css","style"]
+:HL["/earlier/shout-outs-both-marks-and-the-cookie/_next/static/media/46d0df14f6745574-s.p.36zx4i55rnqp7.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/earlier/shout-outs-both-marks-and-the-cookie/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/earlier/shout-outs-both-marks-and-the-cookie/assets/erkan/mark.svg","image"]
+:HL["/earlier/shout-outs-both-marks-and-the-cookie/assets/erkan/mark-clear.svg","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"pantry","h":64,"c":"$Q2"}]]
+0:{"b":"2FGedmEVUKDI53VPB4vuQ","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
