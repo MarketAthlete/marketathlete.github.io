@@ -1,6 +1,6 @@
 # Provenance: where every picture in this house came from
 
-Every picture here is **Erkan's own**, except the two stills and the five small icons that have sections of their
+Every picture here is **Erkan's own**, except the two stills and the small icons that have sections of their
 own below. Erkan's pictures were fetched from a page Erkan runs and copied into this repository so that a
 visitor's browser asks this site for its files and no other. All rights in them are Erkan's. They are outside any
 licence this repository may one day carry, and Erkan can have any of them taken down by saying so.
@@ -39,33 +39,46 @@ The tab icons that showed the mark on its black square until 12 December 2026 ar
 
 ## Stills of two other people's pages
 
-These two pictures are **not Erkan's**. Each is a small still of the top of a page that the person named runs,
-taken by a helper on **12 December 2026** with nothing signed in, and shown in the coach's corner as a preview of
-that page, linked to it. Each is cut off above any figure the page gives, so none of their figures is repeated here.
-All rights in each page and its look are that person's, and either picture is taken down the day that person says so.
+These two pictures are **not Erkan's**. Each is a still of the first screen of a page that the person named runs,
+taken by a helper on **12 December 2026** (the second time that day, in the evening) with nothing signed in, in a
+window 1280 wide, and made smaller to 640 wide. Each is shown in the coach's corner as a preview of that page, linked
+to it. Each is cut off above any figure the page gives, so none of their figures is repeated here. All rights in each
+page and its look are that person's, and either picture is taken down the day that person says so.
 
 | File | A still of | Taken | What it shows |
 | --- | --- | --- | --- |
-| `public/assets/beside/zarb-page.jpg` | <https://iamzarb.com/>, Zarb's own page | 12 December 2026 | the top of the page: its name, its headline and the first lines under it. 640 by 310 |
-| `public/assets/beside/tmade-alex-page.jpg` | <https://tmadealex.github.io/>, TMade Alex's own site | 12 December 2026 | the top of the front page: the name, and the days and hours of the live streams. 640 by 310 |
+| `public/assets/beside/zarb-page-tall.jpg` | <https://iamzarb.com/>, Zarb's own page | 12 December 2026 | the page from its top down to the two buttons: its name, its headline and the lines under it. Cut off above the row of figures that follows. 640 by 515 |
+| `public/assets/beside/tmade-alex-page-tall.jpg` | <https://tmadealex.github.io/>, TMade Alex's own site | 12 December 2026 | the front page's first screen, whole across: the name, the lines under it, two buttons, and the card with the days and hours of the live streams (a timetable, not a result). 640 by 600 |
+
+The first stills, 640 by 310, taken that morning, are kept in `retired/public/assets/beside/`.
 
 ## The small pictures in the bar, the strip and the round buttons
 
-Nine icons, copied as they are from [Tabler Icons](https://github.com/tabler/tabler-icons) (version 3.57.0, fetched
-on 12 December 2026). They are under the MIT licence, copyright Paweł Kuna: the licence is beside them, in
+Nineteen icons, copied as they are from [Tabler Icons](https://github.com/tabler/tabler-icons) (version 3.57.0: nine
+fetched on 12 December 2026 in the morning, ten more that evening, each from `icons/outline/` at the tag `v3.57.0`). They are under the MIT licence, copyright Paweł Kuna: the licence is beside them, in
 `public/assets/icons/tabler/LICENSE`. Only the icons the house uses are here.
 
 | File | Where the house shows it |
 | --- | --- |
 | `public/assets/icons/tabler/door.svg` | beside "Rooms" |
 | `public/assets/icons/tabler/compass.svg` | beside "Explore" |
-| `public/assets/icons/tabler/brand-github.svg` | beside "GitHub" |
+| `public/assets/icons/tabler/brand-github.svg` | beside "GitHub" in the bar, and beside Erkan's home on GitHub (the cat) in the strip, the foot and the GitHub menu |
 | `public/assets/icons/tabler/heart-handshake.svg` | beside "Support" |
 | `public/assets/icons/tabler/mailbox.svg` | beside "Contact" |
 | `public/assets/icons/tabler/moon.svg` | beside "Asia", on a wide bar |
 | `public/assets/icons/tabler/sun.svg` | beside "New York", on a wide bar |
 | `public/assets/icons/tabler/arrow-up.svg` | on the round buttons that go back to the top: of the page, and of a card that scrolls |
 | `public/assets/icons/tabler/chevron-right.svg` | on the small button at the end of the strip at the foot of the screen, when the strip is wider than the screen |
+| `public/assets/icons/tabler/chevron-down.svg` | on the scheme's and the heat's buttons in the bar, which open a drawer |
+| `public/assets/icons/tabler/clock.svg` | beside the time of day, in the strip |
+| `public/assets/icons/tabler/bulb.svg` | beside "Welcome", in the strip: the porch light, in the pilot's cyan |
+| `public/assets/icons/tabler/help-circle.svg` | beside "Lost?", in the strip |
+| `public/assets/icons/tabler/notebook.svg` | beside "What changed", in the strip, the foot and the GitHub menu |
+| `public/assets/icons/tabler/history.svg` | beside "The house as it was" (a clock and an arrow), in the strip, the foot and the GitHub menu |
+| `public/assets/icons/tabler/map.svg` | beside "Map", in the strip, the foot and the GitHub menu |
+| `public/assets/icons/tabler/info-circle.svg` | beside "Not financial advice", in the strip |
+| `public/assets/icons/tabler/code.svg` | beside the source of this house (`</>`), in the strip, the foot and the GitHub menu |
+| `public/assets/icons/tabler/eye.svg` | beside "Preview" in the GitHub menu, when a preview is published |
 
 ## The share card
 

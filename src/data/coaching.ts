@@ -16,7 +16,9 @@ export const coaching = {
    * the lines of Erkan's that say so; and links to pages that person runs. None of their figures is repeated.
    *
    * TO ADD AN ADDRESS (an Instagram, say): add it to `links`, with `from` saying on which of that person's own
-   * pages it was read, and the day. An address that is not on a page of their own is not added.
+   * pages it was read, and the day. Or, where the friend who looks after this house gave the address, with
+   * `given` saying so and the day. Any other address is not added. Nothing is copied from the page an address
+   * leads to: no picture, no caption, no count.
    */
   beside: {
     title: "Who Erkan works beside",
@@ -36,10 +38,10 @@ export const coaching = {
           readOn: "2026-12-12",
         },
         still: {
-          src: "/assets/beside/zarb-page.jpg",
+          src: "/assets/beside/zarb-page-tall.jpg",
           width: 640,
-          height: 310,
-          alt: "The top of Zarb's own page: the name Zarbs Liquidity Lab, and the headline \"Stop chasing systems. Build yours.\"",
+          height: 515,
+          alt: "Zarb's own page, its first screen: the name Zarbs Liquidity Lab, the headline \"Stop chasing systems. Build yours.\", the lines under it, and two buttons.",
           caption: "A still of Zarb's own page.",
           where: "iamzarb.com",
           href: "https://iamzarb.com/",
@@ -48,6 +50,8 @@ export const coaching = {
         links: [
           { label: "Zarb's own page", href: "https://iamzarb.com/" },
           { label: "Zarb on X", href: "https://x.com/iamzarb" },
+          /* Given by the friend who looks after this house on 12 December 2026. Not read from Zarb's own pages. */
+          { label: "Zarb on Instagram", href: "https://www.instagram.com/iamzarb_/", given: { by: "the friend who looks after this house", on: "2026-12-12" } },
         ],
         said: [said.instagramBio, said.withZarb],
         note: "What the Lab offers is on that page, in Zarb's words.",
@@ -64,10 +68,10 @@ export const coaching = {
           readOn: "2026-12-12",
         },
         still: {
-          src: "/assets/beside/tmade-alex-page.jpg",
+          src: "/assets/beside/tmade-alex-page-tall.jpg",
           width: 640,
-          height: 310,
-          alt: "The top of TMade Alex's own site: the name TMade Alex, and the days and hours of the live streams.",
+          height: 600,
+          alt: "TMade Alex's own site, its first screen: the name TMade Alex, the lines under it, two buttons, and a card with the days and hours of the live streams.",
           caption: "A still of TMade Alex's own site.",
           where: "tmadealex.github.io",
           href: "https://tmadealex.github.io/",
@@ -90,8 +94,13 @@ export const coaching = {
 
     /* The same two people, small, on the desk. */
     small: {
-      lead: "Each on a page of their own.",
-      more: { label: "More in the coach's corner", href: "/coaching/#beside" },
+      lead: "Each on a page of their own. A name opens that person's place in the coach's corner.",
+      more: {
+        label: "More in the coach's corner",
+        href: "/coaching/#beside",
+        room: "/coaching/",
+        line: "A still of each person's own page, a line in their own words, and every link they publish.",
+      },
     },
   },
 

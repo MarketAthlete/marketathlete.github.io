@@ -48,6 +48,8 @@ export interface PageLink {
   href: string;
   /** Where the house read this address, when it is not plain from the address itself. */
   from?: ReadOn;
+  /** Who gave the house this address, and when, where it was not read on a page of that person's own. */
+  given?: { by: string; on: string };
 }
 
 export interface Friend {
