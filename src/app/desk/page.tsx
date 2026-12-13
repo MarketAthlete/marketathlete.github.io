@@ -108,7 +108,7 @@ export default function Desk() {
             </thead>
             <tbody>
               {c.sessions.map((s) => (
-                <tr key={s.id} className={`band-${s.group}`}>
+                <tr key={s.id} className={`band-${s.group} ring-${s.id}`}>
                   <th scope="row">
                     <span className="clock-swatch" aria-hidden="true">
                       {s.parts.map((p, k) => (
@@ -121,6 +121,7 @@ export default function Desk() {
                   <td>
                     {s.hours}
                     <span className="note">{s.zoneName}</span>
+                    {"note" in s && s.note ? <span className="note">{s.note}</span> : null}
                   </td>
                   <td>
                     <q>{s.says}</q>

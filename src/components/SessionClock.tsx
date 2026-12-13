@@ -18,9 +18,10 @@ import Mark from "./Mark";
  * next one; it is bright while the session is open and faint while it is shut. Regular hours only: it knows no
  * holidays. It is a clock, not a signal.
  *
- * The colours are a key, not a mood: the futures market in the ink's quiet grey, Asia and the Pacific in chalk,
- * Europe in dusk, and New York in the house's own vermilion (a deep one for the morning, a pale one for the
- * afternoon, and the close as a bright block). No ring is ever red against green.
+ * The colours are a key, not a mood: a colour for each session. The futures market is chalk, the frame the others
+ * sit in; Sydney amber, Tokyo orchid, Hong Kong gold; Frankfurt and London two steps of dusk; New York the house's
+ * own vermilion (deep for the morning, pale for the afternoon, the close a block in the ink). No ring is ever red
+ * against green, and cyan is only the hand at now.
  *
  * What moves by itself is the second hand and the seconds beside it. At Low heat, and for a visitor who asks for
  * less motion, the stylesheet leaves both out: the clock then changes once a minute.
@@ -52,6 +53,11 @@ const secondNow = () => Math.floor(Date.now() / 1000);
 
 const two = (n: number) => String(n).padStart(2, "0");
 const clock = (m: number) => `${two(Math.floor(m / 60) % 24)}:${two(Math.floor(m % 60))}`;
+/* A time in the key: to the minute, and to the second where the exchange gives one (Sydney's 9:59:45). */
+const stamp = (m: number) => {
+  const s = Math.round((m % 1) * 60) % 60;
+  return s ? `${clock(m)}:${two(s)}` : clock(m);
+};
 /* How long, in words a scoreboard would use. */
 function span(ms: number) {
   const m = Math.max(1, Math.ceil(ms / 60000));
@@ -143,7 +149,7 @@ export default function SessionClock({ sessions, words }: { sessions: ClockSessi
           {rows?.map((row) => (
             <g
               key={row.s.id}
-              className={`clock-ring band-${row.s.group}${row.open ? " is-open" : ""}${lit === row.s.id ? " is-lit" : ""}`}
+              className={`clock-ring band-${row.s.group} ring-${row.s.id}${row.open ? " is-open" : ""}${lit === row.s.id ? " is-lit" : ""}`}
               onMouseEnter={() => setLit(row.s.id)}
               onMouseLeave={() => setLit(null)}
             >
@@ -196,7 +202,7 @@ export default function SessionClock({ sessions, words }: { sessions: ClockSessi
             return (
               <li
                 key={s.id}
-                className={`band-${s.group}${row?.open ? " is-open" : ""}${lit === s.id ? " is-lit" : ""}`}
+                className={`band-${s.group} ring-${s.id}${row?.open ? " is-open" : ""}${lit === s.id ? " is-lit" : ""}`}
                 onMouseEnter={() => setLit(s.id)}
                 onMouseLeave={() => setLit(null)}
               >
@@ -209,9 +215,10 @@ export default function SessionClock({ sessions, words }: { sessions: ClockSessi
                 <span className="clock-key-state">{row ? row.text : "…"}</span>
                 <span className="clock-key-hours">
                   {row
-                    ? `${row.drawn.map((d) => `${named && s.parts[d.span.part].name ? `${s.parts[d.span.part].name} ` : ""}${clock(d.from)}–${clock(d.to)}`).join(", ")} ${words.onNewYork}`
+                    ? `${row.drawn.map((d) => `${named && s.parts[d.span.part].name ? `${s.parts[d.span.part].name} ` : ""}${stamp(d.from)}–${stamp(d.to)}`).join(", ")} ${words.onNewYork}`
                     : s.what}
                 </span>
+                {s.note ? <span className="clock-key-note">{s.note}</span> : null}
               </li>
             );
           })}

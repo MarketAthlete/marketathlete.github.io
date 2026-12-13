@@ -13,6 +13,8 @@ export interface ClockSession extends Session {
   /** The exchange's own page, word for word (a table's cells are joined with commas or semicolons). */
   says: string;
   page: { label: string; href: string };
+  /** A line of small print under it in the key and the table, where its hours need one. */
+  note?: string;
 }
 
 export const desk = {
@@ -109,7 +111,8 @@ export const desk = {
         starts: [1, 2, 3, 4, 5],
         parts: [{ from: "09:59:45", to: "16:00" }],
         hours: "Monday to Friday, 9:59:45 a.m. to 4:00 p.m.",
-        says: "Sydney times: 09:59:45* - 16:00:00, Open/Normal Trading. *Random 15 secs",
+        says: "Sydney times: 09:59:45* - 16:00:00, Open/Normal Trading. *Random 15 secs. The earliest transition from OPSA to continuous trading (Open) will occur at 09:59:45.",
+        note: "ASX's own page opens normal trading at 9:59:45 a.m. Sydney time, after its opening auction at 9:59, give or take a random 15 seconds: so the ring starts a quarter of a minute before the hour, on purpose.",
         page: { label: "ASX, cash market trading hours", href: "https://www.asx.com.au/markets/market-resources/trading-hours-calendar/cash-market-trading-hours" },
       },
       {

@@ -2183,42 +2183,62 @@ details.more > summary {
 }
 
 /*
- * The rings of the sessions. Their colours are a key, set apart from the house's light: they keep their colours
- * at every heat. The futures market is the ink's quiet grey; Asia and the Pacific are chalk; Europe is dusk; New
- * York is the house's own vermilion, deep for the morning, pale for the afternoon, and the close a bright block.
- * Nothing is red against green. A ring is bright while its session is open and faint while it is shut.
+ * The rings of the sessions: a colour for each. They are a key, set apart from the house's light, and keep their
+ * colours at every heat. The futures market (Globex) is chalk, the frame the others sit in, and thinner; Sydney is
+ * amber, Tokyo orchid, Hong Kong gold; Frankfurt and London are two steps of dusk; New York is the house's own
+ * vermilion, deep for the morning, pale for the afternoon, and the close a block in the ink. Nothing is red against
+ * green, and cyan is only the hand at now. Every neighbouring pair was measured apart (HOUSE-DESIGN.md), and each
+ * colour stands at least 3 to 1 on its ground. A ring is bright while its session is open and faint while it is shut.
  */
 :root {
-  --band-globex: #8f8a83;
-  --band-asia: #e6dfd3;
-  --band-europe: #b9a6ff;
+  --band-globex: #e6dfd3;
+  --band-sydney: #f0973a;
+  --band-tokyo: #e87fd0;
+  --band-hongkong: #e3c04e;
+  --band-frankfurt: #cdbfff;
+  --band-london: #8d77ea;
   --band-ny-am: var(--tone-on-dark);
   --band-ny-pm: #ffd2c2;
   --band-ny-close: var(--ink);
 }
 
 :root[data-scheme="newyork"] {
-  --band-globex: #77797b;
-  --band-asia: #2a2d30;
-  --band-europe: #5b43b8;
+  --band-globex: #2a2d30;
+  --band-sydney: #a84f00;
+  --band-tokyo: #a8287c;
+  --band-hongkong: #7f6600;
+  --band-frankfurt: #7d66d8;
+  --band-london: #47309a;
   --band-ny-am: #7f220d;
   --band-ny-pm: var(--tone-primary);
   --band-ny-close: var(--ink);
 }
 
-.band-globex {
+.ring-globex {
   --band: var(--band-globex);
 }
 
-.band-asia {
-  --band: var(--band-asia);
+.ring-sydney {
+  --band: var(--band-sydney);
 }
 
-.band-europe {
-  --band: var(--band-europe);
+.ring-tokyo {
+  --band: var(--band-tokyo);
 }
 
-.band-newyork {
+.ring-hongkong {
+  --band: var(--band-hongkong);
+}
+
+.ring-frankfurt {
+  --band: var(--band-frankfurt);
+}
+
+.ring-london {
+  --band: var(--band-london);
+}
+
+.ring-newyork {
   --band: var(--band-ny-am);
 }
 
@@ -2387,6 +2407,14 @@ details.more > summary {
 
 .clock-key .is-open .clock-key-state {
   color: var(--ink);
+}
+
+.clock-key-note {
+  grid-column: 2 / -1;
+  max-width: 28rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ink-note);
 }
 
 .clock-key-hours {

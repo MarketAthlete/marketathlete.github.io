@@ -7,7 +7,8 @@ Run it from the top of the repository:
 
 It reads the colours written in src/app/globals.css (the two schemes) and the six tone values in
 src/data/site.ts, and measures each pair of text and ground the way the web's accessibility guidance does.
-Reading text must reach 7 to 1, notes and links 4.5 to 1, and the words on the main button 4.5 to 1.
+Reading text must reach 7 to 1, notes and links 4.5 to 1, and the words on the main button 4.5 to 1. A mark that
+is not text (the "You are here" dot, and each ring of the clock in the desk's room) must reach 3 to 1.
 
 It exits with 1 if a pair falls short. It uses only Python's standard library and never goes online.
 """
@@ -27,10 +28,14 @@ if len(tone) != 6:
 
 
 def block(selector):
-    m = re.search(re.escape(selector) + r"\s*\{(.*?)\}", css, re.S)
-    if not m:
+    """Every block written for exactly this selector, read together (the clock's colours have a block of their own)."""
+    found = list(re.finditer(r"(?m)^" + re.escape(selector) + r"\s*\{(.*?)\}", css, re.S))
+    if not found:
         sys.exit(f"check-contrast: no {selector} block in globals.css")
-    return dict(re.findall(r"(--[\w-]+):\s*([^;]+);", m.group(1)))
+    out = {}
+    for m in found:
+        out.update(re.findall(r"(--[\w-]+):\s*([^;]+);", m.group(1)))
+    return out
 
 
 def resolve(value, scheme):
@@ -70,6 +75,11 @@ checks = [
 # ground and the plan's window on the raised surface, both measured above. The "You are here" dot is a mark, not
 # text: it needs 3 to 1 to be seen, on the surface of the plan's window and of the walk's floor as well.
 checks += [("--pilot", "--surface", 3)]
+# The clock in the desk's room: a colour for each session's ring, drawn on the page's ground. A ring is a mark, not
+# text, so it needs 3 to 1. (Its words are in the key beside it, in the ink of the page.)
+checks += [(name, "--ground", 3) for name in ("--band-globex", "--band-sydney", "--band-tokyo", "--band-hongkong",
+                                              "--band-frankfurt", "--band-london", "--band-ny-am", "--band-ny-pm",
+                                              "--band-ny-close")]
 failed = 0
 for label, base in (("Asia", asia), ("New York", newyork)):
     for heat, scheme in (("", base), (" at Low heat", {**base, **low})):
