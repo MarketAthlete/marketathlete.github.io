@@ -1,0 +1,7 @@
+:HL["/earlier/drafting-to-reality-and-a-clock-of-sessions/_next/static/chunks/3d80_q2v0rmar.css","style"]
+:HL["/earlier/drafting-to-reality-and-a-clock-of-sessions/_next/static/media/46d0df14f6745574-s.p.36zx4i55rnqp7.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/earlier/drafting-to-reality-and-a-clock-of-sessions/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/earlier/drafting-to-reality-and-a-clock-of-sessions/assets/erkan/mark-clear.svg","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"film","h":64,"c":"$Q2"}]]
+0:{"b":"2-N3Cnc2H6eI79wTtEgqb","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
