@@ -3737,6 +3737,27 @@ a.jar:hover::before {
   margin-top: 1.1rem;
 }
 
+/* What is fetched from elsewhere: the one word, plain. */
+.cookie-none {
+  margin-top: 0.4rem;
+  font-weight: 600;
+}
+
+/* The way back to the board by the door, at the card's foot. */
+.cookie-again {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  max-width: 36rem;
+  margin-top: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.cookie-again span {
+  flex: 1 1 16rem;
+}
+
 .cookie-state {
   max-width: 36rem;
   margin-top: 0.8rem;
