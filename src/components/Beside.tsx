@@ -68,7 +68,7 @@ export default function Beside({ p }: { p: Friend }) {
                 </span>
               ) : null}
               {/* An address the friend who looks after this house gave, said so plainly. */}
-              {l.given ? <span className="beside-from">{` the address given by ${l.given.by}, ${longDate(l.given.on)}`}</span> : null}
+              {l.given ? <span className="beside-from">{`, the address given by ${l.given.by}, ${longDate(l.given.on)}`}</span> : null}
             </li>
           ))}
         </ul>

@@ -1806,7 +1806,7 @@ a.plan-room:focus-visible .plan-light {
 
 /* One person: a still of that person's own page beside the words, on a wide screen; above them on a narrow one. */
 .beside.has-still {
-  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
   gap: 1rem clamp(1.25rem, 3vw, 2.25rem);
   align-items: start;
 }
@@ -2111,7 +2111,7 @@ details.more > summary {
 
 .clock {
   display: grid;
-  grid-template-columns: minmax(15rem, 23rem) minmax(0, 1fr);
+  grid-template-columns: minmax(17rem, 28rem) minmax(0, 1fr);
   gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
   align-items: center;
   margin-bottom: 1.25rem;
@@ -2227,7 +2227,7 @@ details.more > summary {
   stroke: var(--band);
   stroke-width: 8;
   stroke-linecap: butt;
-  opacity: 0.36;
+  opacity: 0.5;
 }
 
 .band-globex .clock-arc {
@@ -2655,7 +2655,7 @@ details.more > summary {
 }
 
 /* A door in the GitHub menu has its small picture at its left, beside both lines. */
-.menu-door-with-icon a {
+.welcome-doors .menu-door-with-icon a {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: 0.65rem;
@@ -3538,6 +3538,16 @@ a.jar:hover::before {
 
 @media (max-width: 90rem) {
   .sill-time-open + .sill-time-open {
+    display: none;
+  }
+
+  .sill-inner {
+    gap: 1.1rem;
+  }
+}
+
+@media (max-width: 64rem) {
+  .sill-time-open {
     display: none;
   }
 }
