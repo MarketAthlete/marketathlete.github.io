@@ -108,6 +108,11 @@ declare module "three" {
     clearViewOffset(): void;
   }
 
+  /* A camera with no depth to its view: the desk's drafting lays the page's ground over the whole picture with it. */
+  export class OrthographicCamera extends Camera {
+    constructor(left?: number, right?: number, top?: number, bottom?: number, near?: number, far?: number);
+  }
+
   export class BufferAttribute {
     constructor(array: Float32Array, itemSize: number);
     array: Float32Array;
@@ -137,6 +142,11 @@ declare module "three" {
   }
 
   /* The ready-made shapes the fires are turned, bent and pressed from. */
+  /* The edges of a shape where its faces meet at more than an angle: the desk's drafting draws these in chalk. */
+  export class EdgesGeometry extends BufferGeometry {
+    constructor(geometry: BufferGeometry, thresholdAngle?: number);
+  }
+
   export class BoxGeometry extends BufferGeometry {
     constructor(width?: number, height?: number, depth?: number);
   }
@@ -200,6 +210,7 @@ declare module "three" {
     polygonOffset: boolean;
     polygonOffsetFactor: number;
     polygonOffsetUnits: number;
+    colorWrite: boolean;
     needsUpdate: boolean;
     side: number;
     vertexColors: boolean;
@@ -222,6 +233,7 @@ declare module "three" {
     polygonOffset?: boolean;
     polygonOffsetFactor?: number;
     polygonOffsetUnits?: number;
+    colorWrite?: boolean;
   }
 
   /* A surface that answers light the way a made thing does: how rough it is, and whether it is metal. */
@@ -371,6 +383,8 @@ declare module "three" {
     shadowMap: { enabled: boolean; type: number; needsUpdate: boolean; autoUpdate: boolean };
     capabilities: { getMaxAnisotropy(): number };
     info: { render: { calls: number; triangles: number } };
+    autoClear: boolean;
+    clearDepth(): void;
     setPixelRatio(ratio: number): void;
     setSize(width: number, height: number, updateStyle?: boolean): void;
     render(scene: Scene, camera: Camera): void;

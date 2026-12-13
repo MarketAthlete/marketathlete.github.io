@@ -7,7 +7,7 @@ import { support } from "@/data/support";
 import { at } from "@/util/base";
 import Mark from "./Mark";
 import Controls from "./Controls";
-import Icon from "./Icon";
+import Icon, { type IconName } from "./Icon";
 import Kept from "./Kept";
 import PlanWindow from "./PlanWindow";
 import Where from "./Where";
@@ -16,12 +16,17 @@ import Window from "./Window";
 /*
  * The bar at the top of every page, in the order the sister sites share: the mark and the name, then a pipe and
  * the room the visitor is in; Rooms (the plan, popped out); Explore (Shout-outs and the pantry); GitHub (the home,
- * the source, what changed, the map, and the preview when there is one); the scheme and the heat; Support; and
- * Contact straight after it (the letterbox, as a window). Each has a small picture beside its word.
+ * the source, what changed, the map, the house as it was, which is always there, and the preview, only when one
+ * is published); the scheme and the heat, each a button with its drawer; Support; and Contact straight after it
+ * (the letterbox, as a window). Each has a small picture beside its word.
  */
 export default function Bar() {
   const { explore, github } = site.menus;
-  const doors = [...github.items, ...(earlier.preview.there ? [{ ...github.preview, href: at(github.preview.href) }] : [])];
+  const doors = [
+    ...github.items,
+    { ...github.earlier, href: at(github.earlier.href) },
+    ...(earlier.preview.there ? [{ ...github.preview, href: at(github.preview.href) }] : []),
+  ];
   return (
     <div className="bar">
       <div className="frame bar-inner">
@@ -80,8 +85,9 @@ export default function Bar() {
           <p className="window-lead">{github.lead}</p>
           <ul className="welcome-doors menu-doors">
             {doors.map((d) => (
-              <li key={d.href}>
+              <li key={d.href} className="menu-door-with-icon">
                 <a href={d.href} rel="noopener noreferrer">
+                  <Icon name={d.icon as IconName} />
                   <b>{d.name}</b>
                   <small>{d.line}</small>
                 </a>

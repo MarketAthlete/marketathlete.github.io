@@ -18,3 +18,9 @@ Retired on 12 December 2026, when the tab icon became the mark with a clear grou
 - `public/favicon-on-black.ico` (was `public/favicon.ico`) and `public/apple-touch-icon-on-black.png` (was
   `public/apple-touch-icon.png`): the tab icons that showed Erkan's mark on its black square. They are Erkan's, all
   rights reserved, like the mark itself.
+
+Retired on 12 December 2026, round three, when the coach's corner was given taller stills:
+
+- `public/assets/beside/zarb-page.jpg` and `public/assets/beside/tmade-alex-page.jpg`: the first stills of Zarb's
+  and TMade Alex's own pages, 640 by 310, taken that morning. All rights in each page and its look are that person's,
+  and either picture is taken down the day that person says so.

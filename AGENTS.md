@@ -19,6 +19,9 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
   Erkan's says it. It is the decision of the friend who looks after the house, made on 11 December 2026 and marked
   so in `src/data/table.ts`, where a comment says which one line to delete: one word from Erkan takes it out. It
   names no restaurant, no person, no place and no menu. Add nothing to it, and write about the family nowhere else.
+  One setting is on the same footing: the time of day in the strip at the foot of every page is told in Pacific
+  time, by the decision of that friend made on 12 December 2026 and marked so in `src/data/site.ts` (`sill.time.own`),
+  where a comment says which one line to delete. It names a time zone and nothing else, never where anyone lives.
 - **Erkan by name, and no pronoun.** The house speaks about Erkan in the third person and never uses a pronoun for
   Erkan. A quotation keeps Erkan's own words exactly; emoji and hashtags may be left off, and no word is changed.
 - **A kept room stays kept.** A room marked "Kept for Erkan" waits for Erkan's own words. Do not fill it, and do not
@@ -30,8 +33,9 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
   2 December 2026). None of their figures is repeated, and nobody else is written about. Each has one place, in the
   coach's corner (`src/data/coaching.ts`): one line from a page that person runs, word for word, with the page and
   the day it was read; a small still of that page, cut off above any figure it gives; and links to pages that person
-  runs. An address (an Instagram, say) is added only if it is on a page of that person's own, and says which. Read
-  the line and the address on their page yourself first. Shout-outs (a plain word for the room, not a quotation of
+  runs. An address (an Instagram, say) is added only if it is on a page of that person's own, and says which, or if
+  the friend who looks after the house gave it, and the page says so (Zarb's Instagram, 12 December 2026). Read the
+  line and the address on their page yourself first. Nothing is copied from a page an address leads to. Shout-outs (a plain word for the room, not a quotation of
   anyone) is a room kept for Erkan, to use as Erkan likes: `src/data/shoutouts.ts`. Do not fill it.
 - `ready` and `indexable` in `src/data/site.ts` were set on Erkan's word on 2 December 2026. Change either only when
   Erkan asks.
@@ -91,10 +95,14 @@ keeps its own look. If you change any of this, keep the order.
   Preview, which shows only when the build has published a preview: `earlier.preview.there`); the scheme and the
   heat; Support; and Contact straight after it. The words are in `src/data/site.ts` (`menus`). Each button has a
   small picture, a file copied from Tabler Icons (never Phosphor, which a sister site uses).
+- **The bar's settings sit in drawers:** the scheme and the heat are each one button that says what is chosen, with
+  a drawer of choices under it, so the room after the pipe is never cut off. "The house as it was" is always in the
+  GitHub menu; Preview shows beside it only when a preview is published.
 - **The strip that stays** at the foot of the screen, in this order: the cookie; the time of day, in the house's
-  voice (New York time, and which exchanges are open on their regular hours: `sill.time` in `site.ts`); Welcome;
-  the pantry; What changed; Map; "Not financial advice"; Source. Where it is wider than the screen it moves
-  sideways, and a small button at its end says so.
+  voice (Pacific time, New York's beside it, and which exchanges are open on their regular hours: `sill.time` in
+  `site.ts`); Welcome; the pantry; What changed; the house as it was; Map; "Not financial advice"; GitHub (the cat,
+  for Erkan's home there); Source (`</>`). Every door has a Tabler picture. Where it is wider than the screen it
+  moves sideways, and a small button at its end says so.
 - **How far down the page:** a line of flame along the bar's lower edge, and one word at the foot of the first
   screen until the page is first moved. Both only answer the visitor's own scrolling.
 - **Back to the top:** a round button at the bottom right of the page, and one at the foot of every card or menu
@@ -138,9 +146,18 @@ If you change it, keep these true:
   clock on the wall, which step once a minute so that it tells New York time.
 - **Everything is made in code.** No model, texture or font is fetched, and no picture but the site's own file of
   Erkan's mark. It keeps nothing.
+- **Drafting to reality, once.** As the 3D desk first appears, the chalk drawing gives way to the same desk drafted
+  in chalk (its edges, on the page's ground), and the real desk comes up through it (`draft()` in
+  `src/fires/stage.ts`, timed in `Fire.tsx`). It never plays where the 3D desk is not shown, and never holds up the
+  first paint. If it cannot play smoothly it skips to the real desk.
 - **The clock further down the room** (`SessionClock.tsx`) tells New York time to the second, with Erkan's mark at
-  its middle. Its numbers stand outside the ring so each is easy to read. Its second hand and its seconds are left
-  out at Low heat and where a visitor asks for less motion. Keep both clocks telling the real time.
+  its middle, and wears a ring for each trading session in `desk.clock.sessions`. **Every hour there is the
+  exchange's own,** read on its own page, with that page's own words in `says` and the day in `sources.readOn`, and
+  the room shows them in a plain table. Each session is worked out in its exchange's own time zone
+  (`src/util/markets.ts`), so it moves with that place's change of clocks: never write a New York offset by hand.
+  Change an hour only from the exchange's page, and change its words and day with it. The colours are a key, not
+  red against green. Its second hand and its seconds are left out at Low heat and where a visitor asks for less
+  motion. Keep both clocks telling the real time.
 - **It stands on the plan.** The floor's chalk lines, the wall and "You are here" come from `src/plan/geometry.ts`.
 - `src/fires/iron.ts` holds a first writing of the kettlebells and the stove, in the same way, for the training
   floor and the table. They are on no page yet, and nobody has looked at them: look before you use them.

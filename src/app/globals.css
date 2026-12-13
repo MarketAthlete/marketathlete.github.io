@@ -408,13 +408,82 @@ h3 {
   border-color: currentColor;
 }
 
-.choice {
-  display: flex;
+/*
+ * The scheme and the heat: each one button that says what is chosen now, with a drawer under it that holds the
+ * choices, one under the other. The button shows the name the page's root says (written before the first paint).
+ */
+.drawer {
+  position: relative;
+}
+
+.drawer-button {
+  display: inline-flex;
   align-items: center;
-  gap: 0.1rem;
+  gap: 0.35rem;
+  padding: 0.28rem 0.45rem 0.28rem 0.4rem;
   border: 1px solid var(--rule);
   border-radius: 3px;
-  padding: 0.15rem;
+  font-stretch: 78%;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.drawer-button:hover,
+.drawer.is-open .drawer-button {
+  border-color: var(--ink-soft);
+}
+
+.drawer-button > .icon:last-child {
+  width: 0.95rem;
+  height: 0.95rem;
+  opacity: 0.7;
+}
+
+.drawer.is-open .drawer-button > .icon:last-child {
+  transform: rotate(180deg);
+}
+
+.drawer-now {
+  display: none;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.drawer-now .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+:root:not([data-scheme="newyork"]) .drawer-scheme .drawer-now[data-now="asia"],
+:root[data-scheme="newyork"] .drawer-scheme .drawer-now[data-now="newyork"],
+:root:not([data-heat="low"]):not([data-heat="high"]) .drawer-heat .drawer-now[data-now="medium"],
+:root[data-heat="low"] .drawer-heat .drawer-now[data-now="low"],
+:root[data-heat="high"] .drawer-heat .drawer-now[data-now="high"] {
+  display: inline-flex;
+}
+
+/* The drawer: the house's window, small, under its button. Each choice is a door with the flame's line at its left when it is chosen. */
+.choice {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: 25;
+  display: grid;
+  gap: 0.25rem;
+  width: max-content;
+  min-width: 13rem;
+  max-width: min(18rem, calc(100vw - 1.5rem));
+  padding: 0.45rem;
+  background: var(--surface);
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 3px;
+}
+
+.choice[hidden] {
+  display: none;
 }
 
 .choice legend {
@@ -437,28 +506,53 @@ h3 {
   cursor: pointer;
 }
 
-.choice span {
-  display: flex;
+.choice label > span {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.5rem;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.22rem 0.5rem;
-  font-stretch: 75%;
-  font-weight: 600;
-  font-size: 0.9375rem;
-  color: var(--ink-note);
+  padding: 0.45rem 0.6rem 0.5rem;
+  border-left: 2px solid transparent;
   border-radius: 2px;
-  white-space: nowrap;
+  color: var(--ink-soft);
+  white-space: normal;
+}
+
+.choice-heat label > span {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.choice label > span .icon {
+  grid-row: span 2;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.choice b {
+  font-stretch: 100%;
+  font-weight: 700;
+}
+
+.choice small {
+  font-family: var(--hand);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--ink-note);
+}
+
+.choice label:hover > span {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
 }
 
 .choice input:checked + span {
-  background: var(--surface);
   color: var(--ink);
-  box-shadow: inset 0 -2px 0 var(--flame);
+  border-left-color: var(--flame);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
 .choice input:focus-visible + span {
   outline: 2px solid var(--pilot);
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 
 .knob {
@@ -466,6 +560,12 @@ h3 {
   height: 1.7rem;
   margin-inline: 0.15rem 0.05rem;
   flex: none;
+}
+
+.drawer-button .knob {
+  width: 1.45rem;
+  height: 1.45rem;
+  margin: -0.1rem 0;
 }
 
 .knob circle {
@@ -512,9 +612,6 @@ h3 {
     opacity: 1;
   }
 
-  .choice .icon {
-    display: none;
-  }
 }
 
 /* Narrower still: two lines. The name, the room and the five buttons on the first; the scheme and the heat on the next. */
@@ -532,6 +629,12 @@ h3 {
     order: 10;
     flex: 1 0 100%;
     justify-content: space-between;
+  }
+
+  /* On the second line the scheme stands at the left edge: its drawer opens to the right, so it stays on the screen. */
+  .drawer-scheme .choice {
+    left: 0;
+    right: auto;
   }
 
   .bar-menu > span:not(.icon) {
@@ -573,9 +676,9 @@ h3 {
     opacity: 1;
   }
 
-  .choice span {
-    padding-inline: 0.36rem;
+  .drawer-button {
     font-size: 0.875rem;
+    padding-inline: 0.3rem 0.35rem;
   }
 }
 
@@ -1454,6 +1557,26 @@ a.plan-room:focus-visible .plan-light {
   visibility: hidden;
 }
 
+/*
+ * Drafting to reality, once, as the real thing first appears: the drawing gives way to the same thing drafted in
+ * chalk (the canvas fades in over it), and the real thing then comes up through the drafting (Fire.tsx). Only
+ * opacity moves here. It never plays at Low heat or for a visitor who asks for less motion: the 3D is not shown then.
+ */
+.scene-stage.is-live.is-drafting .scene-still {
+  visibility: visible;
+  animation: draft-hand 0.65s ease-in both;
+}
+
+.scene-stage.is-drafting .scene-canvas {
+  animation-duration: 0.65s;
+}
+
+@keyframes draft-hand {
+  to {
+    opacity: 0;
+  }
+}
+
 @media (max-width: 62rem) {
   :root[data-walk] .scene {
     display: flex;
@@ -1683,7 +1806,7 @@ a.plan-room:focus-visible .plan-light {
 
 /* One person: a still of that person's own page beside the words, on a wide screen; above them on a narrow one. */
 .beside.has-still {
-  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
   gap: 1rem clamp(1.25rem, 3vw, 2.25rem);
   align-items: start;
 }
@@ -1768,9 +1891,42 @@ a.plan-room:focus-visible .plan-light {
   border-top: 1px solid var(--rule);
 }
 
-.shouts-small b {
+.shouts-small b,
+.shouts-small-name {
   font-stretch: 125%;
   font-weight: 800;
+}
+
+/* A name is a door to that person's place in the coach's corner: a hairline under it, the way the house marks a door. */
+.shouts-small-name {
+  text-decoration: underline;
+  text-decoration-color: var(--ink-note);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.shouts-small-name:hover {
+  text-decoration-color: var(--flame);
+}
+
+/* The way on to the coach's corner: the one filled door in this part of the room, with a line saying what is there. */
+.shouts-small-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  max-width: 44rem;
+}
+
+.shouts-small-more .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.shouts-small-more .note {
+  flex: 1 1 16rem;
+  margin: 0;
 }
 
 .shouts-small .what {
@@ -1955,7 +2111,7 @@ details.more > summary {
 
 .clock {
   display: grid;
-  grid-template-columns: minmax(15rem, 23rem) minmax(0, 1fr);
+  grid-template-columns: minmax(17rem, 28rem) minmax(0, 1fr);
   gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
   align-items: center;
   margin-bottom: 1.25rem;
@@ -2026,15 +2182,111 @@ details.more > summary {
   font-size: 24px;
 }
 
-.clock-arc {
-  fill: none;
-  stroke: var(--ink-soft);
-  stroke-width: 9;
-  stroke-linecap: round;
+/*
+ * The rings of the sessions: a colour for each. They are a key, set apart from the house's light, and keep their
+ * colours at every heat. The futures market (Globex) is chalk, the frame the others sit in, and thinner; Sydney is
+ * amber, Tokyo orchid, Hong Kong gold; Frankfurt and London are two steps of dusk; New York is the house's own
+ * vermilion, deep for the morning, pale for the afternoon, and the close a block in the ink. Nothing is red against
+ * green, and cyan is only the hand at now. Every neighbouring pair was measured apart (HOUSE-DESIGN.md), and each
+ * colour stands at least 3 to 1 on its ground. A ring is bright while its session is open and faint while it is shut.
+ */
+:root {
+  --band-globex: #e6dfd3;
+  --band-sydney: #f0973a;
+  --band-tokyo: #e87fd0;
+  --band-hongkong: #e3c04e;
+  --band-frankfurt: #cdbfff;
+  --band-london: #8d77ea;
+  --band-ny-am: var(--tone-on-dark);
+  --band-ny-pm: #ffd2c2;
+  --band-ny-close: var(--ink);
 }
 
-.is-open .clock-arc {
-  stroke: var(--flame);
+:root[data-scheme="newyork"] {
+  --band-globex: #2a2d30;
+  --band-sydney: #a84f00;
+  --band-tokyo: #a8287c;
+  --band-hongkong: #7f6600;
+  --band-frankfurt: #7d66d8;
+  --band-london: #47309a;
+  --band-ny-am: #7f220d;
+  --band-ny-pm: var(--tone-primary);
+  --band-ny-close: var(--ink);
+}
+
+.ring-globex {
+  --band: var(--band-globex);
+}
+
+.ring-sydney {
+  --band: var(--band-sydney);
+}
+
+.ring-tokyo {
+  --band: var(--band-tokyo);
+}
+
+.ring-hongkong {
+  --band: var(--band-hongkong);
+}
+
+.ring-frankfurt {
+  --band: var(--band-frankfurt);
+}
+
+.ring-london {
+  --band: var(--band-london);
+}
+
+.ring-newyork {
+  --band: var(--band-ny-am);
+}
+
+.clock-arc {
+  fill: none;
+  stroke: var(--band);
+  stroke-width: 8;
+  stroke-linecap: butt;
+  opacity: 0.5;
+}
+
+.band-globex .clock-arc {
+  stroke-width: 4.5;
+}
+
+.band-newyork .clock-arc.part-1 {
+  stroke: var(--band-ny-pm);
+}
+
+.band-newyork .clock-arc.part-2 {
+  stroke: var(--band-ny-close);
+  stroke-width: 13;
+}
+
+.clock-ring.is-open .clock-arc {
+  opacity: 1;
+}
+
+/* Where two stretches meet, a hairline of the page between them. */
+.clock-gap {
+  stroke: var(--ground);
+  stroke-width: 2.2;
+}
+
+.clock-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 13;
+  pointer-events: stroke;
+}
+
+/* Pointing at a ring, or at its line in the key, brings that ring forward and lets the others step back. */
+.clock-face.is-pointing .clock-ring:not(.is-lit) {
+  opacity: 0.3;
+}
+
+.clock-ring.is-lit .clock-arc {
+  opacity: 1;
 }
 
 /* The hand at now: the pilot's light. */
@@ -2119,32 +2371,177 @@ details.more > summary {
   }
 }
 
-.clock-read {
-  display: grid;
-  gap: 0.2rem;
+/* The key to the rings: each one, from the outside in, with its colour, whether it is open now, and its hours on New York's clock. */
+.clock-key-title {
+  font-size: 1.0625rem;
+  margin-bottom: 0.4rem;
 }
 
-.clock-read div {
+.clock-key {
   display: grid;
-  grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr);
-  gap: 1rem;
-  padding: 0.5rem 0;
-  border-top: 1px solid var(--rule);
+  max-width: 34rem;
+}
+
+.clock-key li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(6.5rem, 9rem) minmax(0, 1fr);
+  column-gap: 0.75rem;
   align-items: baseline;
+  padding: 0.38rem 0 0.4rem;
+  border-top: 1px solid var(--rule);
 }
 
-.clock-read dt {
-  font-weight: 600;
+.clock-key li.is-lit {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
 }
 
-.clock-read dd {
+.clock-key-name {
+  font-weight: 700;
+}
+
+.clock-key-state {
   font-stretch: 80%;
   font-variant-numeric: tabular-nums;
   color: var(--ink-soft);
 }
 
-.clock-read .is-open dd {
-  color: var(--flame);
+.clock-key .is-open .clock-key-state {
+  color: var(--ink);
+}
+
+.clock-key-note {
+  grid-column: 2 / -1;
+  max-width: 28rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ink-note);
+}
+
+.clock-key-hours {
+  grid-column: 2 / -1;
+  font-stretch: 80%;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-note);
+}
+
+/* A small piece of each ring, in its colours: the key's picture of it. */
+.clock-swatch {
+  display: inline-flex;
+  gap: 2px;
+  align-self: center;
+  width: 2.25rem;
+  height: 0.5rem;
+}
+
+.clock-swatch i {
+  flex: 1;
+  background: var(--band);
+}
+
+.band-globex .clock-swatch {
+  height: 0.3rem;
+}
+
+.band-newyork .clock-swatch i.part-1 {
+  background: var(--band-ny-pm);
+}
+
+.band-newyork .clock-swatch i.part-2 {
+  flex: 0 0 0.3rem;
+  background: var(--band-ny-close);
+}
+
+.clock-key li:not(.is-open) .clock-swatch i {
+  opacity: 0.5;
+}
+
+/* The notes beside the clock: what it shows, and the risk line. */
+.clock-notes {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 44rem;
+  margin-block: 0.5rem 2rem;
+}
+
+.clock-notes .note {
+  margin: 0;
+}
+
+/* Where each hour comes from: a plain table, the way the house cites. */
+.clock-sources-title {
+  margin-top: 0.5rem;
+}
+
+.clock-sources-lead {
+  max-width: 44rem;
+  margin-block: 0.4rem 0.9rem;
+  color: var(--ink-soft);
+}
+
+.clock-sources-wrap {
+  overflow-x: auto;
+}
+
+.clock-sources {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.clock-sources th,
+.clock-sources td {
+  padding: 0.6rem 1rem 0.65rem 0;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.clock-sources thead th {
+  font-stretch: 80%;
+  font-weight: 600;
+  color: var(--ink-note);
+  border-top: 0;
+}
+
+.clock-sources tbody th {
+  font-weight: 700;
+  width: 13rem;
+}
+
+.clock-sources tbody th .clock-swatch {
+  display: flex;
+  margin-bottom: 0.35rem;
+}
+
+.clock-sources .note,
+.clock-sources .cite {
+  display: block;
+  margin-top: 0.2rem;
+  font-weight: 400;
+}
+
+.clock-sources td:nth-child(2) {
+  width: 16rem;
+}
+
+.clock-sources q {
+  color: var(--ink-soft);
+}
+
+.clock-sources-split {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 44rem) {
+  .clock-key li {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+  }
+
+  .clock-key-state {
+    grid-column: 2;
+  }
 }
 
 .chalk-chart svg {
@@ -2283,6 +2680,22 @@ details.more > summary {
 
 .welcome-doors.menu-doors {
   grid-template-columns: minmax(0, 1fr);
+}
+
+/* A door in the GitHub menu has its small picture at its left, beside both lines. */
+.welcome-doors .menu-door-with-icon a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.65rem;
+  align-items: start;
+}
+
+.menu-door-with-icon .icon {
+  grid-row: span 2;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.2rem;
+  opacity: 0.85;
 }
 
 /* A place kept in the Support window: its heading, then the kept place, drawn as every kept place is. */
@@ -2980,6 +3393,26 @@ a.jar:hover::before {
   text-underline-offset: 0.2em;
 }
 
+/* The foot's links, each with its small picture: GitHub twice, the cat for the home and </> for the source. */
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin-block: 0.45rem;
+}
+
+.foot-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.foot-links .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  opacity: 0.85;
+}
+
 .foot-gift {
   font-family: var(--hand);
   font-size: 1.0625rem;
@@ -3081,9 +3514,23 @@ a.jar:hover::before {
 
 .sill-inner > a,
 .sill-inner > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   color: var(--ink-soft);
   cursor: pointer;
   padding-block: 0.3rem;
+}
+
+/* Every door in the strip has its small picture, from Tabler, a little quieter than its word. */
+.sill .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  opacity: 0.8;
+}
+
+.sill-narrow {
+  display: none;
 }
 
 .sill-inner > a:hover,
@@ -3091,20 +3538,46 @@ a.jar:hover::before {
   color: var(--ink);
 }
 
-/* The porch light: the pilot, small, beside the welcome. */
+/* The porch light: Tabler's bulb, lit in the pilot's cyan, beside the welcome. */
 .sill-inner > .sill-welcome {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
   color: var(--ink);
 }
 
-.sill-welcome::before {
-  content: "";
-  width: 0.4375rem;
-  height: 0.4375rem;
-  border-radius: 50%;
-  background: var(--pilot);
+.sill-welcome .icon {
+  color: var(--pilot);
+  opacity: 1;
+}
+
+/* The time of day leads to the clock in the desk's room. */
+.sill-inner > .sill-time > span {
+  white-space: nowrap;
+}
+
+/* Where the strip is short of room, it says less before it moves sideways. */
+@media (max-width: 100rem) {
+  .sill .sill-wide {
+    display: none;
+  }
+
+  .sill .sill-narrow {
+    display: inline;
+  }
+}
+
+@media (max-width: 90rem) {
+  .sill-time-open + .sill-time-open {
+    display: none;
+  }
+
+  .sill-inner {
+    gap: 1.1rem;
+  }
+}
+
+@media (max-width: 64rem) {
+  .sill-time-open {
+    display: none;
+  }
 }
 
 .sill-end {

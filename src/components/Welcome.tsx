@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useSyncExternalStore } from "react";
 import { site } from "@/data/site";
 import CardTop from "./CardTop";
+import Icon from "./Icon";
 import { setChoice, subscribe } from "./Controls";
 import Mark from "./Mark";
 
@@ -73,7 +74,9 @@ export default function Welcome({
 
   return (
     <>
+      {/* The porch light: Tabler's bulb, lit in the pilot's cyan. */}
       <button type="button" className="sill-welcome" onClick={() => ref.current?.showModal()}>
+        <Icon name="bulb" />
         {words.label}
       </button>
       <dialog

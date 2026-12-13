@@ -16,6 +16,15 @@
  * has published. A room with nothing in it yet says so. It never makes anything up.
  */
 
+/** A time zone the house tells the time in, with who decided it and when. Without `zone` the line tells New York time alone. */
+export interface ZoneLine {
+  zone?: string;
+  name: string;
+  decidedBy: string;
+  decidedOn: string;
+  erkansOwnWord: boolean;
+}
+
 export interface Tone {
   /** The four shades of this home's colour family, vermilion. */
   primary: string;
@@ -104,10 +113,13 @@ export const site = {
     /* What the device is asked to keep. The whole list, and the button that clears it: src/data/remembers.ts. */
     remembers:
       "The house asks this device to remember two choices, the scheme and the heat, and nothing else. Ask it not to, and it keeps only that answer. No cookies are set, and there are no trackers and no forms: the cookie in the corner is a drawing, and it shows everything that is kept.",
-    source: { label: "How this house is built", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
+    /* The foot's links, each with its small picture. GitHub twice, on purpose: the cat for the home, </> for the source. */
     changelog: { label: "What changed, and when", href: "https://marketathlete.github.io/changelog-astro-public/" },
     /* The shelf in the pantry that holds every earlier version of the house (src/data/earlier.ts). */
     earlier: { label: "The house as it was", href: "/pantry/#as-it-was" },
+    map: { label: "The map of the home", href: "https://marketathlete.github.io/changelog-astro-public/map/" },
+    home: { label: "Erkan's home on GitHub", href: "https://github.com/MarketAthlete" },
+    source: { label: "How this house is built", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
     rights: "Market Athlete\u2122 and Erkan's words, pictures and mark are Erkan's.",
   },
 
@@ -146,14 +158,33 @@ export const site = {
   sill: {
     label: "Always near",
     /*
-     * The time of day, in the house's voice: the part of the day in New York, the time there, and which
-     * exchanges are open on their regular hours (the same clock as in the desk's room; it knows no holidays).
-     * {a}, {b} and {c} are the names of the exchanges that are open.
+     * The time of day, in the house's voice: the part of the day, the time, New York's exchange time beside it,
+     * and which exchanges are open on their regular hours (the same clock as in the desk's room; it knows no
+     * holidays). {a}, {b} and {c} are the names of the exchanges that are open.
      */
     time: {
       label: "The clock of the trading day, in the desk's room.",
       parts: { night: "Night", morning: "Morning", afternoon: "Afternoon", evening: "Evening" },
-      place: "in New York",
+      /*
+       * The time zone the line tells the time in.
+       *
+       * It is Pacific time by the decision of the friend who looks after this house, made on 12 December 2026
+       * (as Rhebe's home tells New Zealand's). It is NOT yet Erkan's own word. It names a time zone and nothing
+       * else: it says nothing about where anyone lives. So one word from Erkan takes it out.
+       *
+       * TO TAKE IT OUT: delete the one line below that begins with `zone:` and save. That is the whole change.
+       * The line then tells New York time alone, as it did before.
+       * IF ERKAN SAYS IT STAYS: change `erkansOwnWord` to true and write the day beside it.
+       */
+      own: <ZoneLine>{
+        zone: "America/Los_Angeles",
+        name: "Pacific time",
+        decidedBy: "the friend who looks after this house",
+        decidedOn: "2026-12-12",
+        erkansOwnWord: false,
+      },
+      /* The exchange's own time, beside it (and the line's own time when `own` has no zone). */
+      exchange: { zone: "America/New_York", name: "New York", place: "in New York" },
       one: "{a} is open.",
       two: "{a} and {b} are open.",
       three: "{a}, {b} and {c} are open.",
@@ -161,10 +192,14 @@ export const site = {
       href: "/desk/#clock",
     },
     changelog: { label: "What changed", href: "https://marketathlete.github.io/changelog-astro-public/" },
+    /* The shelf of earlier versions of the house, in the pantry (src/data/earlier.ts). Always shown. */
+    earlier: { label: "As it was", long: "The house as it was", title: "The house as it was: every earlier version", href: "/pantry/#as-it-was" },
     map: { label: "Map", href: "https://marketathlete.github.io/changelog-astro-public/map/" },
     /* Opens the risk line, with Erkan's own words on it. */
     advice: { label: "Not financial advice", title: "Not financial advice" },
-    source: { label: "Source", wide: " on GitHub", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
+    /* GitHub twice, on purpose: the cat for Erkan's home on GitHub, and </> for the source of this house. */
+    home: { label: "GitHub", title: "Erkan's home on GitHub", href: "https://github.com/MarketAthlete" },
+    source: { label: "Source", title: "The source of this house", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
     /* The small button at the strip's end, when the strip is wider than the screen. */
     more: "More in this strip",
   },
@@ -187,12 +222,15 @@ export const site = {
       title: "On GitHub",
       lead: "Where Erkan's home is kept, and the record of what was done to it.",
       items: [
-        { name: "Erkan's home on GitHub", line: "The MarketAthlete organisation: every shelf of the home.", href: "https://github.com/MarketAthlete" },
-        { name: "The source of this house", line: "Every file the house is built from.", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
-        { name: "What changed, and when", line: "Everything done to the house, in plain words, newest first.", href: "https://marketathlete.github.io/changelog-astro-public/" },
-        { name: "The map", line: "Every place in the home, with a picture of each.", href: "https://marketathlete.github.io/changelog-astro-public/map/" },
+        { name: "Erkan's home on GitHub", line: "The MarketAthlete organisation: every shelf of the home.", href: "https://github.com/MarketAthlete", icon: "brand-github" },
+        { name: "The source of this house", line: "Every file the house is built from.", href: "https://github.com/MarketAthlete/marketathlete.github.io", icon: "code" },
+        { name: "What changed, and when", line: "Everything done to the house, in plain words, newest first.", href: "https://marketathlete.github.io/changelog-astro-public/", icon: "notebook" },
+        { name: "The map", line: "Every place in the home, with a picture of each.", href: "https://marketathlete.github.io/changelog-astro-public/map/", icon: "map" },
       ],
-      preview: { name: "Preview", line: "What is being made ready for the house. It is not live yet, and it may change.", href: "/preview/" },
+      /* Always shown: the shelf in the pantry that keeps every earlier version of the house, each as it was on its day. */
+      earlier: { name: "The house as it was", line: "Every earlier version of the house, kept as it was on its day.", href: "/pantry/#as-it-was", icon: "history" },
+      /* Shown only when a preview has been published. It never stands in for the earlier versions. */
+      preview: { name: "Preview", line: "What is being made ready for the house. It is not live yet, and it may change.", href: "/preview/", icon: "eye" },
     },
   },
 

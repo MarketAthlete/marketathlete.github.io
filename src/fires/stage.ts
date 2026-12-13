@@ -19,6 +19,7 @@ import {
   Color,
   DirectionalLight,
   DoubleSide,
+  EdgesGeometry,
   Fog,
   Group,
   HemisphereLight,
@@ -26,6 +27,7 @@ import {
   MeshBasicMaterial,
   MeshStandardMaterial,
   NeutralToneMapping,
+  OrthographicCamera,
   PCFShadowMap,
   PerspectiveCamera,
   PlaneGeometry,
@@ -39,6 +41,9 @@ import {
   type Texture,
   type WebGLRenderTarget,
 } from "three";
+import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
+import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
 import { boxes, walls, type PlanRoom } from "@/plan/geometry";
 import { deskFire } from "./desk";
 import { drawFloorPlan, hereSpot, PLAN_CM } from "./drawings";
@@ -70,6 +75,11 @@ export interface Stage {
   /** The canvas's size in CSS pixels, and whether words cover its lower part (a phone) or sit beside it. */
   size(width: number, height: number, below: boolean): void;
   paint(p: Paint): void;
+  /**
+   * How much of the drafting lies over the real thing, from 1 (the thing drawn in chalk, its hidden lines hidden,
+   * on the page's own ground) to 0 (the real thing alone). The page plays it once, as the thing first appears.
+   */
+  draft(k: number): void;
   /** How long the last picture took to draw, in milliseconds, and how much was in it. */
   readonly cost: number;
   readonly triangles: number;
@@ -256,6 +266,7 @@ export function build(canvas: HTMLCanvasElement, kind: Kind, words: { name: stri
   const wallZ = (box.y - oy) * PLAN_CM;
   const wallMat = keep(new MeshStandardMaterial({ color: "#000", roughness: 0.94, metalness: 0 }));
   const wallTopMat = keep(new MeshBasicMaterial({ color: "#fff" }));
+  const stood: Mesh[] = [];
   for (const [x1, y1, x2, y2] of walls) {
     if (fire.wall === false || y1 !== box.y || y2 !== box.y) continue;
     const a = (Math.min(x1, x2) - ox) * PLAN_CM - 4;
@@ -267,6 +278,7 @@ export function build(canvas: HTMLCanvasElement, kind: Kind, words: { name: stri
     const top = new Mesh(keep(new BoxGeometry(b - a, 0.6, 8.4)), wallTopMat);
     top.position.set((a + b) / 2, WALL + 0.3, wallZ - 4);
     thing.add(wall, top);
+    stood.push(wall);
   }
 
   /* ---------- the room's plan, drawn on the floor in chalk round the thing ---------- */
@@ -355,12 +367,87 @@ export function build(canvas: HTMLCanvasElement, kind: Kind, words: { name: stri
 
   const extras = fire.extras({ scene, thing, keep, disc: keep(glowDisc()), at, anisotropy, sign: words.sign ?? null });
 
+  /*
+   * ---------- the drafting: computer-aided drafting, then the real thing ----------
+   * The same thing, drawn the way a drafting program draws a model before it is rendered: its edges in chalk, on
+   * the page's own ground, with every line that a nearer face would hide left hidden, and the room's plan on the
+   * floor. It is laid over the real picture: first the page's ground, as thick as the drafting is strong, then the
+   * chalk lines. As the drafting fades, the real thing comes up through it. It is built only when the page asks
+   * for it, once, and it changes nothing else.
+   */
+  let draftK = 0;
+  let draft: { veilScene: Scene; lineScene: Scene; veil: MeshBasicMaterial; line: LineMaterial; plan: MeshBasicMaterial } | null = null;
+  const veilCam = new OrthographicCamera(-1, 1, 1, -1, 0, 2);
+
+  function makeDraft() {
+    const veilScene = new Scene();
+    const veil = keep(new MeshBasicMaterial({ color: "#000", transparent: true, depthTest: false, depthWrite: false, toneMapped: false }));
+    const sheet = new Mesh(keep(new PlaneGeometry(2, 2)), veil);
+    sheet.position.z = -1;
+    sheet.frustumCulled = false;
+    veilScene.add(sheet);
+
+    const lineScene = new Scene();
+    const group = new Group();
+    group.scale.set(M, M, M);
+    lineScene.add(group);
+    /* Only depth: the faces hide what is behind them, and draw nothing. */
+    const hide = keep(new MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+    const points: number[] = [];
+    const edgesOf = (g: BufferGeometry, dx = 0, dy = 0, dz = 0) => {
+      const e = new EdgesGeometry(g, 28);
+      const a = e.getAttribute("position").array;
+      for (let i = 0; i < a.length; i += 3) points.push(a[i] + dx, a[i + 1] + dy, a[i + 2] + dz);
+      e.dispose();
+    };
+    for (const g of fire.welded.values()) {
+      group.add(new Mesh(g, hide));
+      edgesOf(g);
+    }
+    for (const w of stood) {
+      const m = new Mesh(w.geometry, hide);
+      m.position.copy(w.position);
+      group.add(m);
+      edgesOf(w.geometry, w.position.x, w.position.y, w.position.z);
+    }
+    /* The chalk is never quite solid: the same grain as the walk's lines. */
+    const line = keep(new LineMaterial({ color: "#fff", linewidth: 1.6, transparent: true }));
+    line.toneMapped = false;
+    line.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "gl_FragColor = vec4( diffuseColor.rgb, alpha );",
+        "float chalkGrain = fract( sin( dot( floor( gl_FragCoord.xy / 1.5 ), vec2( 12.9898, 78.233 ) ) ) * 43758.5453 );\n\t\t\tgl_FragColor = vec4( diffuseColor.rgb, alpha * ( 0.62 + 0.38 * chalkGrain ) );",
+      );
+    };
+    const drawn = new LineSegments2(keep(new LineSegmentsGeometry().setPositions(points)), line);
+    drawn.renderOrder = 2;
+    group.add(drawn);
+    /* The room's plan, on the floor, as it is in the real picture. */
+    const planCopy = keep(new MeshBasicMaterial({ map: planTex, transparent: true, depthWrite: false, toneMapped: false }));
+    const floorPlan = new Mesh(plan.geometry, planCopy);
+    floorPlan.position.copy(plan.position);
+    floorPlan.renderOrder = 1;
+    group.add(floorPlan);
+    draft = { veilScene, lineScene, veil, line, plan: planCopy };
+    tint();
+  }
+
+  /* The drafting's two colours are the page's: its ground, and its ink. */
+  let paintNow = first;
+  function tint() {
+    if (!draft) return;
+    draft.veil.color.setStyle(paintNow.ground);
+    draft.line.color.setStyle(paintNow.ink);
+  }
+
   let width = 1;
   let height = 1;
   let below = false;
   let lastCost = 0;
 
   function paint(p: Paint) {
+    paintNow = p;
+    tint();
     const ground = new Color(p.ground);
     (scene.background as Color).copy(ground);
     scene.fog?.color.copy(ground);
@@ -449,6 +536,17 @@ export function build(canvas: HTMLCanvasElement, kind: Kind, words: { name: stri
     }
     extras.frame?.();
     renderer.render(scene, camera);
+    if (draftK > 0 && draft) {
+      /* The ground comes off a little ahead of the lines, so the real thing shows through the drawing before the chalk goes. */
+      renderer.autoClear = false;
+      draft.veil.opacity = smooth(clamp(draftK * 1.15));
+      renderer.render(draft.veilScene, veilCam);
+      renderer.clearDepth();
+      draft.line.opacity = smooth(clamp(draftK * 1.6));
+      draft.plan.opacity = draft.line.opacity;
+      renderer.render(draft.lineScene, camera);
+      renderer.autoClear = true;
+    }
     lastCost = performance.now() - start;
   }
 
@@ -479,6 +577,10 @@ export function build(canvas: HTMLCanvasElement, kind: Kind, words: { name: stri
     draw,
     size,
     paint,
+    draft(k: number) {
+      draftK = clamp(k);
+      if (draftK > 0 && !draft) makeDraft();
+    },
     get cost() {
       return lastCost;
     },
