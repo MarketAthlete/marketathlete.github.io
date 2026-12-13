@@ -6,7 +6,7 @@ import Cookie from "./Cookie";
 import Icon from "./Icon";
 import Line from "./Line";
 import SillClock from "./SillClock";
-import SillMore from "./SillMore";
+import SillStrip from "./SillStrip";
 import Welcome from "./Welcome";
 import Window from "./Window";
 
@@ -17,7 +17,7 @@ import Window from "./Window";
  * (every earlier version, always shown); the map of the whole home; "Not financial advice"; and GitHub twice, on
  * purpose: the cat for Erkan's home there, and </> for how this house is built. Every door has a small picture
  * from Tabler (the cookie is the house's own drawing). Where the strip is wider than the screen it moves
- * sideways, and a small button at its end says there is more.
+ * sideways, and a small button at each end says there is more that way (SillStrip.tsx).
  */
 export default function Sill() {
   const s = site.sill;
@@ -26,7 +26,7 @@ export default function Sill() {
   return (
     <nav className="sill" aria-label={s.label}>
       <div className="frame sill-frame">
-        <div className="sill-inner">
+        <SillStrip more={s.more} back={s.back}>
           <Cookie close={site.ui.close} />
           <SillClock sessions={exchanges} words={s.time} />
           <Welcome
@@ -74,8 +74,7 @@ export default function Sill() {
             <Icon name="code" />
             {s.source.label}
           </a>
-        </div>
-        <SillMore label={s.more} />
+        </SillStrip>
       </div>
     </nav>
   );

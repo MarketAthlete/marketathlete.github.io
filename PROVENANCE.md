@@ -54,8 +54,8 @@ The first stills, 640 by 310, taken that morning, are kept in `retired/public/as
 
 ## The small pictures in the bar, the strip and the round buttons
 
-Nineteen icons, copied as they are from [Tabler Icons](https://github.com/tabler/tabler-icons) (version 3.57.0: nine
-fetched on 12 December 2026 in the morning, ten more that evening, each from `icons/outline/` at the tag `v3.57.0`). They are under the MIT licence, copyright Paweł Kuna: the licence is beside them, in
+Twenty icons, copied as they are from [Tabler Icons](https://github.com/tabler/tabler-icons) (version 3.57.0: nine
+fetched on 12 December 2026 in the morning, ten more that evening and one late that evening, each from `icons/outline/` at the tag `v3.57.0`). They are under the MIT licence, copyright Paweł Kuna: the licence is beside them, in
 `public/assets/icons/tabler/LICENSE`. Only the icons the house uses are here.
 
 | File | Where the house shows it |
@@ -69,6 +69,7 @@ fetched on 12 December 2026 in the morning, ten more that evening, each from `ic
 | `public/assets/icons/tabler/sun.svg` | beside "New York", on a wide bar |
 | `public/assets/icons/tabler/arrow-up.svg` | on the round buttons that go back to the top: of the page, and of a card that scrolls |
 | `public/assets/icons/tabler/chevron-right.svg` | on the small button at the end of the strip at the foot of the screen, when the strip is wider than the screen |
+| `public/assets/icons/tabler/chevron-left.svg` | on the small button at the start of the strip at the foot of the screen, once the strip has been moved along (fetched 12 December 2026, late evening, from the same tag) |
 | `public/assets/icons/tabler/chevron-down.svg` | on the scheme's and the heat's buttons in the bar, which open a drawer |
 | `public/assets/icons/tabler/clock.svg` | beside the time of day, in the strip |
 | `public/assets/icons/tabler/bulb.svg` | beside "Welcome", in the strip: the porch light, in the pilot's cyan |

@@ -200,8 +200,9 @@ export const site = {
     /* GitHub twice, on purpose: the cat for Erkan's home on GitHub, and </> for the source of this house. */
     home: { label: "GitHub", title: "Erkan's home on GitHub", href: "https://github.com/MarketAthlete" },
     source: { label: "Source", title: "The source of this house", href: "https://github.com/MarketAthlete/marketathlete.github.io" },
-    /* The small button at the strip's end, when the strip is wider than the screen. */
+    /* The two small buttons at the strip's ends, when it is wider than the screen: each shows while there is more that way. */
     more: "More in this strip",
+    back: "Back along this strip",
   },
 
   /*
