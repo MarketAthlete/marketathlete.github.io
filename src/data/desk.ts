@@ -1,5 +1,19 @@
 /* The desk: the trading room. Erkan's own words and figures only, with a risk line beside them. */
+import type { Session } from "@/util/markets";
 import { said } from "./said";
+
+/** A session on the clock, with where its hours come from. */
+export interface ClockSession extends Session {
+  /** One plain line about it. */
+  what: string;
+  /** Its zone, in words. */
+  zoneName: string;
+  /** Its hours, in plain words, on its own clock. */
+  hours: string;
+  /** The exchange's own page, word for word (a table's cells are joined with commas or semicolons). */
+  says: string;
+  page: { label: string; href: string };
+}
 
 export const desk = {
   lede: said.notJustTrading,
@@ -45,21 +59,145 @@ export const desk = {
     ],
   },
 
+  /*
+   * The clock of sessions: one day on New York time, with the hours the exchanges keep drawn round it as rings.
+   *
+   * EVERY HOUR HERE IS FROM THE EXCHANGE'S OWN PAGE, read on the day in `sources.readOn`, and `says` keeps that
+   * page's own words. Each session is worked out in the exchange's own time zone (`zone`), so its band moves
+   * with that place's change of clocks all year. The rings are drawn in this order, from the outside in.
+   *
+   *   starts   the days its first stretch begins on, in its own zone: 0 is Sunday, 1 Monday ... 6 Saturday
+   *   parts    its stretches on its own clock; a stretch that ends before it starts runs past midnight
+   *   group    which colour it is drawn in: globex, asia, europe, newyork
+   *
+   * New York's morning and afternoon are split at midday by the clock. The exchange's own times are the open
+   * (9:30), the start of the closing imbalance period (3:50 p.m.) and the closing auction (4:00 p.m.).
+   * Holidays and days that close early are not known here. These are opening hours, and nothing more.
+   */
   clock: {
     title: "The clock",
-    lead: "One day of the futures market, on New York time. The hand is now.",
+    lead: "One day on New York time, with the hours the world's exchanges keep drawn round it as rings, from the outside in. The hand is now.",
     now: "New York time",
     open: "open",
     closed: "closed",
     opensIn: "opens in",
     closesIn: "closes in",
-    note: "Regular hours, Monday to Friday. Holidays are not shown. This is a clock, not a signal.",
-    markets: [
-      { id: "tokyo", name: "Tokyo", zone: "Asia/Tokyo", open: "09:00", close: "15:30" },
-      { id: "london", name: "London", zone: "Europe/London", open: "08:00", close: "16:30" },
-      { id: "newyork", name: "New York", zone: "America/New_York", open: "09:30", close: "16:00" },
-    ],
-    globex: "Index futures such as the Nasdaq trade nearly round the clock: from 6 pm Sunday to 5 pm Friday, New York time, with an hour's pause each day at 5 pm.",
+    keyTitle: "The rings, from the outside in",
+    onNewYork: "on New York time",
+    note: "Regular hours, as each exchange gives them. Holidays and days that close early are not shown. This is a clock, not a signal: it tells when the doors are open, and nothing about what to do.",
+    sessions: [
+      {
+        id: "globex",
+        name: "CME Globex",
+        what: "Index futures, such as the E-mini Nasdaq-100. Nearly round the clock, with a pause each day.",
+        group: "globex",
+        zone: "America/Chicago",
+        zoneName: "Chicago time (CT)",
+        starts: [0, 1, 2, 3, 4],
+        parts: [{ from: "17:00", to: "16:00" }],
+        hours: "Sunday 5:00 p.m. to Friday 4:00 p.m., with a pause each day from 4:00 to 5:00 p.m.",
+        says: "Sunday 6:00 p.m. - Friday - 5:00 p.m. ET (5:00 p.m. - 4:00 p.m. CT) with a daily maintenance period from 5:00 p.m. - 6:00 p.m. ET (4:00 p.m. - 5:00 p.m. CT)",
+        page: { label: "CME Group, E-mini Nasdaq-100 futures, contract specs", href: "https://www.cmegroup.com/markets/equities/nasdaq/e-mini-nasdaq-100.contractSpecs.html" },
+      },
+      {
+        id: "sydney",
+        name: "Sydney",
+        what: "The ASX.",
+        group: "asia",
+        zone: "Australia/Sydney",
+        zoneName: "Sydney time",
+        starts: [1, 2, 3, 4, 5],
+        parts: [{ from: "09:59:45", to: "16:00" }],
+        hours: "Monday to Friday, 9:59:45 a.m. to 4:00 p.m.",
+        says: "Sydney times: 09:59:45* - 16:00:00, Open/Normal Trading. *Random 15 secs",
+        page: { label: "ASX, cash market trading hours", href: "https://www.asx.com.au/markets/market-resources/trading-hours-calendar/cash-market-trading-hours" },
+      },
+      {
+        id: "tokyo",
+        name: "Tokyo",
+        what: "The Tokyo Stock Exchange, with a break at lunch.",
+        group: "asia",
+        zone: "Asia/Tokyo",
+        zoneName: "Tokyo time",
+        starts: [1, 2, 3, 4, 5],
+        parts: [
+          { from: "09:00", to: "11:30", name: "Morning session" },
+          { from: "12:30", to: "15:30", name: "Afternoon session" },
+        ],
+        hours: "Monday to Friday, 9:00 to 11:30 a.m. and 12:30 to 3:30 p.m.",
+        says: "Morning session is from 9:00 am to 11:30 am, while afternoon session is from 12:30 pm to 3:30 pm.",
+        page: { label: "Japan Exchange Group, trading hours", href: "https://www.jpx.co.jp/english/equities/trading/domestic/01.html" },
+      },
+      {
+        id: "hongkong",
+        name: "Hong Kong",
+        what: "HKEX, with a break at lunch.",
+        group: "asia",
+        zone: "Asia/Hong_Kong",
+        zoneName: "Hong Kong time",
+        starts: [1, 2, 3, 4, 5],
+        parts: [
+          { from: "09:30", to: "12:00", name: "Morning session" },
+          { from: "13:00", to: "16:00", name: "Afternoon session" },
+        ],
+        hours: "Monday to Friday, 9:30 a.m. to noon and 1:00 to 4:00 p.m.",
+        says: "Full Day Trading. Continuous Trading Session: Morning Session, 9:30 a.m. - 12:00 noon; Afternoon Session, 1:00 p.m. - 4:00 p.m.",
+        page: { label: "HKEX, trading hours of the securities market", href: "https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en" },
+      },
+      {
+        id: "frankfurt",
+        name: "Frankfurt",
+        what: "Xetra, Deutsche Börse.",
+        group: "europe",
+        zone: "Europe/Berlin",
+        zoneName: "Frankfurt time (CET)",
+        starts: [1, 2, 3, 4, 5],
+        parts: [{ from: "09:00", to: "17:30" }],
+        hours: "Monday to Friday, 9:00 to 17:30.",
+        says: "Trading on Xetra takes place from Mondays to Fridays from 9 until 17:30 CET.",
+        page: { label: "Deutsche Börse, trading calendar and trading hours", href: "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours" },
+      },
+      {
+        id: "london",
+        name: "London",
+        what: "The London Stock Exchange, with a two-minute auction at noon.",
+        group: "europe",
+        zone: "Europe/London",
+        zoneName: "London time",
+        starts: [1, 2, 3, 4, 5],
+        parts: [
+          { from: "08:00", to: "12:00", name: "Regular trading" },
+          { from: "12:02", to: "16:30", name: "Regular trading" },
+        ],
+        hours: "Monday to Friday, 08:00 to 16:30, with an auction from 12:00 to 12:02.",
+        says: "Market Hours (London Time): 07:50 Opening auction, 08:00 Regular trading, 12:00 Intra-day auction, 12:02 Regular trading, 16:30 Closing auction. The IOB hours align with that of SETS main market securities",
+        page: { label: "London Stock Exchange, International Order Book introduction sheet (PDF)", href: "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/order-book/lse-international-order-book-introduction-sheet.pdf" },
+      },
+      {
+        id: "newyork",
+        name: "New York",
+        what: "The NYSE: the morning, the afternoon, and the close.",
+        group: "newyork",
+        zone: "America/New_York",
+        zoneName: "New York time (ET)",
+        starts: [1, 2, 3, 4, 5],
+        parts: [
+          { from: "09:30", to: "12:00", name: "Morning" },
+          { from: "12:00", to: "15:50", name: "Afternoon" },
+          { from: "15:50", to: "16:00", name: "The close" },
+        ],
+        hours: "Monday to Friday, 9:30 a.m. to 4:00 p.m. The close: from 3:50 p.m., when the closing imbalance period begins, to the closing auction at 4:00 p.m.",
+        says: "Core Trading Session: 9:30 a.m. to 4:00 p.m. ET; 3:50 p.m. to 4:00 p.m. ET - Closing Imbalance Period; 4:00 p.m. ET - Closing Auction",
+        page: { label: "NYSE, holidays and trading hours", href: "https://www.nyse.com/trade/hours-calendars" },
+      },
+    ] satisfies ClockSession[],
+    sources: {
+      title: "Where each hour comes from",
+      lead: "Each ring is drawn from the exchange's own page, in its own time zone, so it moves with that place's clocks all year.",
+      readOn: "2026-12-12",
+      head: { session: "Session", hours: "Its hours, on its own clock", page: "The exchange's own page, in its own words" },
+      split: "New York's morning and afternoon are split at midday, by the clock.",
+    },
   },
 
   watch: {

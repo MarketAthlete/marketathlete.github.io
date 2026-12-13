@@ -18,9 +18,22 @@ import { at } from "@/util/base";
  * Otherwise, and the moment anything goes wrong or runs slow, the drawing in
  * chalk stays, still and complete.
  *
+ * Drafting to reality. The drawing is there at the first paint. When the real
+ * thing is ready, the page plays one short thing by itself, once: the drawing
+ * gives way to the same thing drawn the way a drafting program draws a model
+ * (its edges in chalk, on the page's ground), and the real thing comes up
+ * through that drawing until only it is left. It does not hold up the first
+ * paint, and it never plays at Low heat or for a visitor who asks for less
+ * motion (the drawing is then the whole of it, as before). If the thing cannot
+ * be built, or the device cannot keep up, the drawing simply stays.
+ *
  * It keeps nothing. It reads the scheme and the heat from the page. The one
  * picture it asks for is this site's own: Erkan's mark, for the sign on the wall.
  */
+
+/* How long the drawing takes to give way to the drafting, and the drafting to the real thing, in milliseconds. */
+const HANDOVER = 650;
+const DRAFTING = 1900;
 
 const root = () => document.documentElement;
 
@@ -65,12 +78,40 @@ export default function Fire({ kind, name, children }: { kind: Kind; name: strin
     let slow = 0;
     let seen = true;
     let anchors: number[] = [0];
+    /* The drafting: when it began (0 before it has), and whether it is still under way. Once per page. */
+    let drafted = false;
+    let draftFrom = 0;
+    let draftSlow = 0;
+    /* The real thing is ready, but the stage is out of sight (below the words, on a phone): the drawing waits there. */
+    let waiting = false;
 
     const wants = () => !gone && !saving && d.heat !== "low" && !still.matches;
+
+    /* The drafting is over (or will not play): the real thing alone. */
+    function settle() {
+      draftFrom = 0;
+      thing?.draft(0);
+      el?.classList.remove("is-drafting");
+    }
+
+    /* The drafting plays from now: the drawing gives way to it (the stylesheet), and the real thing comes up through it (tick). */
+    function begin() {
+      waiting = false;
+      if (!thing || !el) return;
+      draftFrom = performance.now();
+      draftSlow = 0;
+      el.classList.add("is-drafting", "is-live");
+      thing.draw(t);
+      last = 0;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(tick);
+    }
 
     function off() {
       /* The page goes back to its still layout: the drawing, whole, under the room's name. */
       delete d.walk;
+      waiting = false;
+      settle();
       el?.classList.remove("is-live");
       cancelAnimationFrame(frame);
       frame = 0;
@@ -121,13 +162,29 @@ export default function Fire({ kind, name, children }: { kind: Kind; name: strin
       last = now;
       t += (goal - t) * (1 - Math.exp(-dt / 120));
       if (Math.abs(goal - t) < 0.0004) t = goal;
+      /* The drafting, by the clock: a slow device skips steps of it rather than drawing it slower. */
+      let drafting = false;
+      if (draftFrom) {
+        const k = 1 - (now - draftFrom - HANDOVER) / DRAFTING;
+        if (k <= 0) settle();
+        else {
+          thing.draft(Math.min(1, k));
+          drafting = true;
+        }
+      }
       if (seen && !document.hidden) {
         thing.draw(t);
-        /* Two seconds of slow frames: this device has enough to do. The drawing stays. */
-        slow = dt > 55 ? slow + dt : Math.max(0, slow - dt);
-        if (slow > 2000) return leave();
+        if (drafting) {
+          /* A device that cannot play the drafting smoothly is shown the real thing at once. */
+          draftSlow = dt > 55 ? draftSlow + dt : Math.max(0, draftSlow - dt);
+          if (draftSlow > 1200) settle();
+        } else {
+          /* Two seconds of slow frames: this device has enough to do. The drawing stays. */
+          slow = dt > 55 ? slow + dt : Math.max(0, slow - dt);
+          if (slow > 2000) return leave();
+        }
       }
-      if (t !== goal) frame = requestAnimationFrame(tick);
+      if (t !== goal || drafting || draftFrom) frame = requestAnimationFrame(tick);
       else last = 0;
     }
 
@@ -169,8 +226,19 @@ export default function Fire({ kind, name, children }: { kind: Kind; name: strin
       size();
       measure();
       goal = t = progress();
+      /*
+       * The first picture is the drafting. Where the stage is in sight, the drafting plays from here. Where it is
+       * not yet (on a phone the words come first), the drawing stays until the stage comes into sight, and the
+       * drafting plays then. A hidden tab is shown the real thing at once.
+       */
+      if (!drafted && !document.hidden) {
+        drafted = true;
+        thing.draft(1);
+        if (seen) begin();
+        else waiting = true;
+        return;
+      }
       thing.draw(t);
-      /* The first picture is drawn: show it, and let the drawing step back. */
       el?.classList.add("is-live");
     }
 
@@ -178,7 +246,8 @@ export default function Fire({ kind, name, children }: { kind: Kind; name: strin
       if (wants()) {
         d.walk = "";
         if (thing) {
-          el?.classList.add("is-live");
+          /* While the drafting waits for the stage to come into sight, the drawing stays. */
+          if (!waiting) el?.classList.add("is-live");
           thing.paint(readPaint());
           size();
           measure();
@@ -203,7 +272,8 @@ export default function Fire({ kind, name, children }: { kind: Kind; name: strin
     /* Nothing is drawn while the stage is out of sight or the tab is hidden. */
     const view = new IntersectionObserver(([entry]) => {
       seen = entry.isIntersecting;
-      if (seen) kick();
+      if (seen && waiting) begin();
+      else if (seen) kick();
     });
     view.observe(el);
     const shown = () => {

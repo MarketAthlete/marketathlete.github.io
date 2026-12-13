@@ -2,6 +2,7 @@ import Link from "next/link";
 import ChalkChart from "@/components/ChalkChart";
 import DeskDrawing from "@/components/DeskDrawing";
 import Fire from "@/components/Fire";
+import Icon from "@/components/Icon";
 import Leave from "@/components/Leave";
 import Line from "@/components/Line";
 import { MapLink } from "@/components/RoomHead";
@@ -82,13 +83,60 @@ export default function Desk() {
         <h2>{c.title}</h2>
         <p className="lead">{c.lead}</p>
         <SessionClock
-          markets={c.markets}
-          words={{ now: c.now, open: c.open, closed: c.closed, opensIn: c.opensIn, closesIn: c.closesIn }}
+          sessions={c.sessions}
+          words={{ now: c.now, open: c.open, closed: c.closed, opensIn: c.opensIn, closesIn: c.closesIn, keyTitle: c.keyTitle, onNewYork: c.onNewYork }}
         />
-        <div className="prose">
-          <p>{c.globex}</p>
+        {/* The risk line stays beside anything about trading. */}
+        <div className="clock-notes">
           <p className="note">{c.note}</p>
+          <p className="note">{site.risk}</p>
         </div>
+
+        {/* Where each hour comes from: the plain table of the rings, for every reader and for a screen reader. */}
+        <h3 className="clock-sources-title" id="clock-sources">
+          {c.sources.title}
+        </h3>
+        <p className="clock-sources-lead">{c.sources.lead}</p>
+        <div className="clock-sources-wrap">
+          <table className="clock-sources" aria-labelledby="clock-sources">
+            <thead>
+              <tr>
+                <th scope="col">{c.sources.head.session}</th>
+                <th scope="col">{c.sources.head.hours}</th>
+                <th scope="col">{c.sources.head.page}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {c.sessions.map((s) => (
+                <tr key={s.id} className={`band-${s.group}`}>
+                  <th scope="row">
+                    <span className="clock-swatch" aria-hidden="true">
+                      {s.parts.map((p, k) => (
+                        <i key={`${p.from}-${k}`} className={`part-${k}`} />
+                      ))}
+                    </span>
+                    {s.name}
+                    <span className="note">{s.what}</span>
+                  </th>
+                  <td>
+                    {s.hours}
+                    <span className="note">{s.zoneName}</span>
+                  </td>
+                  <td>
+                    <q>{s.says}</q>
+                    <span className="cite">
+                      <a href={s.page.href} rel="noopener noreferrer">
+                        {s.page.label}
+                      </a>
+                      . <span className="cite-read">{`${site.ui.read} ${longDate(c.sources.readOn)}`}</span>
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="note clock-sources-split">{c.sources.split}</p>
       </section>
 
       <section className="band frame" id="watch">
@@ -122,7 +170,10 @@ export default function Desk() {
           <ul>
             {coaching.beside.people.map((p) => (
               <li key={p.id}>
-                <b>{p.name}</b>
+                {/* The name is a door to that person's own place in the coach's corner. */}
+                <Link href={`${coaching.beside.small.more.room}#${p.id}`} className="shouts-small-name">
+                  {p.name}
+                </Link>
                 <span className="what">{p.what}</span>
                 <a href={p.links[0].href} rel="noopener noreferrer" className="link" data-leave={p.links[0].label}>
                   {p.links[0].label}
@@ -131,11 +182,14 @@ export default function Desk() {
             ))}
           </ul>
         </Leave>
-        <p>
-          <Link href={coaching.beside.small.more.href} className="link">
+        {/* The way on to the coach's corner, so that room is not passed by: the one filled door in this part of the room. */}
+        <div className="shouts-small-more">
+          <Link href={coaching.beside.small.more.href} className="button">
+            <Icon name="door" />
             {coaching.beside.small.more.label}
           </Link>
-        </p>
+          <p className="note">{coaching.beside.small.more.line}</p>
+        </div>
       </section>
 
       <section className="band frame">
