@@ -17,6 +17,7 @@ export type IconName =
   | "sun"
   | "arrow-up"
   | "chevron-right"
+  | "chevron-left"
   | "chevron-down"
   | "clock"
   | "bulb"

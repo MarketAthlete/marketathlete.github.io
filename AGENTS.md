@@ -102,7 +102,8 @@ keeps its own look. If you change any of this, keep the order.
   voice (Pacific time, New York's beside it, and which exchanges are open on their regular hours: `sill.time` in
   `site.ts`); Welcome; the pantry; What changed; the house as it was; Map; "Not financial advice"; GitHub (the cat,
   for Erkan's home there); Source (`</>`). Every door has a Tabler picture. Where it is wider than the screen it
-  moves sideways, and a small button at its end says so.
+  moves sideways, and a small button at each end shows while there is more of it that way (`SillStrip.tsx`;
+  `scripts/check-strip.mjs` checks both).
 - **How far down the page:** a line of flame along the bar's lower edge, and one word at the foot of the first
   screen until the page is first moved. Both only answer the visitor's own scrolling.
 - **Back to the top:** a round button at the bottom right of the page, and one at the foot of every card or menu
@@ -211,7 +212,17 @@ python3 -I scripts/check-contrast.py
 python3 -I scripts/check-remembers.py
 ```
 
-All seven must pass. Say what you ran and what it printed. If something fails, say so: do not hide it and do not
+All seven must pass. Say what you ran and what it printed.
+
+One more check opens the built house in a headless browser, so it needs Playwright, which is not one of this
+house's packages (point `NODE_PATH` at a folder that has it). Run it after any change to the bar, the strip or the
+foot: it moves the strip at the foot every way a visitor can and checks that a button shows at each end exactly
+while there is more of the strip that way.
+
+```sh
+node scripts/serve-out.mjs 4188 &
+NODE_PATH=/path/to/node_modules node scripts/check-strip.mjs http://127.0.0.1:4188
+``` If something fails, say so: do not hide it and do not
 switch a check off to make it pass. Stop a preview server when you are done with it.
 
 ## How a change is offered

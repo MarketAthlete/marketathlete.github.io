@@ -3449,6 +3449,8 @@ a.jar:hover::before {
 
 .sill-inner {
   height: var(--sill-h);
+  /* A door reached by the keyboard is brought into view clear of the two buttons at the ends. */
+  scroll-padding-inline: 2.75rem;
   display: flex;
   align-items: center;
   gap: clamp(0.9rem, 2.2vw, 1.7rem);
@@ -3467,10 +3469,14 @@ a.jar:hover::before {
   font-variant-numeric: tabular-nums;
 }
 
-/* The small button at the strip's end, while there is more to the right: it stands on the page's own ground. */
+/*
+ * The two small buttons at the strip's ends, each while there is more of the strip on its side: they stand on the
+ * page's own ground. (SillStrip.tsx says when.)
+ */
 .sill-more {
   position: absolute;
-  right: calc(var(--gutter) - 0.35rem);
+  /* Over the strip's own doors (some of which are placed), so a press always lands on the button. */
+  z-index: 2;
   top: 50%;
   transform: translateY(-50%);
   display: grid;
@@ -3484,20 +3490,36 @@ a.jar:hover::before {
   cursor: pointer;
 }
 
+.sill-more-r {
+  right: calc(var(--gutter) - 0.35rem);
+}
+
+.sill-more-l {
+  left: calc(var(--gutter) - 0.35rem);
+}
+
 .sill-more[hidden] {
   display: none;
 }
 
-/* The strip fades into the ground just before the button, so a word cut off there reads as "more". */
+/* The strip fades into the ground just before each button, so a word cut off there reads as "more". */
 .sill-more::before {
   content: "";
   position: absolute;
-  right: 100%;
   top: -1px;
   bottom: -1px;
   width: 1.5rem;
-  background: linear-gradient(to right, transparent, var(--ground));
   pointer-events: none;
+}
+
+.sill-more-r::before {
+  right: 100%;
+  background: linear-gradient(to right, transparent, var(--ground));
+}
+
+.sill-more-l::before {
+  left: 100%;
+  background: linear-gradient(to left, transparent, var(--ground));
 }
 
 /* A window that opens from the strip sets its own type again. */
