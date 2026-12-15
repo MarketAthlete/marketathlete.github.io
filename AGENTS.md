@@ -22,6 +22,10 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
   One setting is on the same footing: the time of day in the strip at the foot of every page is told in Pacific
   time, by the decision of that friend made on 12 December 2026 and marked so in `src/data/site.ts` (`sill.time.own`),
   where a comment says which one line to delete. It names a time zone and nothing else, never where anyone lives.
+  Two lines in the desk's "Where to watch" are on the same footing too, by that friend's word of 14 December 2026,
+  each marked in `src/data/desk.ts` (`decided`, with `shown` to take it out): that Erkan hosts on Prop Firm Match TV,
+  and that Erkan can be found on the Liquidity Lab's coaching calls, in Zarb's private Discord. Nothing from inside
+  any Discord is ever written here: no detail of what happens there, no schedule, no price.
 - **Erkan by name, and no pronoun.** The house speaks about Erkan in the third person and never uses a pronoun for
   Erkan. A quotation keeps Erkan's own words exactly; emoji and hashtags may be left off, and no word is changed.
 - **A kept room stays kept.** A room marked "Kept for Erkan" waits for Erkan's own words. Do not fill it, and do not

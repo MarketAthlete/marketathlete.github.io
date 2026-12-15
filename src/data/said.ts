@@ -214,6 +214,13 @@ export const said = {
     href: reel("DfVJ8Fyvp6P"),
     when: "2026-11-04",
   },
+  /* The same post as `withZarb` above, cut a little later at its own words: Erkan on Prop Firm Match's live stream. */
+  onPfm: {
+    text: "Chilling with my man @iamzarb on @propfirmmatchTV",
+    where: "X",
+    href: x("2115553217442709547"),
+    when: "2026-10-28",
+  },
   instagramBio: {
     text: "Trading coach for the Liquidity Lab",
     where: "Instagram, the bio",

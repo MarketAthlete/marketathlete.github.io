@@ -143,20 +143,42 @@ export default function Desk() {
       <section className="band frame" id="watch">
         <h2>{desk.watch.title}</h2>
         <div className="sets">
-          {desk.watch.ways.map((w) => (
-            <div className="set" key={w.name}>
-              <h3>{w.name}</h3>
-              <p>{w.text}</p>
-              <a href={w.link.href} rel="noopener noreferrer" className="link">
-                {w.link.label}
-              </a>
-              {"also" in w && w.also ? (
-                <a href={w.also.href} rel="noopener noreferrer" className="link">
-                  {w.also.label}
+          {/* An entry here by the friend's word shows while `shown` is true (src/data/desk.ts says how it is taken out). */}
+          {desk.watch.ways
+            .filter((w) => !w.decided || w.decided.shown)
+            .map((w) => (
+              <div className="set" key={w.name}>
+                <h3>{w.name}</h3>
+                <p>{w.text}</p>
+                <a href={w.link.href} rel="noopener noreferrer" className="link">
+                  {w.link.label}
                 </a>
-              ) : null}
-            </div>
-          ))}
+                {w.also ? (
+                  <a href={w.also.href} rel="noopener noreferrer" className="link">
+                    {w.also.label}
+                  </a>
+                ) : null}
+                {/* One line from that place's own page, word for word, with the page and the day it was read. */}
+                {w.page ? (
+                  <figure className="line line-small">
+                    <blockquote>
+                      <p>“{w.page.text}”</p>
+                    </blockquote>
+                    <figcaption>
+                      <span className="cite">
+                        <a href={w.page.href} rel="noopener noreferrer">
+                          {w.page.where}
+                        </a>
+                        {w.page.when ? `, ${longDate(w.page.when)}` : ""}. <span className="cite-read">{`${site.ui.read} ${longDate(w.page.readOn)}`}</span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                ) : null}
+                {w.lines?.map((l) => (
+                  <Line key={l.text} s={l} size="small" />
+                ))}
+              </div>
+            ))}
         </div>
         <div className="stack" style={{ marginTop: "2rem" }}>
           <Line s={desk.watch.sevenDays} />
