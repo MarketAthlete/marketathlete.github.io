@@ -1,6 +1,43 @@
 /* The desk: the trading room. Erkan's own words and figures only, with a risk line beside them. */
 import type { Session } from "@/util/markets";
-import { said } from "./said";
+import { said, type Said } from "./said";
+
+/**
+ * A line in "Where to watch" that is here by the word of the friend who looks after this house, not yet on a page
+ * of Erkan's own. It is shown while `shown` is true. One word from Erkan takes it out: change `shown` to false.
+ */
+export interface Decision {
+  decidedBy: string;
+  decidedOn: string;
+  erkansOwnWord: boolean;
+  shown: boolean;
+}
+
+/** One line from another's own page (a channel, a site), word for word, with the page and the day it was read. */
+export interface PageLine {
+  text: string;
+  where: string;
+  href: string;
+  /** The day it was published there, as YYYY-MM-DD, when the page gives one. */
+  when?: string;
+  /** The day it was read there, as YYYY-MM-DD. */
+  readOn: string;
+}
+
+/** One way to watch Erkan, or to find Erkan. */
+export interface WatchWay {
+  name: string;
+  text: string;
+  link: { label: string; href: string };
+  also?: { label: string; href: string };
+  said?: Said;
+  /** A line from that place's own page. */
+  page?: PageLine;
+  /** Erkan's own lines that say so, shown under it. */
+  lines?: Said[];
+  /** Set where the entry is here by the friend's word rather than a public page. */
+  decided?: Decision;
+}
 
 /** A session on the clock, with where its hours come from. */
 export interface ClockSession extends Session {
@@ -218,7 +255,55 @@ export const desk = {
         also: { label: "TMade Alex's own site", href: "https://tmadealex.github.io/" },
         said: said.xBio,
       },
-    ],
+      /*
+       * Prop Firm Match TV.
+       *
+       * That Erkan HOSTS there is here by the word of the friend who looks after this house, given on 14 December
+       * 2026 ("Erkan is now streaming on PFM! ... as a host instead of a guest now"). It is NOT yet on a public page:
+       * read that day, Prop Firm Match's own channel says it is back live and names no host, and Erkan's own pages
+       * do not say it. Erkan's own line below is from October, on Prop Firm Match's stream. One word from Erkan
+       * takes the whole entry out: change `shown: true` to `shown: false` and save. If Erkan says it stays, change
+       * `erkansOwnWord` to true and write the day beside it.
+       */
+      {
+        name: "Prop Firm Match TV",
+        text: "Erkan hosts on Prop Firm Match TV, the live streams on Prop Firm Match's own channel.",
+        link: { label: "The live streams, on Prop Firm Match's channel", href: "https://www.youtube.com/@propfirmmatch/streams" },
+        page: {
+          text: "We've missed you here at PFM TV!",
+          where: "Prop Firm Match on YouTube",
+          href: "https://www.youtube.com/watch?v=r3a9q6ZE2-c",
+          when: "2026-12-14",
+          readOn: "2026-12-14",
+        },
+        lines: [said.onPfm],
+        decided: { decidedBy: "the friend who looks after this house", decidedOn: "2026-12-14", erkansOwnWord: false, shown: true },
+      },
+      /*
+       * The Liquidity Lab.
+       *
+       * Erkan's own bio says "Trading coach for the Liquidity Lab", and Zarb's own page (read 14 December 2026) says
+       * the Lab has "Private premium Discord channels". That Erkan can be found on the Lab's coaching calls, in
+       * Zarb's private Discord, is here by the decision of the friend who looks after this house, made on
+       * 14 December 2026: no public page says it. Nothing from inside any Discord is written here, ever: no detail
+       * of what happens there, no schedule, no price. How to join is on Zarb's own page. One word from Erkan takes
+       * the whole entry out: change `shown: true` to `shown: false` and save. If Erkan says it stays, change
+       * `erkansOwnWord` to true and write the day beside it.
+       */
+      {
+        name: "The Liquidity Lab, with Zarb",
+        text: "Erkan can also be found on the Liquidity Lab's coaching calls, in Zarb's private Discord.",
+        link: { label: "How to join, on Zarb's own page", href: "https://iamzarb.com/" },
+        page: {
+          text: "Private premium Discord channels",
+          where: "Zarb's own page",
+          href: "https://iamzarb.com/",
+          readOn: "2026-12-14",
+        },
+        lines: [said.instagramBio],
+        decided: { decidedBy: "the friend who looks after this house", decidedOn: "2026-12-14", erkansOwnWord: false, shown: true },
+      },
+    ] as WatchWay[],
     sevenDays: said.cooked,
   },
 
