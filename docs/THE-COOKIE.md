@@ -28,6 +28,7 @@ under a name that is not on the list, or keeps anything outside the three files 
 | --- | --- |
 | `marketathlete-scheme` | the light the visitor chose, Asia or New York |
 | `marketathlete-heat` | the heat the visitor chose, Low, Medium or High |
+| `marketathlete-welcome` | that the board by the door has been shown, as its round ("2" since 14 December 2026, when everyone was shown it once more) |
 | `marketathlete-remember` | the answer, kept only after the visitor asks: the one word "no" |
 | `marketathlete-astrolog` | kept by the record of changes, which is served at the same address: how those pages look |
 | `marketathlete-astrolog:visits` | kept by the record of changes: when those pages were last opened |

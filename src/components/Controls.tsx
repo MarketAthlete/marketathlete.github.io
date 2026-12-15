@@ -31,7 +31,7 @@ export function subscribe(change: () => void) {
   return () => watch.disconnect();
 }
 
-export function setChoice(key: "scheme" | "heat", value: string) {
+export function setChoice(key: "scheme" | "heat" | "welcome", value: string) {
   root().dataset[key] = value;
   /* The script that runs before the first paint may have told the browser "light" by hand: the stylesheet says it from here on. */
   if (key === "scheme") root().style.colorScheme = "";

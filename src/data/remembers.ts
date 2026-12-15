@@ -27,6 +27,11 @@ export interface Kept {
 /** Every name the house keeps starts with this. */
 export const prefix = "marketathlete-";
 
+/* The board by the door's round (Christopher, Dec 14, 2026: everyone meets each welcome "once more"). A visitor
+   who was shown the board in an earlier round, or before rounds were kept, is shown it once more; raise it to show
+   the board to everyone once more again. */
+export const welcomeRound = "2";
+
 export const remembers = {
   /* The cookie itself: what a screen reader calls the button, and what the pointer shows over it. */
   label: "What this house remembers",
@@ -34,7 +39,7 @@ export const remembers = {
   title: "What this house remembers",
   lead: "Everything the house keeps is kept on this device, in this browser's own storage, under the names below. There is nothing else.",
 
-  /* The house's own two choices. */
+  /* The house's own two choices, and that the board by the door has been seen. */
   items: <Kept[]>[
     {
       key: "marketathlete-scheme",
@@ -46,6 +51,12 @@ export const remembers = {
       key: "marketathlete-heat",
       name: "The heat",
       text: "The heat you chose, Low, Medium or High, so the next page arrives at the same heat.",
+      shown: true,
+    },
+    {
+      key: "marketathlete-welcome",
+      name: "The board by the door",
+      text: "That you have been shown the board by the door, as the number of its round. When the way it is remembered changes, the round goes up and everyone is shown the board once more.",
       shown: true,
     },
   ],
