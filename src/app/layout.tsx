@@ -49,6 +49,9 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: at("/apple-touch-icon.png"), sizes: "180x180" }],
   },
+  /* A phone that saves the house to its home screen reads this: Erkan's mark on the house's ground, to fill
+     Android's own shape (14 December 2026). */
+  manifest: at("/manifest.webmanifest"),
   openGraph: {
     type: "profile",
     siteName: site.name,
