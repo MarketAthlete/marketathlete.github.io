@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useSyncExternalStore } from "react";
+import { welcomeRound } from "@/data/remembers";
 import { site } from "@/data/site";
 import CardTop from "./CardTop";
 import Icon from "./Icon";
@@ -12,10 +13,11 @@ import Mark from "./Mark";
  * The board by the door. A first visit is shown it once: choose the light,
  * choose the heat, and go in. Each choice shows at once on the page behind.
  *
- * It keeps nothing of its own. Closing it keeps the scheme and the heat as
- * they stand, and the small script in the layout reads those two words on the
- * next page: if either is there, this visitor has been in before. It opens
- * again from its button, or with ?welcome=again on any address.
+ * Closing it keeps the scheme and the heat as they stand, and one word of its
+ * own: the board's round (welcomeRound). The small script in the layout reads
+ * those on the next page: a choice and this round, and this visitor has been
+ * in before; an earlier round, and the board is shown once more. It opens
+ * again from its button, from the cookie's card, or with ?welcome=again.
  *
  * If the house has been asked not to remember, closing it keeps nothing: the
  * two choices show for this visit, and the board's small line says so.
@@ -40,11 +42,12 @@ type Names = Record<string, { name: string; note: string }>;
 
 const root = () => document.documentElement;
 
-/* The visitor is in: keep the two choices, and let the plan draw itself. */
+/* The visitor is in: keep the two choices and the board's round, and let the plan draw itself. */
 function arrived() {
   const d = root().dataset;
   setChoice("scheme", d.scheme ?? "asia");
   setChoice("heat", d.heat ?? "medium");
+  setChoice("welcome", welcomeRound);
   d.arrived = "";
   if (/[?&]welcome=again/.test(location.search)) {
     history.replaceState(null, "", location.pathname + location.hash);

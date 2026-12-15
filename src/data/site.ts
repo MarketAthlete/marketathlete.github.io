@@ -112,7 +112,7 @@ export const site = {
   footer: {
     /* What the device is asked to keep. The whole list, and the button that clears it: src/data/remembers.ts. */
     remembers:
-      "The house asks this device to remember two choices, the scheme and the heat, and nothing else. Ask it not to, and it keeps only that answer. No cookies are set, and there are no trackers and no forms: the cookie in the corner is a drawing, and it shows everything that is kept.",
+      "The house asks this device to remember two choices, the scheme and the heat, and that you have seen the board by the door, and nothing else. Ask it not to, and it keeps only that answer. No cookies are set, and there are no trackers and no forms: the cookie in the corner is a drawing, and it shows everything that is kept.",
     /* The foot's links, each with its small picture. GitHub twice, on purpose: the cat for the home, </> for the source. */
     changelog: { label: "What changed, and when", href: "https://marketathlete.github.io/changelog-astro-public/" },
     /* The shelf in the pantry that holds every earlier version of the house (src/data/earlier.ts). */
@@ -126,9 +126,9 @@ export const site = {
   /*
    * The board by the door: what a first visit is shown, once. It opens again
    * from "Welcome" in the strip at the foot of the screen, or with
-   * ?welcome=again on any address. It keeps nothing of its own: closing it
-   * keeps the scheme and the heat, and that is how the house knows a visitor
-   * has been in before.
+   * ?welcome=again on any address. Closing it keeps the scheme and the heat,
+   * and the board's round: that is how the house knows a visitor has been in
+   * before, and how everyone is shown it once more when the round goes up.
    */
   welcome: {
     label: "Welcome",
@@ -147,7 +147,7 @@ export const site = {
       { name: "The training floor", line: "Markets and fitness, and a drill to try.", href: "/training/" },
     ],
     enter: "Come in",
-    small: "The house asks this device to remember these two choices, and nothing else.",
+    small: "The house asks this device to remember these two choices, and that you have seen this board, and nothing else.",
     smallForgets: "The house has been asked not to remember, so these two choices last for this visit.",
   },
 

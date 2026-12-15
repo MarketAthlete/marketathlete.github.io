@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { prefix, remembers, type Kept } from "@/data/remembers";
+import { prefix, remembers, welcomeRound, type Kept } from "@/data/remembers";
 import { site } from "@/data/site";
 import CardTop from "./CardTop";
 import { setChoice } from "./Controls";
@@ -104,7 +104,7 @@ export default function Cookie({ close }: { close: string }) {
     window.dispatchEvent(new Event("remember:welcome"));
   }
 
-  /* The way back: the answer is taken away, and the two choices are kept again as they stand. */
+  /* The way back: the answer is taken away, and the two choices (and the board's round) are kept again as they stand. */
   function undo() {
     try {
       localStorage.removeItem(remembers.answer.key);
@@ -114,6 +114,7 @@ export default function Cookie({ close }: { close: string }) {
     delete root().dataset.remember;
     setChoice("scheme", root().dataset.scheme ?? "asia");
     setChoice("heat", root().dataset.heat ?? "medium");
+    setChoice("welcome", welcomeRound);
     setNow(read());
     setSaid(remembers.undone);
   }

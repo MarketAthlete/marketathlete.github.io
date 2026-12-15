@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import Heat from "@/components/Heat";
 import Scroll from "@/components/Scroll";
 import Sill from "@/components/Sill";
-import { prefix, remembers } from "@/data/remembers";
+import { prefix, remembers, welcomeRound } from "@/data/remembers";
 import { site } from "@/data/site";
 import { at, base } from "@/util/base";
 import "./globals.css";
@@ -85,9 +85,11 @@ const tone = {
 
 /* Runs before the first paint, so the page arrives in the scheme and at the heat
    this device last chose, with no flash (for New York it also tells the browser
-   the page is light, before the stylesheet can). It reads two words and nothing else.
-   If either word is there, this visitor has been in before: the page is marked
-   "arrived", and the board by the door stays shut. ?welcome=again opens it.
+   the page is light, before the stylesheet can). It reads three words and nothing else.
+   If the scheme or the heat is there, and the board's round is this round
+   (welcomeRound in src/data/remembers.ts), this visitor has been in before: the page
+   is marked "arrived", and the board by the door stays shut. A visitor from an
+   earlier round is shown the board once more. ?welcome=again opens it.
    (The record of changes shares this address but keeps its own word, so having
    seen its welcome does not shut this board, nor the other way round.)
 
@@ -106,7 +108,7 @@ const tone = {
    Last, it says whether this device can take the walk on the first screen
    (data-walk): not at Low heat, not when the visitor asks for less motion or
    to save data, and only where the browser can draw in 3D. It keeps nothing. */
-const [schemeKey, heatKey] = remembers.items.map((k) => k.key);
+const [schemeKey, heatKey, welcomeKey] = remembers.items.map((k) => k.key);
 const arrive =
   `(function(){var d=document.documentElement,A=${JSON.stringify(remembers.answer.key)},P=${JSON.stringify(prefix)},` +
   `again=/[?&]welcome=again/.test(location.search);` +
@@ -120,7 +122,8 @@ const arrive =
   `var s=localStorage.getItem(${JSON.stringify(schemeKey)}),h=localStorage.getItem(${JSON.stringify(heatKey)});` +
   `if(s==="asia"||s==="newyork")d.dataset.scheme=s;if(s==="newyork")d.style.colorScheme="light";` +
   `if(h==="low"||h==="medium"||h==="high")d.dataset.heat=h;` +
-  `if((s||h)&&!again)d.dataset.arrived=""}}catch(e){d.dataset.arrived=""}` +
+  `var w=localStorage.getItem(${JSON.stringify(welcomeKey)});` +
+  `if((s||h)&&w===${JSON.stringify(welcomeRound)}&&!again)d.dataset.arrived=""}}catch(e){d.dataset.arrived=""}` +
   `try{var c=navigator.connection;if(d.dataset.heat!=="low"&&!matchMedia("(prefers-reduced-motion: reduce)").matches` +
   `&&!(c&&c.saveData)&&window.WebGLRenderingContext)d.dataset.walk=""}catch(e){}})();`;
 
