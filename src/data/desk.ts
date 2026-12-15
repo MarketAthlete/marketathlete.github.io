@@ -259,7 +259,7 @@ export const desk = {
        * Prop Firm Match TV.
        *
        * That Erkan HOSTS there is here by the word of the friend who looks after this house, given on 14 December
-       * 2026 ("Erkan is now streaming on PFM! ... as a host instead of a guest now"). It is NOT yet on a public page:
+       * 2026, the day Prop Firm Match's streams came back. It is NOT yet on a public page:
        * read that day, Prop Firm Match's own channel says it is back live and names no host, and Erkan's own pages
        * do not say it. Erkan's own line below is from October, on Prop Firm Match's stream. One word from Erkan
        * takes the whole entry out: change `shown: true` to `shown: false` and save. If Erkan says it stays, change
