@@ -5,7 +5,8 @@ A pilot, first built for this house on 11 December 2026. It is written down here
 **What a visitor meets.** At the bottom left of every page there is a small chocolate-chip cookie with a bite
 missing. It is a drawing: this site sets no cookies. Pressing it opens one card, "What this house remembers". The
 card lists every item the site keeps on the visitor's device, each by its real name in the browser's storage, with
-what it is for and what is there at that moment. It says that nothing is sent anywhere. It has one button.
+what it is for and what is there at that moment. It says what is fetched from elsewhere (nothing) and that nothing
+is sent anywhere. It has one button, and a second, Welcome, that opens the board by the door again.
 
 ## The two rules
 
@@ -47,6 +48,13 @@ These are the card's words in this house. Another site changes the name and the 
 - The line that nothing leaves: "Nothing is sent anywhere. The house makes no outside request: every file a page
   needs comes from this address. There are no trackers and no forms, and no cookies are set. The cookie in the
   corner is a drawing."
+- A row on every card (13 December 2026, the pattern's 1.1): **What is fetched from elsewhere**, and under it
+  **Nothing.** Where a site does load something from another address, the row names each address and what comes
+  from it.
+- At the end of the card's words, the way back to the board by the door: "The board by the door, where you chose the light and
+  the heat, opens again from here, and from Welcome on the sill at the foot of every page." and a button,
+  **Welcome**. It closes the card and opens the board, by keyboard too; nobody needs a private window to see it
+  again.
 - The one button: **Ask this house not to remember**
 - After it is pressed: "Done. The house has cleared everything above, and from now on it keeps only your answer.
   Every visit starts in the house's own light and heat." The same button then reads **Let this house remember

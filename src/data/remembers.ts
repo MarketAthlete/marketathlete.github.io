@@ -90,6 +90,14 @@ export const remembers = {
   nothing: "nothing",
   kept: "something is kept",
 
+  /* What is fetched from elsewhere (the pattern's 1.1 row, Christopher's word of Dec 12): nothing, here. */
+  fetched: "What is fetched from elsewhere",
+  fetchedNone: "Nothing.",
+
+  /* The way back to the board by the door, from the card (Christopher's word of Dec 12: "without having to go incognito"). */
+  welcomeLead: "The board by the door, where you chose the light and the heat, opens again from here, and from Welcome on the sill at the foot of every page.",
+  welcome: "Welcome",
+
   sent: "Nothing is sent anywhere. The house makes no outside request: every file a page needs comes from this address. There are no trackers and no forms, and no cookies are set. The cookie in the corner is a drawing.",
 
   /* The one button, and what it says once it has been pressed. */

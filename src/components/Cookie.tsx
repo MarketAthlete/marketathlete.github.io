@@ -98,6 +98,12 @@ export default function Cookie({ close }: { close: string }) {
     setSaid(remembers.asked);
   }
 
+  /* Welcome, from the card: close it, then ask the board by the door to open (Welcome.tsx listens). */
+  function welcome() {
+    ref.current?.close();
+    window.dispatchEvent(new Event("remember:welcome"));
+  }
+
   /* The way back: the answer is taken away, and the two choices are kept again as they stand. */
   function undo() {
     try {
@@ -168,7 +174,16 @@ export default function Cookie({ close }: { close: string }) {
           <ul className="cookie-list">{remembers.beside.items.map(row)}</ul>
           <p className="note">{remembers.beside.caveat}</p>
 
+          <h3 className="window-sub">{remembers.fetched}</h3>
+          <p className="cookie-none">{remembers.fetchedNone}</p>
           <p className="cookie-sent">{remembers.sent}</p>
+          {/* The way back to the board by the door: the card closes, and the board opens. */}
+          <p className="cookie-again">
+            <span>{remembers.welcomeLead}</span>
+            <button type="button" className="quiet" onClick={welcome}>
+              {remembers.welcome}
+            </button>
+          </p>
           <CardTop within=".cookie-body" more={site.ui.moreBelow} top={site.ui.toTopOfCard} />
         </div>
 

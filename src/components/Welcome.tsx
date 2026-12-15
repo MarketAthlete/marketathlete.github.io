@@ -68,6 +68,12 @@ export default function Welcome({
 
   useEffect(() => {
     if (!("arrived" in root().dataset) && !ref.current?.open) ref.current?.showModal();
+    /* The cookie's card has a Welcome button too: it sends this, and the board opens. */
+    const again = () => {
+      if (!ref.current?.open) ref.current?.showModal();
+    };
+    window.addEventListener("remember:welcome", again);
+    return () => window.removeEventListener("remember:welcome", again);
   }, []);
 
   const close = () => ref.current?.close();
