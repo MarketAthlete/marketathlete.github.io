@@ -1,0 +1,5 @@
+:HL["/earlier/the-foot-scrolls-both-ways/_next/static/chunks/0n-f-ii4sbtom.css","style"]
+:HL["/earlier/the-foot-scrolls-both-ways/assets/erkan/mark-clear.svg","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
+0:{"b":"UePjGjxRtGGHhKTZLWLrl","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
