@@ -9,7 +9,10 @@ import { rooms } from "@/data/rooms";
  * pages below: real pages that are not rooms, so they are named here and nowhere else (not on the plan, not in the
  * Rooms menu, not on the map of rooms).
  */
-const pages = [{ href: "/replay", name: "Play it again" }];
+const pages = [
+  { href: "/replay", name: "Play it again" },
+  { href: "/support", name: "Support" },
+];
 
 export default function Where({ label }: { label: string }) {
   const path = (usePathname() ?? "/").replace(/\/+$/, "") || "/";

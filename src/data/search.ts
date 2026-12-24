@@ -13,7 +13,10 @@
  */
 export const search = {
   /* Pages of the house that are not rooms. */
-  pages: [{ href: "/replay/", priority: 0.5 }],
+  pages: [
+    { href: "/replay/", priority: 0.5 },
+    { href: "/support/", priority: 0.3 },
+  ],
   /* The other public places at this address, each published from its own repository. */
   elsewhere: [
     { href: "/changelog-astro-public/", priority: 0.5 },

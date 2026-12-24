@@ -1,11 +1,15 @@
 import Link from "next/link";
 import { site } from "@/data/site";
+import { support } from "@/data/support";
 import Icon from "./Icon";
 import Mark from "./Mark";
+import SupportWords from "./SupportWords";
+import Window from "./Window";
 
 /*
  * The foot of every page: the gift line, the risk line, what the device remembers, and where the house is built.
  * Erkan's mark stands beside the foot's words, the way a maker's mark is stamped at the end of a page.
+ * Support is here too, on every page: it opens the same window as the bar's, and without JavaScript the page.
  * Every link has its small picture, from Tabler. GitHub is there twice, on purpose: the cat for Erkan's home on
  * GitHub, and </> for how this house is built.
  */
@@ -21,6 +25,21 @@ export default function Footer() {
           <p>{f.remembers}</p>
           <div>
             <ul className="foot-links">
+              <li>
+                <Window
+                  label={
+                    <>
+                      <Icon name="heart-handshake" />
+                      {support.title}
+                    </>
+                  }
+                  title={support.title}
+                  close={site.ui.close}
+                  href={support.href}
+                >
+                  <SupportWords within={2} />
+                </Window>
+              </li>
               <li>
                 <a href={f.changelog.href}>
                   <Icon name="notebook" />

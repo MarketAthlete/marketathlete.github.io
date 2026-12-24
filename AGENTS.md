@@ -76,7 +76,8 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
 - No third-party scripts, fonts, pictures or frames. A visitor's browser asks this site for files and no other.
   Fonts are built in when the site is built.
 - No referral links, discount codes or affiliate links beyond the ones Erkan already publishes: those sit in the
-  Support window, exactly as published and said plainly to be referral links, and nowhere else. Nobody else's, ever.
+  Support list, exactly as published and said plainly to be referral links, and nowhere else. That one list
+  (`src/data/support.ts`) is shown twice, as the Support window and as the page `/support/`, by one component. Nobody else's, ever.
   GitHub Pages is not for running a business, and this house is a portfolio first, never a marketing page.
 - No wallet connection, no custody, no checkout and no minting. The Support window lists pages Erkan runs. Two
   places in it are kept, and say so plainly: a way to give straight from one's own wallet, until Erkan gives an

@@ -8,8 +8,8 @@ import { at } from "@/util/base";
 import Mark from "./Mark";
 import Controls from "./Controls";
 import Icon, { type IconName } from "./Icon";
-import Kept from "./Kept";
 import PlanWindow from "./PlanWindow";
+import SupportWords from "./SupportWords";
 import Where from "./Where";
 import Window from "./Window";
 
@@ -112,7 +112,7 @@ export default function Bar() {
           close={site.ui.close}
           className="bar-button bar-support"
         >
-          <SupportWords />
+          <SupportWords within={2} />
         </Window>
         <Window
           label={
@@ -155,67 +155,6 @@ function ContactWords() {
         <Link href={contact.quick.room.href} className="link">
           {contact.quick.room.label}
         </Link>
-      </p>
-    </div>
-  );
-}
-
-/* What the Support window says. It takes no payment and holds nothing. */
-function SupportWords() {
-  return (
-    <div className="support">
-      <p className="window-lead">{support.lead}</p>
-      <ul className="ways">
-        {support.ways.map((w) => (
-          <li key={w.name}>
-            <h3>{w.name}</h3>
-            <p>{w.text}</p>
-            <a href={w.link.href} rel="noopener noreferrer" className="link">
-              {w.link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-      {/* A way to give straight from one's own wallet: kept, and said to be, until Erkan gives an address. */}
-      {site.supportHandle ? (
-        <div className="support-money">
-          <h3 className="window-sub">{support.moneyTitle}</h3>
-          {site.supportNote ? <p>{site.supportNote}</p> : null}
-          <p>
-            <span className="note">{site.supportHandleLabel}</span> <b className="selectable">{site.supportHandle}</b>
-          </p>
-        </div>
-      ) : (
-        <div className="support-kept">
-          <h3 className="window-sub">{support.wallet.title}</h3>
-          <Kept>{support.wallet.kept}</Kept>
-        </div>
-      )}
-      <h3 className="window-sub">{support.linksTitle}</h3>
-      <p className="note">
-        {support.linksLead}{" "}
-        <a href={support.linksSource.href} rel="noopener noreferrer">
-          {support.linksSource.label}
-        </a>
-        .
-      </p>
-      <ul className="ref-links">
-        {support.links.map((l) => (
-          <li key={l.label}>
-            <a href={l.href} rel="noopener noreferrer sponsored" className="link">
-              {l.label}
-            </a>
-            <span className="note"> {l.note}</span>
-          </li>
-        ))}
-      </ul>
-      {/* Last in the window: a code or a deal of Erkan's own. Kept, and said to be, until Erkan publishes one. */}
-      <div className="support-kept">
-        <h3 className="window-sub">{support.deals.title}</h3>
-        <Kept>{support.deals.kept}</Kept>
-      </div>
-      <p className="note" style={{ marginTop: "1.25rem" }}>
-        {site.risk}
       </p>
     </div>
   );

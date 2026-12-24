@@ -2667,6 +2667,19 @@ details.more > summary {
   color: var(--ink-soft);
 }
 
+/* The link in the note says it is one, on the page as in the window. */
+.support .note a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* The names in the Support list look the same whether they are a page's headings or a window's. */
+.way-name,
+.support .window-sub {
+  font-size: 1.1875rem;
+  line-height: 1.2;
+}
+
 .ref-links {
   margin-block: 0.6rem 1.4rem;
   display: grid;

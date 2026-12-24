@@ -1,5 +1,7 @@
 /*
- * The Support window. It lists the ways that exist today, each on a page of
+ * Support: the one list behind both the Support window (from the bar, and from
+ * the foot of every page) and the Support page (/support/). They are drawn by
+ * one component, so they cannot differ. It lists the ways that exist today, each on a page of
  * Erkan's own or one Erkan publishes. Nothing on this site takes a payment,
  * holds anything or connects to a wallet. A row for money appears only when
  * supportHandle in site.ts is filled in, and only Erkan supplies one.
@@ -20,6 +22,7 @@
  */
 export const support = {
   title: "Support",
+  href: "/support/",
   lead: "The ways that exist today. Each one happens on a page of Erkan's own. Nothing in this house takes a payment.",
   ways: [
     { name: "Watch a session", text: "Show up live, or watch a past stream.", link: { label: "Market Athlete on YouTube", href: "https://www.youtube.com/@marketathlete" } },
