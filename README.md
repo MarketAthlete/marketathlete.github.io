@@ -36,7 +36,7 @@ Every word and every setting lives in one folder, [`src/data`](./src/data). Noth
 | What each room says | [`home.ts`](./src/data/home.ts), [`desk.ts`](./src/data/desk.ts), [`training.ts`](./src/data/training.ts), [`film.ts`](./src/data/film.ts), [`coaching.ts`](./src/data/coaching.ts), [`table.ts`](./src/data/table.ts), [`shoutouts.ts`](./src/data/shoutouts.ts), [`story.ts`](./src/data/story.ts), [`contact.ts`](./src/data/contact.ts), [`pantry.ts`](./src/data/pantry.ts) |
 | The people in Shout-outs: another entry is another frame on the wall | [`shoutouts.ts`](./src/data/shoutouts.ts) |
 | Everything the house keeps on a visitor's device, and the words on the cookie's card | [`remembers.ts`](./src/data/remembers.ts) |
-| The Support window | [`support.ts`](./src/data/support.ts) |
+| Support: the window (from the bar and the foot of every page) and the page [`/support/`](https://marketathlete.github.io/support/), one list for both | [`support.ts`](./src/data/support.ts) |
 | The list of uploads on YouTube (written by a script from the channel's own pages; not edited by hand) | [`uploads.ts`](./src/data/uploads.ts) |
 
 **To fill a kept room.** A kept room is waiting for Erkan. In its file, replace the line beside `kept` with Erkan's own words. In [`rooms.ts`](./src/data/rooms.ts), take `kept: true` off that room, and its door on the plan is drawn like the others.
@@ -99,8 +99,8 @@ Three ways, from the lightest to the most final. Each needs only an owner.
 - A visitor's browser asks this site for its files and asks no other site for anything. The fonts are built in, and Erkan's pictures and thumbnails are copies kept here ([`PROVENANCE.md`](./PROVENANCE.md) says where each came from).
 - The device is asked to remember two choices, the scheme and the heat, and nothing else. The welcome on a first visit keeps nothing of its own: once those two choices are kept, it stays shut. The walk keeps nothing either. A visitor can ask the house not to remember: it then clears what it kept and keeps only that one answer. A browser's Global Privacy Control signal counts as the same answer.
 - It plays one thing by itself: on the first screen, once, the house stands up. Everything else moves only when the visitor scrolls or presses, except the two clocks in the desk's room, which tell New York time: one has a second hand, and the hands of the other step once a minute. At Low heat, or when a device asks for less motion or to save data, nothing moves at all.
-- It sells nothing. It is a portfolio first: the only referral links in it are Erkan's own three, in the Support window, exactly as Erkan publishes them and said plainly to be referral links. Two places in that window are kept, and say so: a way to give straight from one's own wallet, until Erkan gives an address, and a code or a deal of Erkan's own, until Erkan publishes one.
-- The Support window takes no payment, holds nothing and connects to no wallet.
+- It sells nothing. It is a portfolio first: the only referral links in it are Erkan's own three, last in Support (one list, shown as a window and as the page `/support/`), exactly as Erkan publishes them and said plainly to be referral links. Two places in it are kept, and say so: a way to give straight from one's own wallet, until Erkan gives an address, and a code or a deal of Erkan's own, until Erkan publishes one.
+- Support takes no payment, holds nothing and connects to no wallet.
 - It promises no result from trading, and nothing in it is financial advice.
 
 ## <img src="assets/icons/layers.svg" width="24" height="24" alt=""> How it is built
