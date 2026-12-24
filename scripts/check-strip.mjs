@@ -17,6 +17,7 @@
  * Playwright is not one of this house's packages: point NODE_PATH at a folder that has it. It goes nowhere but the
  * address it is given, keeps nothing, and exits with 1 if any step is wrong.
  */
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
 /* Found the way Node finds any package, NODE_PATH included. */
@@ -24,6 +25,9 @@ const pw = await import(createRequire(import.meta.url).resolve("playwright"));
 const { chromium } = pw.chromium ? pw : pw.default;
 
 const base = (process.argv[2] || "http://127.0.0.1:4188").replace(/\/$/, "");
+/* The board by the door opens over the strip on a first visit. This check is a visitor who has seen it, in the round
+   the house is on now (src/data/remembers.ts), so raising the round never stops the check. */
+const seen = /welcomeRound = "([^"]+)"/.exec(readFileSync(new URL("../src/data/remembers.ts", import.meta.url), "utf8"))[1];
 const widths = [1280, 1100, 900, 768, 390];
 let failed = 0;
 let passed = 0;
@@ -44,12 +48,13 @@ function expect(where, step, got, want) {
       for (const w of widths) {
         const where = `${w} wide, ${scheme}, ${motion === "reduce" ? "less motion" : "motion allowed"}`;
         const context = await browser.newContext({ viewport: { width: w, height: 800 }, reducedMotion: motion });
-        await context.addInitScript((s) => {
+        await context.addInitScript(([s, round]) => {
           try {
             localStorage.setItem("marketathlete-scheme", s);
             localStorage.setItem("marketathlete-heat", "medium");
+            localStorage.setItem("marketathlete-welcome", round);
           } catch {}
-        }, scheme);
+        }, [scheme, seen]);
         const page = await context.newPage();
         await page.goto(`${base}/`, { waitUntil: "networkidle" });
         await page.waitForTimeout(400);
