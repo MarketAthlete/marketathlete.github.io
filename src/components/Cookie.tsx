@@ -83,6 +83,8 @@ export default function Cookie({ close }: { close: string }) {
     setNow(read());
     setSaid("");
     ref.current?.showModal();
+    /* The card opens at its top each time. */
+    ref.current?.querySelector(".cookie-body")?.scrollTo(0, 0);
   }
 
   /* "Ask this house not to remember": clear the list, keep the one answer, and keep nothing else from here on. */
@@ -185,7 +187,7 @@ export default function Cookie({ close }: { close: string }) {
               {remembers.welcome}
             </button>
           </p>
-          <CardTop within=".cookie-body" more={site.ui.moreBelow} top={site.ui.toTopOfCard} />
+          <CardTop within=".cookie-body" more={site.ui.moreBelow} top={site.ui.toTopOfCard} foot={site.ui.toFootOfCard} />
         </div>
 
         {/* The foot: the one button, and what it did. It stays in reach however short the screen is. */}

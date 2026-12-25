@@ -235,10 +235,11 @@ export const site = {
     },
   },
 
-  /* The marks of the page's own scroll: the word at the foot of the first screen, and the round button. */
+  /* The marks of the page's own scroll: the word at the foot of the first screen, and the two round buttons. */
   scroll: {
     cue: "Scroll",
     top: "Back to the top",
+    foot: "To the foot of the page",
   },
 
   /* The two schemes, named for two sessions of the trading day: the two Erkan hosts. */
@@ -293,6 +294,7 @@ export const site = {
     /* At the foot of a card that scrolls: before it has been scrolled, and the round button once it has. */
     moreBelow: "More below",
     toTopOfCard: "Back to the top of this card",
+    toFootOfCard: "To the foot of this card",
     read: "read",
     holding: "The house is being made ready.",
   },

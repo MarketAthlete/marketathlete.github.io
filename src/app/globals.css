@@ -2750,8 +2750,9 @@ details.more > summary {
 }
 
 /*
- * Back to the top: a round button in the flame, with the words' own colour on it. The page's stands at the bottom
- * right, above the strip, once the visitor is well down the page. A card's stands at the card's foot.
+ * Up and down: round buttons in the flame, with the words' own colour on them. The page's two stand at the bottom
+ * right, above the strip, on a page taller than its window. A card's stand at the card's foot. The one with nowhere
+ * to go is an outline.
  */
 .to-top {
   display: grid;
@@ -2773,21 +2774,49 @@ details.more > summary {
   filter: brightness(1.08);
 }
 
+.to-foot .icon {
+  rotate: 180deg;
+}
+
+.to-top[aria-disabled="true"] {
+  background: var(--surface);
+  color: var(--ink-soft);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  cursor: default;
+  filter: none;
+}
+
+/* The cookie's card keeps both, one above the other, and its words keep clear of them. */
+.card-ends {
+  display: grid;
+  gap: 0.35rem;
+  margin-left: 0.5rem;
+}
+
+.cookie-body:has(.card-ends) {
+  padding-right: 4.25rem;
+}
+
+.cookie-body .card-top {
+  margin-right: -3.4rem;
+}
+
 .to-top-card {
   width: 2.375rem;
   height: 2.375rem;
 }
 
-.to-top-page {
+.to-ends {
   position: fixed;
   right: max(0.9rem, calc(var(--gutter) / 2));
   bottom: calc(var(--sill-h) + env(safe-area-inset-bottom, 0px) + 0.9rem);
   z-index: 18;
-  visibility: hidden;
+  display: none;
+  gap: 0.4rem;
 }
 
-:root[data-far] .to-top-page {
-  visibility: visible;
+:root[data-tall] .to-ends {
+  display: grid;
 }
 
 /*
@@ -2829,7 +2858,7 @@ details.more > summary {
 
 @media print {
   .scroll-cue,
-  .to-top-page {
+  .to-ends {
     display: none;
   }
 }
