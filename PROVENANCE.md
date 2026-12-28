@@ -48,7 +48,7 @@ page and its look are that person's, and either picture is taken down the day th
 | File | A still of | Taken | What it shows |
 | --- | --- | --- | --- |
 | `public/assets/beside/zarb-page-tall.jpg` | <https://iamzarb.com/>, Zarb's own page | 12 December 2026 | the page from its top down to the two buttons: its name, its headline and the lines under it. Cut off above the row of figures that follows. 640 by 515 |
-| `public/assets/beside/tmade-alex-page-tall.jpg` | <https://tmadealex.github.io/>, TMade Alex's own site | 12 December 2026 | the front page's first screen, whole across: the name, the lines under it, two buttons, and the card with the days and hours of the live streams (a timetable, not a result). 640 by 600 |
+| `public/assets/beside/tmade-alex-page-tall.jpg` | <https://tmadealex.github.io/>, a site a friend in the community made for TMade Alex | 12 December 2026 | the front page's first screen, whole across: the name, the lines under it, two buttons, and the card with the days and hours of the live streams (a timetable, not a result). 640 by 600 |
 
 The first stills, 640 by 310, taken that morning, are kept in `retired/public/assets/beside/`.
 

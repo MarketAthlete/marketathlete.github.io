@@ -252,7 +252,7 @@ export const desk = {
         name: "TraderMade, the Asia session",
         text: "Erkan hosts the Asia session with TraderMade, TMade Alex's community. Erkan's bio on X reads \"Streamer @ TraderMade\".",
         link: { label: "The live streams, on TMade Alex's channel", href: "https://www.youtube.com/@TMadeAlex/streams" },
-        also: { label: "TMade Alex's own site", href: "https://tmadealex.github.io/" },
+        also: { label: "A friend's site for TMade Alex", href: "https://tmadealex.github.io/" },
         said: said.xBio,
       },
       /*
