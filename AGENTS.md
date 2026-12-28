@@ -33,8 +33,8 @@ at <https://marketathlete.github.io/>. It was set up, and is looked after, as a 
 - **Figures and trading.** Only figures Erkan has published, in Erkan's exact words, each with its date, and with the
   risk line beside them. Promise no result. What Erkan trades by is named and pointed to where Erkan teaches it; how
   it works is never written up here.
-- **Other people.** Erkan's partners are linked to pages they run themselves (TMade Alex's own site among them, since
-  2 December 2026). None of their figures is repeated, and nobody else is written about. Each has one place, in the
+- **Other people.** Erkan's partners are linked to pages they run themselves (a site a friend in the community made for TMade Alex
+  is linked too, since 2 December 2026, and is called that, never TMade Alex's own). None of their figures is repeated, and nobody else is written about. Each has one place, in the
   coach's corner (`src/data/coaching.ts`): one line from a page that person runs, word for word, with the page and
   the day it was read; a small still of that page, cut off above any figure it gives; and links to pages that person
   runs. An address (an Instagram, say) is added only if it is on a page of that person's own, and says which, or if
